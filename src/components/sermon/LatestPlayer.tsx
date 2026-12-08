@@ -63,6 +63,8 @@ function PlayerInfo({ sermon, started, onPlay }: { sermon: Sermon; started: bool
 
 /* 최신 설교 큰 화면에 처음 보이는 대표 사진 — src/data/photos.ts 의 이름으로 바꿉니다 */
 const POSTER: PhotoName = "hb4b02";
+/** 오른쪽 목록 첫 번째(가장 최근 설교) 칸의 사진 — public/images/site/photo_sth_new1b.jpg */
+const FIRST_THUMB: PhotoName = "sth_new1";
 
 /* 주일 설교 · 최신 설교 (큰 플레이어 + 오른쪽 재생목록) — 스타일: src/styles/pages/sermon.css */
 export default function LatestPlayer() {
@@ -131,7 +133,7 @@ export default function LatestPlayer() {
                   <button className={on ? "wqi on" : "wqi"} onClick={() => play(s)} key={s.id}>
                     <span className="n">{String(i + 1).padStart(2, "0")}</span>
                     <div className="th">
-                      <Photo name={sermonPhoto(s)} />
+                      <Photo name={i === 0 ? FIRST_THUMB : sermonPhoto(s)} />
                       {/* 재생 중인 설교는 사진 위에 움직이는 막대 표시 */}
                       {on && (
                         <span className="eq" aria-hidden="true">

@@ -68,7 +68,7 @@ export default function EventShowcase() {
   const sorted = events.slice().sort((a, b) => a.date.localeCompare(b.date));
   const upcoming = today ? sorted.filter((e) => e.date >= today) : sorted;
   const main: ChurchEvent = upcoming[0] ?? sorted[sorted.length - 1];
-  // 날짜: "12/26" + 요일 + 연도
+  // 날짜: "12.24" + 요일 + 연도
   const dt = new Date(main.date + "T00:00:00Z");
   const date = { y: dt.getUTCFullYear(), m: dt.getUTCMonth() + 1, d: dt.getUTCDate(), w: WEEKDAYS[dt.getUTCDay()] };
   const left = today ? daysLeft(main.date, today) : null;
@@ -100,7 +100,7 @@ export default function EventShowcase() {
             <div className="ev3-date">
               <b aria-label={`${date.m}월 ${date.d}일`}>
                 {date.m}
-                <i>/</i>
+                <i>.</i>
                 {date.d}
               </b>
               <span>{date.w}</span>

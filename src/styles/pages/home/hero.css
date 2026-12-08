@@ -396,3 +396,16 @@ html.ty #app .hero2 .slides img:nth-child(4) {
     animation: none;
   }
 }
+
+/* 메인 배너 빛 십자가 — PC 에서만 조금 오른쪽으로 (휴대폰 · 태블릿 900px 이하는 그대로)
+   · left 가 클수록 오른쪽 (원래 66%) */
+@media (min-width: 901px) {
+  html.brand .hero2 .shade::before {
+    left: 71%;
+  }
+}
+
+/* 메인 배너 두 번째 사진 — 채도를 조금 올림 (saturate : 1 = 원본 색, 원래 0.74) */
+html.ty #app .hero2 .slides img:nth-child(2) {
+  filter: saturate(0.9) brightness(0.96);
+}

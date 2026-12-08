@@ -747,5 +747,13 @@ html.ty #app .ev3-date b {
 /* 메인 교회 행사 — 대표 사진을 차분하게 (채도 · 밝기 낮춤)
    · saturate : 색의 진하기 (1 = 원본, 작을수록 차분) / brightness : 밝기 (1 = 원본, 작을수록 어두움) */
 html.ty #app .ev3-ph img {
-  filter: saturate(0.5) brightness(0.8) contrast(0.95);
+  filter: saturate(0.9) brightness(0.88) contrast(0.98);
+}
+
+/* 날짜를 "12.24" 로 — 가운데 점 (점 색 · 좌우 간격 : 아래 값) */
+.ev3-date b i {
+  margin: 0 0.02em;
+  font-size: 1em;
+  font-weight: 800;
+  color: #17856c;
 }
