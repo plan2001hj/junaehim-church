@@ -36,7 +36,7 @@ export default function WelcomePage() {
 
   return (
     <>
-      <VisualHero className="wchero" photo="welcome" label="Welcome" line1="처음 오신" line2="분들께" desc="편하게 오세요. 예배부터 자리까지 차근차근 안내해 드립니다." scrollCue />
+      <VisualHero className="wchero" photo="min_hero" label="Welcome" line1="처음 오신" line2="분들께" desc="편하게 오세요. 예배부터 자리까지 차근차근 안내해 드립니다." scrollCue />
 
       {/* 첫 방문 순서 */}
       <section className="sec" id="first">
