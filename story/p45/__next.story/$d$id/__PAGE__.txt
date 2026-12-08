@@ -1,0 +1,28 @@
+2:"$Sreact.fragment"
+3:"/junaehim-church/_next/static/chunks/12zzghlqdi8c5.js"
+4:"/junaehim-church/_next/static/chunks/01j6jj35cj1i0.js"
+5:I[39756,["$3","$4"],"default"]
+6:I[37457,["$3","$4"],"default"]
+d:I[22016,["$3","$4"],""]
+e:I[97367,["$3","$4"],"OutletBoundary"]
+f:"$Sreact.suspense"
+12:"ViewportBoundary"
+13:I[97367,["$3","$4"],"$12"]
+14:"MetadataBoundary"
+15:I[97367,["$3","$4"],"$14"]
+16:I[27201,["$3","$4"],"IconMark"]
+8:X
+8:C
+9:X
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","section",null,{"className":"sd-hero","children":["$","div",null,{"className":"wrap","children":[["$","$Ld",null,{"className":"sd-crumb","href":"/story/?cat=%EC%84%9C%EC%8B%9D%20%EB%B0%8F%20%EC%9E%90%EB%A3%8C","children":["주내힘 이야기 ",["$","i",null,{"children":"/"}]," ","자료실"]}],["$","h1",null,{"children":"2026년 추모예배 순서지"}],["$","p",null,{"className":"sd-meta","children":[["$","span",null,{"children":["2026","년 ",2,"월"]}],["$","span",null,{"children":"주내힘교회"}],"$undefined"]}]]}]}],["$","section",null,{"className":"paper sd","children":["$","div",null,{"className":"wrap sd-in","children":[false,["$","div",null,{"className":"sd-body","children":["$","p",null,{"className":"sd-note","children":["자료 설명은"," 관리자에서 등록하면 이곳에 표시됩니다."]}]}],["$","div",null,{"className":"sd-file","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M7 3.500h7l4 4V20a.5.5 0 0 1-.5.500h-10A.5.5 0 0 1 7 20z"}],["$","path",null,{"d":"M14 3.500v4h4M10 12.500h5M10 16h5"}]]}],["$","span",null,{"children":[["$","small",null,{"children":"첨부 파일"}],["$","b",null,{"children":"2026년 추모예배 순서지"}]]}],["$","span",null,{"className":"sd-file-btn","children":"파일 등록 예정"}]]}],[["$","nav",null,{"className":"sd-nav","aria-label":"이전 · 다음 글","children":[["$","$Ld",null,{"href":"/story/p46/","children":[["$","small",null,{"children":"다음 글"}],["$","b",null,{"children":"2026 추석 가정예배 순서지"}]]}],["$","$Ld",null,{"href":"/story/p44/","children":[["$","small",null,{"children":"이전 글"}],["$","b",null,{"children":"2026년 설날예배 순서지"}]]}]]}],["$","div",null,{"className":"sd-back","children":[["$","$Ld",null,{"className":"btn primary","href":"/story/?cat=%EC%84%9C%EC%8B%9D%20%EB%B0%8F%20%EC%9E%90%EB%A3%8C","children":[["$","i",null,{"children":"←"}]," ","자료실"," 목록"]}],["$","$Ld",null,{"className":"tlink dark","href":"/story/","children":["전체 보기 ",["$","i",null,{"children":"→"}]]}]]}]]]}]}]],null,["$","$Le",null,{"children":["$","$f",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]]}],"p":"$@11","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"id","t":"d","k":"p45","s":[]},"h":131168,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+1:[["children",{"s":"story","h":262208,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":262160,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L13",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}]]}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$f",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"2026년 추모예배 순서지 | 주내힘교회"}],["$","meta","1",{"name":"description","content":"쉼과 여유, 따뜻함과 꿈이 있는 교회 — 주내힘교회"}],["$","link","2",{"rel":"icon","href":"/junaehim-church/images/favicon.ico","sizes":"any"}],["$","link","3",{"rel":"icon","href":"/junaehim-church/images/favicon-32.png","type":"image/png","sizes":"32x32"}],["$","link","4",{"rel":"icon","href":"/junaehim-church/images/favicon-192.png","type":"image/png","sizes":"192x192"}],["$","link","5",{"rel":"apple-touch-icon","href":"/junaehim-church/images/apple-touch-icon.png"}],["$","$L16","6",{}]]}]}],null]}],null]}],"p":"$@17","v":null,"s":"$9"}},"u":"$@18","b":"LQn8TXm_8PXcK2LfYllua"}
+10:null
+18:true
+9:300
+9:C
+b:"$undefined"
+7:"$undefined"
+17:"$undefined"
+11:"$undefined"
