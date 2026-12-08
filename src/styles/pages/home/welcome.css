@@ -1,0 +1,499 @@
+/* =====================================================================
+   메인 ② 환영합니다 카드 — src/components/home/WelcomeBento.tsx
+   ===================================================================== */
+
+.welcome {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: end;
+  margin-bottom: 40px;
+}
+@media (max-width: 900px) {
+  .welcome {
+    grid-template-columns: 1fr;
+  }
+}
+
+.welcome h2 {
+  margin-top: 12px;
+}
+@media (min-width: 99999px) {
+  .welcome h2 {
+    font-size: clamp(48px, calc(2.9vw / var(--z)), 72px);
+  }
+}
+html.ty .welcome h2 {
+  font-weight: 800 !important;
+  letter-spacing: -0.035em !important;
+}
+
+.dots .welcome h2 em {
+  color: var(--glow);
+}
+
+.dots .welcome p {
+  color: var(--band-ink-2);
+}
+
+.bento {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: clamp(260px, calc(28vw / var(--z)), 340px) clamp(230px, calc(22vw / var(--z)), 290px);
+}
+@media (max-width: 900px) {
+  .bento {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+}
+@media (max-width: 560px) {
+  .bento {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bc {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  background: var(--band-2);
+}
+.bc::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, transparent 35%, rgba(20, 15, 11, 0.85));
+}
+
+.bcbg {
+  inset: 0;
+  z-index: -2;
+}
+
+.bct {
+  padding: 24px;
+  display: grid;
+  gap: 8px;
+}
+
+.bct small {
+  color: #d6e2df;
+}
+
+.bct p {
+  color: #d6e2df;
+}
+html.ty #app .bct p {
+  font-size: 14px !important;
+}
+
+.pill {
+  width: fit-content;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #fff;
+  color: #2e2820;
+}
+
+.bc.solid::after {
+  background: repeating-linear-gradient(120deg, rgba(255, 255, 255, 0.06) 0 2px, transparent 2px 22px);
+}
+.bc.solid {
+  background: var(--grad);
+}
+
+.bc.solid .bct small {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.bplay {
+  position: absolute;
+  right: 22px;
+  bottom: 22px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  transition: transform 0.4s var(--ease);
+}
+.bplay::after {
+  content: "";
+  border-left: 15px solid #fff;
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+  margin-left: 4px;
+}
+html.brand .bplay {
+  background: var(--cta) !important;
+  color: #fff !important;
+}
+
+.bc:hover .bplay {
+  transform: scale(1.1);
+}
+
+.bc:has(.bplay) .bct {
+  padding-right: 96px;
+}
+
+.bc:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 2px;
+}
+@media (max-width: 900px) {
+  .bento .bc {
+    min-height: 220px;
+  }
+}
+@media (max-width: 560px) {
+  .bento .bc {
+    min-height: 240px;
+  }
+}
+.bento .bc {
+  border-radius: 14px !important;
+}
+@media (max-width: 900px) {
+  .bento .bc.big {
+    min-height: 280px;
+  }
+}
+.bento .bc.big {
+  grid-column: 1/3;
+  grid-row: 1;
+}
+@media (max-width: 900px) {
+  .bento .bc.big {
+    grid-column: 1/3;
+    grid-row: auto;
+  }
+}
+
+.bento .bc.tall {
+  grid-column: 3;
+  grid-row: 1/3;
+}
+@media (max-width: 900px) {
+  .bento .bc.tall {
+    grid-column: 1;
+    grid-row: span 2;
+    min-height: 460px;
+  }
+}
+@media (max-width: 560px) {
+  .bento .bc.tall {
+    min-height: 380px;
+  }
+}
+@media (max-width: 560px) {
+  .bento .bc.big,
+  .bento .bc.tall {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+.bcbg > .pimg {
+  position: absolute;
+  inset: 0;
+}
+
+.bc.solid .bline {
+  position: absolute;
+  right: -6%;
+  top: 6%;
+  height: 88%;
+  opacity: 0.35;
+  z-index: -1;
+}
+
+.bc.solid .bline svg {
+  height: 100%;
+  width: auto;
+}
+
+.bc,
+.bcbg {
+  background-color: #2f2921;
+}
+
+.welcome p {
+  justify-self: start;
+  text-align: left;
+  max-width: 42ch;
+}
+@media (min-width: 99999px) {
+  .welcome p {
+    max-width: 56ch;
+  }
+}
+@media (min-width: 769px) {
+  html.ty #app .welcome p {
+    justify-self: end !important;
+    text-align: right !important;
+    margin-left: auto;
+  }
+}
+
+.rvi.pre .bcbg {
+  transform: scale(1.2);
+}
+
+.rvi.pre.in .bcbg {
+  transform: scale(1);
+  transition: transform 1.8s var(--eo) var(--d, 0s);
+}
+
+.bc:not(:has(.bplay))::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.14)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M9 7h8v8'/%3E%3C/svg%3E")
+    center/18px no-repeat;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transform: scale(0.6) rotate(-45deg);
+  opacity: 0;
+  transition:
+    transform 0.5s var(--eo),
+    opacity 0.3s,
+    background-color 0.3s;
+}
+
+.bc:hover::before {
+  transform: none;
+  opacity: 1;
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+.bc .bcbg {
+  transition: transform 1.2s var(--eo);
+}
+.bc:hover .bcbg {
+  transform: scale(1.07);
+}
+
+.bct h3 {
+  transition: transform 0.6s var(--eo);
+}
+
+.bc:hover .bct h3 {
+  transform: translateY(-4px);
+}
+@media (min-width: 1100px) and (min-height: 640px) {
+  .home-fit {
+    min-height: calc(100svh / var(--z));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: 96px 48px !important;
+  }
+}
+@media (min-width: 1100px) and (min-height: 640px) {
+  .home-fit > .wrap {
+    width: 100%;
+  }
+}
+@media (min-width: 1100px) and (min-height: 640px) {
+  .home-fit .welcome {
+    margin-bottom: 28px;
+  }
+}
+@media (min-width: 1100px) and (min-height: 640px) {
+  .home-fit .welcome h2 {
+    font-size: clamp(34px, calc(5.6svh / var(--z)), 58px);
+  }
+}
+@media (min-width: 1100px) and (min-height: 640px) {
+  .home-fit .bento {
+    grid-template-rows: calc((calc(100svh / var(--z)) - 330px) * 0.56) calc((calc(100svh / var(--z)) - 330px) * 0.44);
+  }
+}
+
+.welcome h2 em {
+  font-family: var(--font-serif) !important;
+}
+
+.yt.mini .ytctl svg {
+  width: 16px;
+  height: 16px;
+}
+
+html.brand .bento .bc:first-child {
+  position: relative;
+}
+html.brand .bento .bc:first-child::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  pointer-events: none;
+  z-index: 3;
+  background: var(--brand-grad);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+html.brand .bento .bc:not(:first-child)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  pointer-events: none;
+  z-index: 3;
+  background: var(--brand-grad);
+  opacity: 0;
+  transition: opacity 0.35s;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+html.brand .bento .bc:not(:first-child) {
+  position: relative;
+}
+
+html.brand .bento .bc:hover::after {
+  opacity: 1;
+}
+
+html.brand .bento .bc .bct {
+  position: relative;
+  z-index: 2;
+}
+
+html.brand .bento .bc .bcbg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(12, 10, 14, 0) 30%, rgba(12, 10, 14, 0.55) 62%, rgba(12, 10, 14, 0.88) 100%);
+  pointer-events: none;
+}
+html.brand .bento .bc .bcbg {
+  position: absolute;
+}
+
+html.ty #app :is(.welcome h2, .sfs .stxt h2, .findus2 h2, .e2head h2) {
+  font-size: var(--h-sec) !important;
+}
+
+html.ty #app :is(.welcome p, .findus2 .f2txt > p, .comm2 .c2head p) {
+  font-size: var(--t-lead) !important;
+  line-height: 1.7 !important;
+}
+
+html.ty #app .bento .bct h3,
+html.ty #app .bc.tall .bct h3 {
+  font-size: var(--h-card) !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.02em !important;
+}
+
+html.ty #app :is(.bct small, .bct p, .pill, .e2row .a, .pcard small) {
+  font-size: max(13px, 1em);
+}
+
+html.ty #app :is(.welcome h2, .sfs .stxt h2, .findus2 h2, .e2head h2, .comm2 h2),
+html.ty #app :is(.welcome h2, .sfs .stxt h2, .findus2 h2, .e2head h2, .comm2 h2) * {
+  font-family:
+    "IBM Plex Sans KR",
+    "Pretendard Variable",
+    -apple-system,
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    sans-serif !important;
+}
+
+html.ty #app :is(.welcome h2, .sfs .stxt h2, .findus2 h2, .e2head h2, .comm2 h2 .t-serif) {
+  font-weight: 700 !important;
+  letter-spacing: -0.04em !important;
+  line-height: 1.2 !important;
+}
+
+html.ty #app .home-fit .welcome p {
+  font-size: 17px !important;
+}
+@media (max-width: 768px) {
+  html.ty #app .home-fit .welcome p {
+    font-size: 16px !important;
+  }
+}
+
+html.ty #app .bento .bc.big .bcbg img {
+  object-position: 50% 40% !important;
+  filter: brightness(0.84) saturate(0.92);
+  /* 사진 확대 — scale 숫자가 클수록 설교자가 크게 보입니다 (1 = 확대 없음).
+     transform-origin 은 확대의 중심점(가로 세로)으로, 설교자 위치에 맞춰 두었습니다. */
+  transform: scale(1.6);
+  transform-origin: 51% 44%;
+}
+
+/* 세로 카드(함께 자라는 공동체) 사진 위치.
+   첫 번째 숫자가 클수록 사진의 오른쪽 부분이 더 보입니다 (50% = 가운데). */
+html.ty #app .bento .bc.tall .bcbg img {
+  object-position: 65% 50% !important;
+}
+
+/* =====================================================================
+   큰 카드(이번 주 설교) 배경 사진을 오른쪽으로 — 설교자가 제목 글자에서 떨어지게
+   · translate 의 % 가 클수록 사진이 더 오른쪽으로 갑니다 (PC / 핸드폰 따로)
+   · 밀려서 비는 왼쪽 끝은 mask 로 자연스럽게 어두워지게 했습니다 (카드 바탕색이 비칩니다)
+   ===================================================================== */
+html.ty #app .bento .bc.big {
+  background: #10161c;
+}
+html.ty #app .bento .bc.big .bcbg img {
+  translate: 9% 0;
+  mask-image: linear-gradient(90deg, transparent, #000 30%);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%);
+}
+@media (max-width: 900px) {
+  html.ty #app .bento .bc.big .bcbg img {
+    translate: 8% 0;
+  }
+}
+
+/* =====================================================================
+   "다가오는 행사" 카드 바탕색 — 갈색 대신 주변(짙은 남색 바탕 · 청록 강조색)과 어울리는 청록 → 남색
+   · 색 바꾸기 : background 의 세 가지 색 (왼쪽 위 → 오른쪽 아래 순서)
+   · 오른쪽 위의 은은한 빛 : 첫 줄 radial-gradient 의 0.22 (0 이면 없음)
+   ===================================================================== */
+html.ty #app .bento .bc.solid {
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(127, 227, 213, 0.22), transparent 55%),
+    linear-gradient(140deg, #12544d 0%, #143b52 52%, #1c2950 100%);
+}
+html.ty #app .bento .bc.solid .bline {
+  opacity: 0.45;
+  color: #c9f3ec;
+}
+html.ty #app .bento .bc.solid .bct small {
+  color: #9be8dc;
+}

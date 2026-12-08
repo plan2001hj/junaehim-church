@@ -1,0 +1,151 @@
+/* =====================================================================
+   기본 요소 스타일 (body · 제목 · 링크 · 버튼 초기화, 전역 글꼴 규칙)
+   ===================================================================== */
+
+:root {
+  color-scheme: dark;
+}
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+:root {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  overflow-x: hidden;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 60;
+  background: var(--band);
+}
+body {
+  background-color: var(--bg);
+  background-size: 18px 18px;
+}
+@media (max-width: 760px) {
+  body {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+  }
+}
+body {
+  background-image: none !important;
+  margin: 0;
+  font-size: 14px;
+}
+html.ty body {
+  font-family: var(--ds-sans);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  border-radius: 4px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  text-wrap: balance;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+html.ty h1,
+html.ty h2,
+html.ty h3,
+html.ty h4 {
+  font-family: var(--ds-sans);
+}
+
+p {
+  margin: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+[data-expand] {
+  will-change: clip-path;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+[data-iplay] {
+  cursor: pointer;
+}
+[data-iplay]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+img {
+  max-width: 100%;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html.ty :where(body *):not(svg *):not(pre):not(code) {
+  font-family: var(--ds-sans) !important;
+}
+
+html.ty body *:not(svg *) {
+  font-style: normal !important;
+}
+
+html.ty :is(h1, h2, h3, h4) :is(em, span) {
+  font-weight: inherit !important;
+}
+
+html.ty svg text {
+  font-family:
+    "Pretendard Variable",
+    Pretendard,
+    -apple-system,
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    sans-serif !important;
+}
+
+html.ty :is(button, input, select, textarea) {
+  font-family: inherit;
+}

@@ -1,0 +1,243 @@
+/* =====================================================================
+   가로 슬라이드 — src/components/common/Carousel.tsx
+   .pcar 틀 / .arr 화살표 / .spast 카드 줄 / .pcard 지난 설교 카드
+   ===================================================================== */
+
+.spast {
+  display: grid;
+  grid-auto-flow: column;
+  gap: 14px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scroll-snap-type: x mandatory;
+}
+
+.pcard {
+  display: grid;
+  gap: 8px;
+  scroll-snap-align: start;
+  align-content: start;
+}
+
+.pcard small {
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.pcard b {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.9em;
+}
+
+.pcar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+}
+@media (max-width: 560px) {
+  .pcar {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pcar .spast {
+  margin-top: 0;
+  scrollbar-width: none;
+  grid-auto-columns: minmax(220px, calc((100% - 42px) / 4));
+  scroll-behavior: smooth;
+}
+@media (max-width: 560px) {
+  .pcar .spast {
+    grid-auto-columns: 72%;
+  }
+}
+
+.pcar .spast::-webkit-scrollbar {
+  display: none;
+}
+
+.pcar .pcard small {
+  color: #9fb0ac;
+}
+
+.pcar .pcard b {
+  color: #eef4f2;
+}
+
+.arr {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  transition:
+    background 0.25s,
+    border-color 0.25s,
+    opacity 0.25s;
+  backdrop-filter: blur(6px);
+}
+.arr:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.arr svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (max-width: 560px) {
+  .pcar .arr {
+    display: none;
+  }
+}
+
+.arr:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.scar .scard2 {
+  scroll-snap-align: start;
+}
+
+.scar .scard2 b {
+  color: var(--ink);
+  font-size: 18px;
+}
+
+.scar .spast {
+  grid-auto-columns: calc((100% - 28px) / 3);
+  gap: 14px;
+}
+@media (max-width: 1000px) {
+  .scar .spast {
+    grid-auto-columns: calc((100% - 14px) / 2);
+  }
+}
+@media (max-width: 560px) {
+  .scar .spast {
+    grid-auto-columns: 86%;
+  }
+}
+
+.scar .scover {
+  aspect-ratio: 16/9;
+}
+
+.scar .spast.s2row {
+  grid-template-rows: repeat(2, auto);
+  grid-auto-columns: calc((100% - 42px) / 4);
+  row-gap: 32px;
+}
+@media (max-width: 900px) {
+  .scar .spast.s2row {
+    grid-auto-columns: 78%;
+  }
+}
+@media (max-width: 560px) {
+  .scar .spast.s2row {
+    grid-auto-columns: 84%;
+    row-gap: 22px;
+  }
+}
+
+.pcard .zoom {
+  border-radius: var(--r) !important;
+}
+html.brand .pcard .zoom::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  pointer-events: none;
+  z-index: 3;
+  background: var(--brand-grad);
+  opacity: 0;
+  transition: opacity 0.35s;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+html.brand .pcard .zoom {
+  position: relative;
+}
+html.brand .pcard:hover .zoom::after {
+  opacity: 1;
+}
+
+.pcard small em {
+  font-family: var(--font-ed);
+  color: var(--glow);
+}
+
+.pth .iplay {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+.iplay:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+
+.pcard > a {
+  display: grid;
+  gap: 8px;
+}
+
+.pcard .pth .pb {
+  position: absolute;
+  inset: auto auto 10px 10px;
+  margin: 0;
+  width: 38px;
+  height: 38px;
+  z-index: 2;
+  transition:
+    transform 0.3s var(--eo),
+    background 0.3s;
+}
+.pcard .pth:hover .pb {
+  border-color: var(--accent);
+  transform: scale(1.08);
+}
+
+.pcard .pth {
+  aspect-ratio: 16/9;
+  overflow: hidden;
+}
+
+.pcard .pth > .ph {
+  aspect-ratio: auto;
+  height: 100%;
+}
+
+html.brand .arr:hover:not(:disabled),
+html.brand .pcard .pth:hover .pb {
+  background: var(--cta) !important;
+  color: #fff !important;
+}

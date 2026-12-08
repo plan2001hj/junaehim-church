@@ -1,0 +1,317 @@
+/* =====================================================================
+   메인 ⑥ 세대마다 함께 — src/components/home/CommunityJourney.tsx
+   ===================================================================== */
+
+.t-sans {
+  font-family: var(--font-body);
+  line-height: 1.2;
+}
+
+.t-serif {
+  display: block;
+  font-family: var(--font-serif);
+  line-height: 1.04;
+}
+html.ty .t-serif {
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+}
+
+.t-serif em {
+  color: var(--accent);
+}
+
+.comm2 {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(110px, 11vw, 180px);
+  background-size: 20px 20px !important;
+}
+html.brand .comm2 {
+  background-color: #ffffff !important;
+  background-image: radial-gradient(rgba(22, 26, 38, 0.07) 1px, transparent 1.4px) !important;
+  color: #161a26;
+  --ink: #161a26;
+  --ink-2: #474d5c;
+  --ink-3: #5b6170;
+  --band-ink: #161a26;
+  --band-ink-2: #474d5c;
+  --line: rgba(22, 26, 38, 0.14);
+  --accent: #1a6e68;
+  --glow: #1a6e68;
+  --sun: #1a6e68;
+}
+
+.comm2 .wrap {
+  position: relative;
+}
+
+.c2head {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 24px 64px;
+  align-items: end;
+  margin-bottom: clamp(56px, 6vw, 96px);
+}
+@media (max-width: 1000px) {
+  .c2head {
+    grid-template-columns: 1fr;
+  }
+}
+
+.c2head .kicker {
+  grid-column: 1/-1;
+}
+
+.c2head h2 {
+  margin: 0;
+}
+
+.c2head p {
+  color: var(--ink-2);
+  max-width: 34ch;
+  margin-bottom: 6px;
+}
+
+.c2head .tlink {
+  grid-column: 2;
+  justify-self: start;
+}
+@media (max-width: 1000px) {
+  .c2head .tlink {
+    grid-column: 1;
+  }
+}
+
+.vine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 300px;
+  width: 100%;
+  height: calc(100% - 300px);
+  z-index: 0;
+  pointer-events: none;
+}
+@media (max-width: 1000px) {
+  .vine {
+    display: none;
+  }
+}
+
+.vine path {
+  fill: none;
+  stroke: var(--sun);
+  stroke-width: 1.4;
+  stroke-dasharray: 3 9;
+  opacity: 0.55;
+  vector-effect: non-scaling-stroke;
+}
+
+.journey2 {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 24px;
+  align-items: start;
+}
+@media (max-width: 1000px) {
+  .journey2 {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 14px;
+    row-gap: 28px;
+  }
+}
+
+.jc {
+  display: grid;
+  gap: 14px;
+  color: var(--ink);
+}
+@media (max-width: 1000px) {
+  .jc {
+    grid-column: auto !important;
+    margin-top: 0 !important;
+  }
+}
+
+.jimg {
+  position: relative;
+  overflow: hidden;
+}
+
+.jimg .pimg {
+  position: absolute;
+  inset: 0;
+  transition: transform 1.2s var(--eo);
+}
+
+.jc:hover .pimg {
+  transform: scale(1.05);
+}
+
+.jc .cap {
+  display: grid;
+  gap: 2px;
+}
+
+.jc .cap em {
+  font-family: var(--font-ed);
+  color: var(--sun);
+}
+html.ty #app .jc .cap em {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+}
+
+.jc .cap small {
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+}
+html.ty #app .jc .cap small {
+  font-size: var(--t-label) !important;
+}
+
+.jc .cap b {
+  transition: color 0.3s;
+}
+.jc:hover .cap b {
+  color: var(--accent);
+}
+html.ty #app .jc .cap b {
+  font-size: clamp(17px, calc(1.4vw / var(--z)), 20px) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.4 !important;
+}
+
+.j1 {
+  grid-column: 1/5;
+}
+
+.j1 .jimg {
+  aspect-ratio: 1/1;
+}
+
+.j2 {
+  grid-column: 6/9;
+  margin-top: 120px;
+}
+
+.j2 .jimg {
+  aspect-ratio: 3/4;
+}
+
+.j3 {
+  grid-column: 10/13;
+  margin-top: -40px;
+}
+
+.j3 .jimg {
+  aspect-ratio: 4/5;
+}
+
+.j4 {
+  grid-column: 2/8;
+  margin-top: 72px;
+}
+
+.j4 .jimg {
+  aspect-ratio: 16/10;
+}
+
+.j5 {
+  grid-column: 9/12;
+  margin-top: 160px;
+}
+
+.j5 .jimg {
+  aspect-ratio: 1/1;
+}
+
+.j6 {
+  grid-column: 4/11;
+  margin-top: 72px;
+}
+
+.j6 .jimg {
+  aspect-ratio: 21/9;
+}
+/* 장년·자치회 사진: 머리가 잘리지 않게 사진의 위쪽이 보이도록 (숫자가 작을수록 사진이 아래로 내려옴) */
+.j6 .jimg .pimg {
+  object-position: 50% 0%;
+}
+
+.j1 .cap,
+.j5 .cap {
+  padding-left: 12%;
+}
+@media (max-width: 1000px) {
+  .j1 .cap,
+  .j5 .cap {
+    padding-left: 0;
+  }
+}
+@media (max-width: 1000px) {
+  .jc:nth-child(even) {
+    margin-top: 48px !important;
+  }
+}
+@media (max-width: 1000px) {
+  .jc .jimg {
+    aspect-ratio: 4/5 !important;
+  }
+}
+
+html.brand .comm2 :is(h2, h3, b, strong, .cap b, .cap strong) {
+  color: #161a26;
+}
+
+html.brand .comm2 .vine path {
+  stroke: rgba(26, 110, 104, 0.55) !important;
+}
+
+html.ty :is(.c2head h2, .comm2 h2) {
+  font-weight: 800 !important;
+  letter-spacing: -0.035em !important;
+}
+
+html.ty #app .comm2 h2 {
+  font-size: var(--h-sec) !important;
+  line-height: 1.25 !important;
+}
+
+html.ty #app .comm2 h2 .t-sans {
+  display: block;
+  font-size: 0.56em !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.01em !important;
+  opacity: 0.75;
+  margin-bottom: 6px;
+}
+
+html.ty #app .comm2 h2 .t-serif {
+  font-size: 1em !important;
+}
+
+html.ty #app section.comm2 .c2head h2 .t-sans {
+  font-size: 1em !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.04em !important;
+  line-height: 1.2 !important;
+  opacity: 1 !important;
+  margin-bottom: 0 !important;
+}
+
+html.ty #app section.comm2 .c2head h2,
+html.ty #app section.comm2 .c2head h2 .t-serif {
+  font-size: clamp(42px, calc(4.6vw / var(--z)), 66px) !important;
+  line-height: 1.12 !important;
+}
+@media (max-width: 768px) {
+  html.ty #app section.comm2 .c2head h2,
+  html.ty #app section.comm2 .c2head h2 .t-serif {
+    font-size: clamp(42px, 11.8vw, 50px) !important;
+  }
+}

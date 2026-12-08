@@ -1,0 +1,1969 @@
+/* =====================================================================
+   주일 설교 페이지 — src/app/sermon/page.tsx
+   ===================================================================== */
+
+.swhero {
+  background: linear-gradient(180deg, #191612 0%, #2b251e 55%, var(--bg) 100%);
+  padding-block: 110px 72px;
+}
+@media (max-width: 560px) {
+  .swhero {
+    padding-block: 90px 48px;
+  }
+}
+.swhero {
+  padding-bottom: 48px;
+  padding-top: 96px;
+}
+
+.swhead {
+  margin-bottom: 24px;
+}
+
+.swgrid {
+  display: grid;
+  gap: clamp(20px, calc(3vw / var(--z)), 36px);
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr) 380px;
+}
+@media (min-width: 901px) {
+  .swgrid {
+    align-items: stretch;
+  }
+}
+@media (max-width: 900px) {
+  .swgrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+#archive {
+  scroll-margin-top: 90px;
+}
+
+.swmain {
+  display: grid;
+  gap: 22px;
+}
+@media (min-width: 901px) {
+  .swmain {
+    align-content: start;
+  }
+}
+
+.hinfo {
+  display: grid;
+  gap: 10px;
+}
+
+.hinfo .hrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.hinfo h2 {
+  font-size: clamp(22px, calc(2.4vw / var(--z)), 32px);
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+}
+
+.hinfo .meta {
+  color: var(--ink-3);
+  margin-top: 6px;
+}
+
+.hinfo .tag {
+  width: fit-content;
+}
+
+.arcbar {
+  position: sticky;
+  top: 64px;
+  z-index: 5;
+  display: grid;
+  gap: 10px;
+  padding: 14px 0;
+  margin: -14px 0 20px;
+  background: var(--bg-soft);
+}
+@media (max-width: 700px) {
+  .arcbar {
+    top: 56px;
+  }
+}
+.arcbar {
+  transition: top 0.55s var(--eo);
+  grid-template-columns: 1fr auto auto auto;
+}
+@media (max-width: 700px) {
+  .arcbar {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+.arcbar .search {
+  min-width: 0;
+}
+@media (max-width: 700px) {
+  .arcbar .search {
+    grid-column: 1/-1;
+  }
+}
+
+.arcbar select {
+  height: 52px;
+  padding: 0 36px 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+}
+@media (max-width: 700px) {
+  .arcbar select {
+    height: 44px;
+    min-width: 0;
+    font-size: 13px;
+    padding: 0 24px 0 10px;
+  }
+}
+
+.agrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px 16px;
+}
+@media (max-width: 1000px) {
+  .agrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 700px) {
+  .agrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 12px;
+  }
+}
+
+.scell {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.scell .th {
+  position: relative;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  background: #111;
+}
+.scell .th::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(20, 15, 11, 0.6));
+}
+.scell .th {
+  border-radius: 2px !important;
+}
+
+.scell .th .pimg {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.8s var(--ease);
+}
+
+.scell .pb {
+  position: absolute;
+  inset: auto auto 10px 10px;
+  margin: 0;
+  width: 34px;
+  height: 34px;
+  z-index: 1;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: 0.3s var(--ease);
+}
+.scell .pb::after {
+  border-left-width: 10px;
+  border-top-width: 6px;
+  border-bottom-width: 6px;
+  margin-left: 2px;
+}
+.scell:hover .pb {
+  opacity: 1;
+  transform: none;
+  border-color: var(--accent);
+}
+
+.scell .dt {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 1;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.scell:hover .pimg {
+  transform: scale(1.06);
+}
+
+.scell small {
+  font-size: 12px;
+  color: var(--glow);
+  font-weight: 600;
+}
+
+.scell b {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.scell:hover b {
+  color: var(--accent);
+}
+@media (max-width: 700px) {
+  .scell b {
+    font-size: 14px;
+  }
+}
+
+.rvi.pre .pimg {
+  transform: scale(1.2);
+}
+
+.swhead h2 {
+  font-size: clamp(34px, calc(4.2vw / var(--z)), 56px);
+  margin-top: 8px;
+}
+html.ty .swhead h2 {
+  font-weight: 800 !important;
+  letter-spacing: -0.035em !important;
+}
+
+.svhero .bg {
+  container-type: size;
+}
+
+.svhero .bg > img {
+  animation: vframe 24s linear infinite;
+  animation-delay: calc(var(--i) * 6s);
+}
+/* 배경 사진이 한 장뿐일 때: 번갈아 사라지지 않고 계속 보이게 */
+.svhero .bg.one > img {
+  animation: none;
+  opacity: 1;
+}
+
+.svhero .vlive {
+  top: 96px;
+}
+
+.svhero .vmute {
+  top: 92px;
+}
+
+.svhero h1.svtitle {
+  font-size: clamp(40px, 5.6vw, 88px);
+  line-height: 1.12;
+  max-width: 16ch;
+}
+@media (max-width: 700px) {
+  .svhero h1.svtitle {
+    font-size: 34px;
+  }
+}
+
+.svhero h1.svtitle .ln > span {
+  font-family: var(--font-body) !important;
+  font-weight: 700 !important;
+}
+
+.svhero .acts {
+  display: flex;
+  gap: 28px;
+  margin-top: 8px;
+}
+@media (max-width: 700px) {
+  .svhero .acts {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+}
+.svhero .acts {
+  align-items: center;
+}
+
+.svhero .vprog {
+  z-index: 3;
+}
+
+.arctags {
+  grid-column: 1/-1;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.arctags button {
+  flex: none;
+  height: 38px;
+  padding: 0 15px;
+  border-radius: 2px;
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+.arctags button:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.arctags button em {
+  font-size: 12px;
+  color: var(--ink-3);
+  font-weight: 500;
+}
+
+.arctags button.on {
+  border-color: var(--accent);
+}
+
+.scell .tgs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.scell .tgs i {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.scell .tgs i.on {
+  color: var(--accent);
+}
+
+.arcnow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.arcnow span {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.scell .th.playing {
+  overflow: visible;
+}
+.scell .th.playing::after {
+  display: none;
+}
+
+.scell .th .iplay {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+.scell .sc-t {
+  display: grid;
+  gap: 8px;
+}
+
+.scell .th:hover .pb {
+  opacity: 1;
+  transform: none;
+  border-color: var(--accent);
+}
+
+.svhero .acts .sfs-cta {
+  margin-top: 0;
+  height: 56px;
+}
+
+.svhero .acts .ytbtn {
+  height: 56px;
+}
+
+html.brand .scell:hover .pb,
+html.brand .arctags button.on,
+html.brand .scell .th:hover .pb {
+  background: var(--cta) !important;
+  color: #fff !important;
+}
+
+html.brand .arctags button.on em,
+html.brand [data-comp="TopicTags"] .on em {
+  color: #fff !important;
+}
+
+html.ty .swhero .wqh small {
+  font-weight: 700 !important;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+html.ty .swhero .wqh b {
+  font-weight: 800;
+}
+
+html.ty .swhero .wqi.on .th::after {
+  font-weight: 800;
+}
+
+html.ty .swhero .wqi b {
+  font-weight: 800 !important;
+}
+
+/* =====================================================================
+   설교 시리즈 카드 — 이미지 없이 색 + 흰 선 그림 + 숫자
+   (src/components/sermon/SeriesShelf.tsx)
+   · 카드 색: .c1 ~ .c7 이 순서대로 입혀집니다. --c1(밝은 쪽) · --c2(어두운 쪽)로 바꿉니다.
+   · PC 4칸 → 태블릿 3칸 → 모바일 2칸
+   ===================================================================== */
+.ss-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+@media (max-width: 1100px) {
+  .ss-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .ss-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+.ss-card {
+  --c1: #80592a;
+  --c2: #4f3516;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 300px;
+  padding: 24px 24px 20px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--r);
+  background: linear-gradient(150deg, var(--c1), var(--c2));
+  color: #fff;
+  transition:
+    transform 0.45s var(--eo),
+    border-color 0.3s,
+    box-shadow 0.45s;
+}
+.ss-card.c1 { --c1: #80592a; --c2: #4f3516; } /* 황토 */
+.ss-card.c2 { --c1: #3f6f34; --c2: #27471f; } /* 녹색 */
+.ss-card.c3 { --c1: #1c6170; --c2: #113d48; } /* 청록 */
+.ss-card.c4 { --c1: #29407e; --c2: #19274f; } /* 파랑 */
+.ss-card.c5 { --c1: #4a2c7a; --c2: #2c1a4c; } /* 보라 */
+.ss-card.c6 { --c1: #6a2262; --c2: #3c123b; } /* 보랏빛 자주 */
+.ss-card.c7 { --c1: #7a2740; --c2: #481524; } /* 자주 */
+
+/* 오른쪽 위의 옅은 원 장식 */
+.ss-card::before {
+  content: "";
+  position: absolute;
+  top: -34%;
+  right: -30%;
+  width: 92%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  z-index: -1;
+  transition: transform 0.8s var(--eo);
+}
+.ss-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 255, 255, 0.42);
+  box-shadow: 0 26px 44px -26px rgba(0, 0, 0, 0.8);
+}
+.ss-card:hover::before {
+  transform: scale(1.08);
+}
+
+.ss-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ss-no {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.66);
+}
+.ss-ico {
+  width: 54px;
+  height: 54px;
+  margin: -4px -4px 0 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.95;
+  transition: transform 0.6s var(--eo);
+}
+.ss-card:hover .ss-ico {
+  transform: translateY(-3px) scale(1.06);
+}
+.ss-en {
+  margin-top: auto;
+  padding-top: 26px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
+}
+html.ty #app .ss-card .ss-title {
+  margin-top: 6px;
+  font-size: clamp(22px, calc(1.9vw / var(--z)), 27px) !important;
+  font-weight: 800 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.035em !important;
+  word-break: keep-all;
+}
+.ss-foot {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 14px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+.ss-count {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.85);
+  white-space: nowrap;
+}
+html.ty #app .ss-card .ss-count b {
+  margin-right: 2px;
+  font-size: 38px !important;
+  font-weight: 800 !important;
+  line-height: 0.9 !important;
+  letter-spacing: -0.04em !important;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+.ss-count em {
+  display: inline-block;
+  padding: 5px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  font-style: normal;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.ss-meta {
+  display: grid;
+  gap: 2px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.72);
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+}
+.ss-meta span:first-child:not(:last-child) {
+  font-weight: 700;
+  color: #a8ebe1;
+}
+.ss-foot i {
+  font-style: normal;
+  font-size: 16px;
+  line-height: 1.2;
+  color: rgba(255, 255, 255, 0.7);
+  transition:
+    transform 0.4s var(--eo),
+    color 0.3s;
+}
+.ss-card:hover .ss-foot i {
+  transform: translateX(4px);
+  color: #fff;
+}
+/* 아직 설교가 없는 시리즈 */
+.ss-card.soon {
+  background: linear-gradient(150deg, color-mix(in srgb, var(--c1) 55%, #1c1a17), color-mix(in srgb, var(--c2) 55%, #14120f));
+}
+
+@media (max-width: 760px) {
+  .ss-card {
+    min-height: 228px;
+    padding: 18px 16px 14px;
+  }
+  .ss-ico {
+    width: 40px;
+    height: 40px;
+  }
+  .ss-no {
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+  }
+  .ss-en {
+    padding-top: 16px;
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+  }
+  html.ty #app .ss-card .ss-title {
+    font-size: 19px !important;
+  }
+  .ss-foot {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 12px;
+  }
+  .ss-foot i {
+    display: none;
+  }
+  html.ty #app .ss-card .ss-count b {
+    font-size: 28px !important;
+  }
+  .ss-meta {
+    font-size: 11.5px;
+  }
+}
+
+/* =====================================================================
+   최신 설교 — 큰 화면의 대표 사진 (누르면 영상 재생)
+   사진은 LatestPlayer.tsx 의 POSTER 에서 바꿉니다.
+   · object-position : 사진이 잘리는 기준 위치 (center 30% = 위쪽을 조금 더 보여 줌)
+   ===================================================================== */
+.lposter {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r);
+  overflow: hidden;
+  background: #000;
+  cursor: pointer;
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.8);
+}
+.lposter img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  transition: transform 0.9s var(--eo);
+}
+.lposter::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 12, 16, 0.08), rgba(10, 12, 16, 0.38));
+  transition: background 0.3s;
+}
+.lposter:hover img {
+  transform: scale(1.03);
+}
+.lp-play {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  color: #16130f;
+  box-shadow: 0 12px 34px -8px rgba(0, 0, 0, 0.6);
+  transition: transform 0.4s var(--eo);
+}
+.lp-play svg {
+  width: 34px;
+  height: 34px;
+  margin-left: 3px;
+  fill: currentColor;
+}
+.lposter:hover .lp-play {
+  transform: scale(1.08);
+}
+@media (max-width: 760px) {
+  .lp-play {
+    width: 60px;
+    height: 60px;
+  }
+  .lp-play svg {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+/* =====================================================================
+   전체 설교 목록 — 줄 리스트 (src/components/sermon/SermonArchive.tsx)
+   한 줄 = 왼쪽 썸네일 + 오른쪽 [날짜 · 분류] / 제목 / [성경 본문 · 주제]
+   · PC 2열, 태블릿·모바일 1열. 한 쪽에 16편 (SermonArchive.tsx 의 PER_PAGE)
+   · 줄 사이 여백 : .arow 의 padding 위아래 숫자 / 두 열 사이 : .alist 의 column-gap
+   · 썸네일 크기 : .arow 의 grid-template-columns 첫 숫자
+   ===================================================================== */
+.alist {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 56px;
+  margin-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.scell.arow {
+  display: grid;
+  grid-template-columns: 208px minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  padding: 22px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.scell.arow .th {
+  border-radius: 8px !important;
+}
+.scell.arow .th::after {
+  background: linear-gradient(180deg, transparent 55%, rgba(20, 15, 11, 0.35));
+}
+/* 재생 버튼 — 썸네일 가운데 */
+.scell.arow .pb {
+  inset: 0;
+  margin: auto;
+  width: 44px;
+  height: 44px;
+}
+.ar-body {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+}
+.ar-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.ar-meta time {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.62);
+}
+.ar-kind {
+  position: relative;
+  padding-left: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.5);
+}
+.ar-kind::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 1px;
+  height: 11px;
+  margin-top: -5.5px;
+  background: rgba(255, 255, 255, 0.24);
+}
+/* 시리즈에 속한 설교는 민트색으로 구분 */
+.ar-kind.ser {
+  color: var(--accent);
+}
+html.ty #app .arow .ar-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: clamp(18px, calc(1.45vw / var(--z)), 21px) !important;
+  font-weight: 700 !important;
+  line-height: 1.42 !important;
+  letter-spacing: -0.03em !important;
+  word-break: keep-all;
+  color: #fff;
+  transition: color 0.25s;
+}
+html.ty #app .arow .ar-title:hover,
+html.ty #app .arow:has(.th:hover) .ar-title {
+  color: var(--accent);
+}
+.ar-sub {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.ar-scr {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.82);
+  font-variant-numeric: tabular-nums;
+}
+.ar-sub i {
+  font-style: normal;
+  color: rgba(255, 255, 255, 0.46);
+}
+.ar-sub i.on {
+  font-weight: 700;
+  color: var(--accent);
+}
+/* 필터 줄과 목록 사이를 조금 띄움 */
+#archive .arcbar {
+  margin-bottom: 28px;
+}
+#archive .arcpager {
+  margin-top: 40px;
+}
+
+@media (max-width: 1100px) {
+  .alist {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 700px) {
+  .scell.arow {
+    grid-template-columns: 124px minmax(0, 1fr);
+    gap: 16px;
+    padding: 18px 0;
+  }
+  .scell.arow .th {
+    border-radius: 6px !important;
+  }
+  .scell.arow .pb {
+    width: 34px;
+    height: 34px;
+  }
+  .ar-body {
+    gap: 6px;
+  }
+  .ar-meta,
+  .ar-sub {
+    font-size: 12.5px;
+  }
+  html.ty #app .arow .ar-title {
+    font-size: 16.5px !important;
+  }
+  .ar-scr {
+    padding: 2px 8px;
+  }
+}
+
+/* =====================================================================
+   최신 설교 — 왼쪽(영상 + 제목)을 한 장의 카드로 묶음
+   오른쪽 재생목록과 같은 테두리·바탕을 써서 두 칸이 한 쌍으로 보이게 합니다.
+   · 영상은 카드 위쪽에 꽉 차게, 제목·정보는 그 아래 칸에 여백을 두고 놓입니다.
+   · 정보 칸 여백 : .swmain .hinfo 의 padding
+   ===================================================================== */
+.swhero .swmain {
+  gap: 0;
+  align-content: stretch;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--bg-soft);
+}
+.swhero .wq.hq {
+  border-radius: var(--r);
+}
+/* 영상(대표 사진)은 카드 안에 꽉 차게 — 따로 둥글리거나 그림자를 주지 않음 */
+.swhero .swmain .lposter,
+.swhero .swmain .yt {
+  border-radius: 0 !important;
+  box-shadow: none;
+}
+.swhero .swmain .hinfo {
+  align-content: center;
+  gap: 14px;
+  padding: 26px 30px 28px;
+  border-top: 1px solid var(--line);
+}
+.swhero .hinfo .hrow {
+  align-items: flex-end;
+  flex-wrap: nowrap;
+  gap: 28px;
+}
+html.ty #app .swhero .hinfo h2 {
+  font-size: clamp(24px, calc(2.3vw / var(--z)), 32px) !important;
+  line-height: 1.3 !important;
+  word-break: keep-all;
+}
+.swhero .hinfo .meta {
+  margin-top: 10px;
+  font-size: 14.5px;
+  font-variant-numeric: tabular-nums;
+}
+/* 자세히 보기 버튼 */
+.hmore {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 20px;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #fff;
+  transition:
+    border-color 0.25s,
+    background 0.25s,
+    color 0.25s;
+}
+.hmore i {
+  font-style: normal;
+  transition: transform 0.35s var(--eo);
+}
+.hmore:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #10201d;
+}
+.hmore:hover i {
+  transform: translateX(4px);
+}
+@media (max-width: 760px) {
+  .swhero .swmain .hinfo {
+    gap: 12px;
+    padding: 20px 18px 22px;
+  }
+  .swhero .hinfo .hrow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+  }
+  .hmore {
+    justify-content: center;
+  }
+}
+
+/* =====================================================================
+   최신 설교 — 제목 칸을 위 영상과 이어 주기
+   영상(사진)을 위아래로 뒤집어 흐리게 깐 뒤 아래로 갈수록 카드 바탕색으로 사라지게 해서,
+   영상의 색이 제목 칸으로 번져 내려오는 것처럼 보입니다. 영상과 제목 사이의 선은 없앴습니다.
+   · 번지는 색의 진하기 : .hamb img 의 brightness (클수록 밝고 진함)
+   · 번지는 길이 : .hamb::after 의 % 숫자
+   ===================================================================== */
+.swhero .swmain .hinfo {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-top: 0;
+  padding-top: 30px;
+}
+.swhero .hinfo > :not(.hamb) {
+  position: relative;
+  z-index: 1;
+}
+.hamb {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+.hamb img {
+  position: absolute;
+  left: -8%;
+  top: -40px;
+  width: 116%;
+  height: calc(100% + 120px);
+  object-fit: cover;
+  object-position: center bottom;
+  transform: scaleY(-1);
+  filter: blur(34px) saturate(1.25) brightness(0.62);
+}
+.hamb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(27, 24, 20, 0.1) 0%, rgba(27, 24, 20, 0.62) 55%, var(--bg-soft) 100%);
+}
+
+/* =====================================================================
+   맨 위 배너 사진을 오른쪽으로 — 설교자가 제목 글자에 가리지 않게 (PC 만)
+   · translate 의 % 가 클수록 사진이 더 오른쪽으로 갑니다
+   · 밀려서 비는 왼쪽 끝은 mask 로 자연스럽게 어두워지게 했습니다
+   ===================================================================== */
+@media (min-width: 901px) {
+  html.ty #app .svhero .bg > img {
+    translate: 14% 0;
+    mask-image: linear-gradient(90deg, transparent, #000 26%);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 26%);
+  }
+}
+
+/* =====================================================================
+   최신 설교 큰 이미지 톤다운 — 색을 빼고 살짝 어둡게 (재생 전 사진에만 적용)
+   · saturate : 색의 진하기 (1 = 원래, 작을수록 차분)
+   · brightness : 밝기 (1 = 원래, 작을수록 어두움)
+   · ::after 의 뒤쪽 숫자들 : 위에 덮는 어두운 막의 진하기
+   · 마우스를 올리면 원래 색으로 또렷하게 보입니다
+   ===================================================================== */
+html.ty #app .lposter img {
+  filter: saturate(0.62) brightness(0.78) contrast(0.96);
+  transition: transform 0.9s var(--eo), filter 0.4s;
+}
+html.ty #app .lposter::after {
+  background: linear-gradient(180deg, rgba(14, 16, 22, 0.28), rgba(14, 16, 22, 0.52));
+}
+/* 마우스를 올리면 톤다운을 풀어 원래 색으로 또렷하게 (덮고 있던 어두운 막도 거의 걷힘) */
+html.ty #app .lposter:hover img {
+  filter: saturate(1.04) brightness(1) contrast(1.03);
+}
+html.ty #app .lposter::after {
+  transition: opacity 0.4s;
+}
+html.ty #app .lposter:hover::after {
+  opacity: 0.15;
+}
+
+/* 맨 위 배너 사진 — 핸드폰에서도 살짝 오른쪽으로.
+   첫 번째 숫자가 작을수록 사진이 오른쪽으로 갑니다 (50% = 가운데) */
+@media (max-width: 900px) {
+  html.ty #app .svhero .bg > img {
+    object-position: 46% 50% !important;
+  }
+}
+
+/* 최신 설교 큰 이미지 — 톤다운을 덜어 더 잘 보이게 (마우스를 올리면 원래 색 그대로)
+   숫자를 1에 가깝게 할수록 원본에 가까워집니다. 덮는 막은 뒤쪽 숫자(0.1 / 0.3)가 작을수록 옅어집니다. */
+html.ty #app .lposter img {
+  filter: saturate(0.86) brightness(0.93) contrast(1);
+}
+html.ty #app .lposter::after {
+  background: linear-gradient(180deg, rgba(14, 16, 22, 0.1), rgba(14, 16, 22, 0.3));
+}
+
+/* =====================================================================
+   최신 설교 — 왼쪽(영상 + 정보) · 오른쪽(재생목록) 다시 정리
+   두 칸을 같은 모서리(18px) · 같은 테두리 · 같은 높이로 맞춰 한 쌍으로 보이게 합니다.
+   [왼쪽 정보 칸]  분류 → 제목 → 날짜/본문/설교(작은 이름표 + 값) → 버튼 두 개(설교 재생 · 자세히 보기)
+   [오른쪽 목록]   번호 · 사진 · 제목(두 줄까지) · 날짜. 고른 설교는 왼쪽 초록 선 + 밝은 바탕 + "재생 중"
+   · 제목 크기 : .hi2 h2 / 정보 글자 : .hi2-facts dd / 목록 제목 : .swhero .wqi b
+   · 강조색 : #2aa58c (버튼 · 선) / 오른쪽 칸 너비 : .swgrid 의 400px
+   ===================================================================== */
+@media (min-width: 901px) {
+  html.ty #app .swgrid {
+    grid-template-columns: minmax(0, 1fr) 400px;
+    gap: 24px;
+  }
+}
+html.ty #app .swhero .swmain,
+html.ty #app .swhero .wq.hq {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px !important;
+  background: #1b1814;
+  box-shadow: 0 30px 60px -44px rgba(0, 0, 0, 0.9);
+}
+
+/* ---------- 왼쪽 정보 칸 ---------- */
+html.ty #app .swhero .swmain .hinfo {
+  padding: 30px 34px 32px;
+}
+.hi2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 14px 32px;
+}
+.hi2-top {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hi2-now {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #7fe3d5;
+}
+.hi2-now i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #7fe3d5;
+  animation: crossPulse 1.6s ease-in-out infinite;
+}
+html.ty #app .swhero .hi2 h2 {
+  grid-column: 1 / -1;
+  font-size: clamp(26px, calc(2.6vw / var(--z)), 38px) !important;
+  font-weight: 800;
+  line-height: 1.25 !important;
+  letter-spacing: -0.035em;
+  word-break: keep-all;
+  color: #fff;
+}
+.hi2-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 0;
+  margin: 6px 0 0;
+}
+.hi2-facts > div {
+  display: grid;
+  gap: 5px;
+  padding-right: 26px;
+  margin-right: 26px;
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+}
+.hi2-facts > div:last-child {
+  padding-right: 0;
+  margin-right: 0;
+  border-right: 0;
+}
+.hi2-facts dt {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.5);
+}
+.hi2-facts dd {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.94);
+}
+.hi2-acts {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hi2-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 22px 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #2aa58c;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.25s, transform 0.35s var(--eo);
+}
+.hi2-play:hover {
+  background: #33b89d;
+  transform: translateY(-2px);
+}
+.hi2-play svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+html.ty #app .hi2 .hmore {
+  height: 48px;
+}
+
+/* ---------- 오른쪽 재생목록 ---------- */
+html.ty #app .swhero .wqh {
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  padding: 24px 24px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+html.ty #app .swhero .wqh b {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+html.ty #app .swhero .wqh span {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.8);
+}
+html.ty #app .swhero .wql {
+  gap: 0;
+  padding: 8px 10px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+html.ty #app .swhero .wql .wqi {
+  position: relative;
+  grid-template-columns: 22px 116px minmax(0, 1fr);
+  gap: 12px;
+  padding: 11px 10px;
+  border-radius: 12px;
+}
+html.ty #app .swhero .wql .wqi + .wqi::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 44px;
+  right: 10px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.06);
+}
+html.ty #app .swhero .wqi .n {
+  width: 22px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.4);
+}
+html.ty #app .swhero .wqi .th {
+  border-radius: 8px !important;
+}
+html.ty #app .swhero .wqi b {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.42;
+  letter-spacing: -0.025em;
+  word-break: keep-all;
+  color: rgba(255, 255, 255, 0.92);
+}
+html.ty #app .swhero .wqi small {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+html.ty #app .swhero .wqi small em {
+  font-style: normal;
+  font-weight: 800;
+  color: #7fe3d5;
+}
+html.ty #app .swhero .wqi:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+html.ty #app .swhero .wqi:hover b {
+  color: #fff;
+}
+/* 고른 설교 */
+html.ty #app .swhero .wqi.on {
+  background: rgba(42, 165, 140, 0.16);
+  box-shadow: inset 3px 0 0 #2aa58c;
+}
+html.ty #app .swhero .wqi.on::before,
+html.ty #app .swhero .wqi.on + .wqi::before {
+  display: none;
+}
+html.ty #app .swhero .wqi.on .n {
+  color: #7fe3d5;
+}
+html.ty #app .swhero .wqi.on b {
+  color: #fff;
+}
+/* 사진 위의 움직이는 막대 */
+.wqi .th .eq {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  padding-bottom: 12px;
+  background: rgba(10, 14, 18, 0.5);
+}
+.wqi .th .eq i {
+  width: 3px;
+  height: 16px;
+  border-radius: 2px;
+  background: #7fe3d5;
+  transform-origin: bottom;
+  animation: eqBar 1s ease-in-out infinite;
+}
+.wqi .th .eq i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.wqi .th .eq i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes eqBar {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wqi .th .eq i,
+  .hi2-now i {
+    animation: none;
+  }
+}
+html.ty #app .swhero .hqmore {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #7fe3d5;
+  transition: background 0.25s;
+}
+html.ty #app .swhero .hqmore:hover {
+  background: rgba(42, 165, 140, 0.14);
+}
+.hqmore i {
+  font-style: normal;
+}
+@media (max-width: 900px) {
+  html.ty #app .swhero .wql {
+    max-height: 430px;
+  }
+}
+@media (max-width: 760px) {
+  html.ty #app .swhero .swmain .hinfo {
+    padding: 22px 20px 24px;
+  }
+  .hi2 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .hi2-facts > div {
+    padding-right: 18px;
+    margin-right: 18px;
+  }
+  .hi2-facts dd {
+    font-size: 15px;
+  }
+  .hi2-acts {
+    margin-top: 8px;
+  }
+  .hi2-acts > * {
+    flex: 1 1 0;
+    justify-content: center;
+  }
+  html.ty #app .swhero .wqh {
+    padding: 20px 18px 16px;
+  }
+  html.ty #app .swhero .wql .wqi {
+    grid-template-columns: 20px 104px minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px 8px;
+  }
+}
+
+/* ---------- 최신 설교 · 2차 다듬기 ----------
+   [왼쪽] 제목 아래에 가는 선을 긋고, 그 아래 한 줄에 정보(날짜·본문·설교)와 버튼을 나란히.
+          흐리게 번지던 배경은 빼고 차분한 단색 칸으로 (글자가 또렷해짐)
+   [오른쪽] 번호를 사진 위 작은 이름표로 올려 제목 칸을 넓힘 · 줄 간격을 넉넉히 ·
+            스크롤 막대는 가는 선으로 · 목록 아래쪽은 서서히 사라지게 */
+html.ty #app .swhero .hamb {
+  display: none;
+}
+html.ty #app .swhero .swmain .hinfo {
+  padding: 30px 36px 32px;
+  background: linear-gradient(180deg, #23201b 0%, #1b1814 100%);
+}
+.hi2 {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.hi2-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  margin-top: 12px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.hi2-facts {
+  margin: 0;
+}
+html.ty #app .swhero .wql {
+  padding: 10px 12px 22px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 40px), transparent);
+  mask-image: linear-gradient(180deg, #000 calc(100% - 40px), transparent);
+}
+html.ty #app .swhero .wql::-webkit-scrollbar {
+  width: 6px;
+}
+html.ty #app .swhero .wql::-webkit-scrollbar-thumb {
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.2);
+}
+html.ty #app .swhero .wql::-webkit-scrollbar-button {
+  display: none;
+}
+html.ty #app .swhero .wql .wqi {
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 14px;
+  padding: 12px;
+}
+html.ty #app .swhero .wql .wqi + .wqi::before {
+  left: 12px;
+  right: 12px;
+}
+/* 번호 — 사진 왼쪽 위의 작은 이름표 */
+html.ty #app .swhero .wqi .n {
+  position: absolute;
+  z-index: 2;
+  left: 18px;
+  top: 18px;
+  width: auto;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(10, 12, 16, 0.72);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #fff;
+}
+html.ty #app .swhero .wqi.on .n {
+  background: #2aa58c;
+  color: #fff;
+}
+html.ty #app .swhero .wqi b {
+  font-size: 15.5px;
+}
+html.ty #app .swhero .wqi small {
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  margin-top: 7px;
+}
+html.ty #app .swhero .wqi small span::before {
+  content: "·";
+  margin-right: 8px;
+  opacity: 0.6;
+}
+@media (max-width: 760px) {
+  html.ty #app .swhero .swmain .hinfo {
+    padding: 22px 20px 24px;
+  }
+  .hi2-foot {
+    gap: 18px;
+    padding-top: 20px;
+  }
+  .hi2-acts {
+    width: 100%;
+    margin-top: 0;
+  }
+  html.ty #app .swhero .wql .wqi {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 12px;
+    padding: 10px;
+  }
+  html.ty #app .swhero .wqi .n {
+    left: 15px;
+    top: 15px;
+  }
+}
+
+/* =====================================================================
+   설교 시리즈 카드 — 다듬기 (위 "설교 시리즈 카드" 묶음보다 뒤에 있어 이 값이 적용됩니다)
+   · 첫 번째(최근) 시리즈는 두 칸 너비 → PC에서 4칸 두 줄이 빈칸 없이 딱 맞습니다
+   · 모서리를 다른 카드들과 같은 18px로, 아래쪽을 살짝 어둡게 눌러 글자가 또렷하게
+   · 그림은 반투명 둥근 바탕 위에, 화살표는 둥근 버튼으로 (올리면 흰색으로 채워짐)
+   · 색을 더 차분하게/선명하게 : .ss-card 의 background 첫 줄(어둡게 덮는 막)의 숫자
+   ===================================================================== */
+html.ty #app .ss-grid {
+  gap: 18px;
+}
+html.ty #app .ss-card {
+  min-height: 320px;
+  padding: 26px 26px 22px;
+  border-radius: 18px;
+  border-color: rgba(255, 255, 255, 0.12);
+  background:
+    linear-gradient(180deg, rgba(10, 10, 12, 0) 35%, rgba(10, 10, 12, 0.34) 100%),
+    linear-gradient(150deg, var(--c1), var(--c2));
+  box-shadow: 0 24px 50px -38px rgba(0, 0, 0, 0.9);
+}
+html.ty #app .ss-card.soon {
+  background:
+    linear-gradient(180deg, rgba(10, 10, 12, 0) 35%, rgba(10, 10, 12, 0.34) 100%),
+    linear-gradient(150deg, color-mix(in srgb, var(--c1) 50%, #1c1a17), color-mix(in srgb, var(--c2) 50%, #14120f));
+}
+html.ty #app .ss-card::before {
+  top: -30%;
+  right: -22%;
+  width: 78%;
+  max-width: 300px;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+html.ty #app .ss-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 255, 255, 0.36);
+}
+.ss-top {
+  align-items: center;
+}
+html.ty #app .ss-no {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.7);
+}
+.ss-no em {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fff;
+  font-style: normal;
+  font-size: 11.5px;
+  letter-spacing: -0.01em;
+  color: #16130f;
+}
+/* 그림 — 반투명 둥근 바탕 */
+html.ty #app span.ss-ico {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 58px;
+  height: 58px;
+  margin: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  opacity: 1;
+}
+.ss-ico svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+html.ty #app .ss-en {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.66);
+}
+html.ty #app .ss-card .ss-title {
+  margin-top: 8px;
+  font-size: clamp(23px, calc(2vw / var(--z)), 28px) !important;
+}
+.ss-latest {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 12px;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  color: rgba(255, 255, 255, 0.86);
+}
+.ss-latest small {
+  flex: none;
+  font-size: 12px;
+  font-weight: 700;
+  color: #a8ebe1;
+}
+html.ty #app .ss-foot {
+  align-items: center;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top-color: rgba(255, 255, 255, 0.16);
+}
+html.ty #app .ss-card .ss-count b {
+  font-size: 40px !important;
+}
+html.ty #app .ss-meta {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.76);
+}
+/* 화살표 — 둥근 버튼 */
+html.ty #app .ss-foot i {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  font-size: 15px;
+  color: #fff;
+  transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.4s var(--eo);
+}
+html.ty #app .ss-card:hover .ss-foot i {
+  transform: none;
+  border-color: #fff;
+  background: #fff;
+  color: #16130f;
+}
+/* 첫 번째(최근) 시리즈 — 두 칸 너비 */
+@media (min-width: 761px) {
+  html.ty #app .ss-card.feat {
+    grid-column: span 2;
+  }
+  html.ty #app .ss-card.feat .ss-title {
+    font-size: clamp(30px, calc(2.8vw / var(--z)), 40px) !important;
+  }
+  html.ty #app .ss-card.feat::before {
+    max-width: 380px;
+    width: 60%;
+    right: -8%;
+  }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  html.ty #app .ss-card.feat {
+    grid-column: 1 / -1;
+    min-height: 260px;
+  }
+}
+@media (max-width: 760px) {
+  html.ty #app .ss-grid {
+    gap: 12px;
+  }
+  html.ty #app .ss-card {
+    min-height: 0;
+    padding: 18px 16px 16px;
+    border-radius: 16px;
+  }
+  html.ty #app .ss-card.feat {
+    grid-column: 1 / -1;
+  }
+  html.ty #app span.ss-ico {
+    width: 44px;
+    height: 44px;
+  }
+  .ss-ico svg {
+    width: 23px;
+    height: 23px;
+  }
+  html.ty #app .ss-no {
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+  }
+  html.ty #app .ss-card .ss-title {
+    font-size: 19px !important;
+  }
+  html.ty #app .ss-card.feat .ss-title {
+    font-size: 26px !important;
+  }
+  html.ty #app .ss-en {
+    padding-top: 22px;
+  }
+  html.ty #app .ss-foot {
+    margin-top: 16px;
+    padding-top: 14px;
+  }
+  html.ty #app .ss-card .ss-count b {
+    font-size: 30px !important;
+  }
+  html.ty #app .ss-card:not(.feat) .ss-foot i {
+    display: none;
+  }
+  html.ty #app .ss-card.feat .ss-foot {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  html.ty #app .ss-card.feat .ss-foot i {
+    display: grid;
+  }
+}
+
+/* =====================================================================
+   전체 설교 — 검색 · 필터 · 결과 줄 · 목록 다듬기
+   [검색 판]  검색창 + 성경 · 기간 선택을 한 장의 둥근 판에 담고, 아래 줄에 "주제" 알약 버튼
+   [결과 줄]  "147편의 설교" + 지금 걸린 조건 + 조건 지우기 / 오른쪽에 최신순 · 오래된순 전환
+   [목록]     한 편 = 둥근 카드 한 장 (사진 + 날짜 · 분류 / 제목 / 본문 · 주제), 올리면 살짝 떠오름
+   · 강조색 : #2aa58c / 카드 사이 간격 : .alist 의 gap / 사진 너비 : .scell.arow 의 첫 숫자(196px)
+   ===================================================================== */
+html.ty #app #archive .arcbar {
+  grid-template-columns: minmax(0, 1fr) 200px 180px;
+  gap: 12px;
+  margin: 0 0 22px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  background: #1b1814;
+  box-shadow: 0 24px 50px -36px rgba(0, 0, 0, 0.9);
+}
+html.ty #app #archive .arcbar .search {
+  height: 54px;
+  border-radius: 12px;
+}
+html.ty #app #archive .arcbar select {
+  height: 54px;
+  padding: 0 40px 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  appearance: none;
+  -webkit-appearance: none;
+  background: #14110f
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a8ebe1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")
+    right 14px center / 16px no-repeat;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+html.ty #app #archive .arcbar select:hover,
+html.ty #app #archive .arcbar select:focus-visible {
+  border-color: #2aa58c;
+}
+.arctopic {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.arclab {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.5);
+}
+html.ty #app #archive .arctags {
+  flex-wrap: wrap;
+  gap: 8px;
+  overflow: visible;
+  padding: 0;
+}
+html.ty #app #archive .arctags button {
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 14px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.82);
+  transition: background 0.25s, border-color 0.25s, color 0.25s;
+}
+html.ty #app #archive .arctags button em {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.45);
+}
+html.ty #app #archive .arctags button:hover {
+  border-color: rgba(127, 227, 213, 0.6);
+  color: #fff;
+}
+html.ty #app #archive .arctags button.on {
+  border-color: #2aa58c;
+  background: #2aa58c !important;
+  color: #fff !important;
+}
+html.ty #app #archive .arctags button.on em {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* ---------- 결과 줄 ---------- */
+.arcres {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: 16px;
+  padding: 0 4px;
+}
+.arcres p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.7);
+}
+html.ty #app .arcres p b {
+  margin-right: -8px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+.arcres-f {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(42, 165, 140, 0.18);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #7fe3d5;
+}
+.arcres p button {
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.arcres p button:hover {
+  color: #fff;
+}
+.arcsort {
+  display: inline-flex;
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+}
+.arcsort button {
+  height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s;
+}
+.arcsort button.on {
+  background: #fff;
+  color: #16130f;
+}
+
+/* ---------- 목록 — 카드 ---------- */
+html.ty #app #archive .alist {
+  gap: 14px 16px;
+  margin-top: 0;
+  border-top: 0;
+}
+html.ty #app #archive .scell.arow {
+  grid-template-columns: 196px minmax(0, 1fr);
+  gap: 20px;
+  padding: 14px 20px 14px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  transition: transform 0.4s var(--eo), border-color 0.3s, background 0.3s;
+}
+html.ty #app #archive .scell.arow:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.06);
+}
+html.ty #app #archive .scell.arow .th {
+  border-radius: 10px !important;
+}
+html.ty #app #archive .ar-meta time {
+  color: rgba(255, 255, 255, 0.7);
+}
+/* 시리즈 설교는 민트색 이름표로 */
+html.ty #app #archive .ar-kind.ser {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(42, 165, 140, 0.18);
+  font-size: 12.5px;
+  color: #7fe3d5;
+}
+html.ty #app #archive .ar-kind.ser::before {
+  display: none;
+}
+html.ty #app #archive .ar-sub i.on {
+  color: #7fe3d5;
+}
+@media (max-width: 900px) {
+  html.ty #app #archive .arcbar {
+    position: static;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding: 14px;
+    border-radius: 16px;
+  }
+  html.ty #app #archive .arcbar .search {
+    grid-column: 1 / -1;
+    height: 50px;
+  }
+  html.ty #app #archive .arcbar select {
+    height: 48px;
+    font-size: 14px;
+  }
+  .arctopic {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+}
+@media (max-width: 700px) {
+  html.ty #app #archive .arctags button {
+    height: 34px;
+    padding: 0 12px;
+    font-size: 13.5px;
+  }
+  html.ty #app #archive .alist {
+    gap: 10px;
+  }
+  html.ty #app #archive .scell.arow {
+    grid-template-columns: 118px minmax(0, 1fr);
+    gap: 14px;
+    padding: 12px 14px 12px 12px;
+    border-radius: 14px;
+  }
+  html.ty #app #archive .scell.arow .th {
+    border-radius: 8px !important;
+  }
+}
+/* "주제" 이름표와 알약 버튼을 한 줄에 (PC) · 제목 옆 편수는 아래 결과 줄과 겹쳐서 숨김 */
+html.ty #app #archive .arctags {
+  grid-column: auto;
+}
+#archive #arcCount {
+  display: none;
+}

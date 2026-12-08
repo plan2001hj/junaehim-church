@@ -1,0 +1,309 @@
+/* =====================================================================
+   설교 플레이어 (유튜브 자리 · 제자리 재생)
+   src/components/common/YouTubePlayer.tsx · InlinePlayThumb.tsx
+   ===================================================================== */
+
+.pb {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  display: grid;
+  place-items: center;
+}
+.pb::after {
+  content: "";
+  border-left: 11px solid #fff;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+  margin-left: 3px;
+}
+
+.vstate {
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+  color: #fff;
+  padding: 20px;
+}
+
+.vstate b {
+  font-size: clamp(18px, calc(2vw / var(--z)), 24px);
+}
+
+.vstate small {
+  color: #c3ccd6;
+  max-width: 44ch;
+}
+
+.eq {
+  display: flex;
+  gap: 4px;
+  align-items: flex-end;
+}
+
+.eq i {
+  width: 5px;
+  border-radius: 2px;
+  animation: eq 1s ease-in-out infinite;
+}
+
+.eq i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.eq i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.eq i:nth-child(4) {
+  animation-delay: 0.45s;
+}
+
+.yt .bg > * {
+  width: 100%;
+  height: 100%;
+}
+
+.yt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent 22%, transparent 70%, rgba(0, 0, 0, 0.75));
+}
+.yt {
+  border-radius: var(--r) !important;
+}
+
+.yttop {
+  position: absolute;
+  left: 16px;
+  top: 12px;
+  right: 150px;
+  z-index: 2;
+  display: grid;
+  gap: 2px;
+}
+@media (max-width: 560px) {
+  .yttop {
+    right: 110px;
+  }
+}
+@media (max-width: 760px) {
+  .yttop {
+    display: none;
+  }
+}
+
+.yttop b {
+  font-size: clamp(14px, calc(1.4vw / var(--z)), 17px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.yttop small {
+  font-size: 12px;
+  color: #c9d2da;
+}
+
+.yt .eq {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  z-index: 2;
+  width: fit-content;
+  height: 34px;
+}
+
+.ytbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 0 14px 10px;
+}
+
+.ytprog {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 2px;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+
+.ytprog i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #f03;
+  animation: prog 90s linear forwards;
+}
+
+.ytctl {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+@media (max-width: 560px) {
+  .ytctl {
+    gap: 10px;
+  }
+}
+
+.ytctl svg {
+  width: 20px;
+  height: 20px;
+  stroke: #fff;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ytt {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: #e5ebf0;
+}
+
+.ytctl .sp {
+  flex: 1;
+}
+@media (max-width: 560px) {
+  .ytctl svg:nth-of-type(n + 3) {
+    display: none;
+  }
+}
+
+.yt.big {
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.8);
+}
+
+.yt.empty {
+  display: grid;
+  place-items: center;
+}
+
+.yt.empty .bg {
+  opacity: 0.35;
+}
+
+.yt.empty .vstate {
+  position: relative;
+  z-index: 2;
+}
+
+.yt.real {
+  background: #000;
+}
+
+.yt.real iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.ytfs {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+}
+
+.iplay {
+  width: 100%;
+  background: #000;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.iplay .yt {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  border-radius: 0 !important;
+  box-shadow: none;
+}
+
+.yt.mini .yttop {
+  padding: 10px 12px;
+}
+
+.yt.mini .yttop b {
+  font-size: 13px;
+}
+
+.yt.mini .yttop small {
+  font-size: 11px;
+}
+
+.yt.mini .ytbar {
+  padding: 6px 10px;
+}
+
+.yt.mini .ytt {
+  font-size: 11px;
+}
+
+.ifs {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 5;
+  width: 34px;
+  height: 34px;
+  border-radius: 4px;
+  border: 0;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  opacity: 0.85;
+  transition:
+    background 0.2s,
+    opacity 0.2s;
+}
+.ifs:hover {
+  opacity: 1;
+}
+
+.ifs svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.iplay:fullscreen .yt.mini .yttop {
+  padding: 24px 28px;
+}
+
+.iplay:fullscreen .yt.mini .yttop b {
+  font-size: 22px;
+}
+
+.iplay .ytfs {
+  display: none;
+}
+
+html.brand .eq i,
+html.brand .ifs:hover {
+  background: var(--cta) !important;
+  color: #fff !important;
+}

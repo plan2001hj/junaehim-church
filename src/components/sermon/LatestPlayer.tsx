@@ -1,0 +1,163 @@
+"use client";
+
+import Link from "next/link";
+import { useRef, useState, type CSSProperties } from "react";
+import { fmtDate, sermonPhoto, sermons, seriesOf, type Sermon } from "@/data/sermons";
+import { Eyebrow } from "@/components/common/Heading";
+import { Photo } from "@/components/common/Photo";
+import type { PhotoName } from "@/data/photos";
+import YouTubePlayer from "@/components/common/YouTubePlayer";
+
+/** 플레이어 아래 설교 정보 — 분류 · 제목 · (날짜 / 본문 / 설교자) · 버튼 */
+function PlayerInfo({ sermon, started, onPlay }: { sermon: Sermon; started: boolean; onPlay: () => void }) {
+  const series = seriesOf(sermon);
+  const facts = [
+    ["날짜", fmtDate(sermon.date)],
+    ["본문", sermon.scripture],
+    ["설교", sermon.preacher],
+  ].filter((x): x is [string, string] => Boolean(x[1]));
+  return (
+    <div className="hi2">
+      <div className="hi2-top">
+        {series ? (
+          <Link className="tag" href={`/sermon/series/${series.id}/`}>
+            {series.title} 시리즈
+          </Link>
+        ) : (
+          <span className="tag">{sermon.category}</span>
+        )}
+        {started && (
+          <span className="hi2-now">
+            <i aria-hidden="true" />
+            재생 중
+          </span>
+        )}
+      </div>
+      <h2>{sermon.title}</h2>
+      <div className="hi2-foot">
+      <dl className="hi2-facts">
+        {facts.map(([k, v]) => (
+          <div key={k}>
+            <dt>{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))}
+      </dl>
+      <div className="hi2-acts">
+        {!started && (
+          <button className="hi2-play" type="button" onClick={onPlay}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 5.500v13l11-6.500z" />
+            </svg>
+            설교 재생
+          </button>
+        )}
+        <Link className="hmore" href={`/sermon/${sermon.id}/`}>
+          설교 자세히 보기 <i>→</i>
+        </Link>
+      </div>
+      </div>
+    </div>
+  );
+}
+
+/* 최신 설교 큰 화면에 처음 보이는 대표 사진 — src/data/photos.ts 의 이름으로 바꿉니다 */
+const POSTER: PhotoName = "hb4b02";
+
+/* 주일 설교 · 최신 설교 (큰 플레이어 + 오른쪽 재생목록) — 스타일: src/styles/pages/sermon.css */
+export default function LatestPlayer() {
+  const queue = sermons.slice(0, 15);
+  const [current, setCurrent] = useState(queue[0]);
+  // 처음에는 대표 사진(POSTER)을 보여 주고, 누르면 그 자리에서 영상이 재생됩니다.
+  const [started, setStarted] = useState(false);
+  const player = useRef<HTMLDivElement>(null);
+
+  const play = (s: Sermon) => {
+    setCurrent(s);
+    setStarted(true);
+    if (matchMedia("(max-width:900px)").matches) {
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      player.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    }
+  };
+
+  const toArchive = () => {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById("archive")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  };
+
+  return (
+    <section className="swhero" id="latest">
+      <div className="wrap">
+        <div className="swhead rv">
+          <Eyebrow>Latest</Eyebrow>
+          <h2>최신 설교</h2>
+        </div>
+        <div className="swgrid">
+          <div className="swmain rv">
+            <div id="heroPlayer" ref={player}>
+              {started ? (
+                <YouTubePlayer sermon={current} size="big" autoplay key={current.id} />
+              ) : (
+                <button className="lposter" type="button" onClick={() => setStarted(true)} aria-label={`${current.title} 재생`}>
+                  <Photo name={POSTER} />
+                  <span className="lp-play" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M8 5.5v13l11-6.5z" />
+                    </svg>
+                  </span>
+                </button>
+              )}
+            </div>
+            <div className="hinfo" id="heroInfo">
+              {/* 영상의 색이 제목 칸으로 번져 내려오는 배경 (스타일: sermon.css 의 .hamb) */}
+              <div className="hamb" aria-hidden="true">
+                <Photo name={started ? sermonPhoto(current) : POSTER} />
+              </div>
+              <PlayerInfo sermon={current} started={started} onPlay={() => setStarted(true)} />
+            </div>
+          </div>
+
+          <aside className="wq hq rv" style={{ "--d": ".1s" } as CSSProperties} data-comp="AllSermonsQueue">
+            <div className="wqh">
+              <small>Playlist</small>
+              <b>재생목록</b>
+              <span>최근 {queue.length}편</span>
+            </div>
+            <div className="wql">
+              {queue.map((s, i) => {
+                const on = s === current;
+                return (
+                  <button className={on ? "wqi on" : "wqi"} onClick={() => play(s)} key={s.id}>
+                    <span className="n">{String(i + 1).padStart(2, "0")}</span>
+                    <div className="th">
+                      <Photo name={sermonPhoto(s)} />
+                      {/* 재생 중인 설교는 사진 위에 움직이는 막대 표시 */}
+                      {on && (
+                        <span className="eq" aria-hidden="true">
+                          <i />
+                          <i />
+                          <i />
+                        </span>
+                      )}
+                    </div>
+                    <span>
+                      <b>{s.title}</b>
+                      <small>
+                        {on ? <em>{started ? "재생 중" : "지금 보는 설교"}</em> : fmtDate(s.date)}
+                        {s.scripture && <span>{s.scripture}</span>}
+                      </small>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+            <button className="hqmore" onClick={toArchive}>
+              전체 설교 {sermons.length}편 보기 <i>↓</i>
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+  );
+}

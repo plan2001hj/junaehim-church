@@ -1,0 +1,353 @@
+/* =====================================================================
+   움직임 (스크롤 등장 · 패럴럭스 · 페이지 전환 · 애니메이션 정의)
+   동작 코드는 src/components/layout/ScrollEffects.tsx
+   ===================================================================== */
+
+@keyframes kenburns {
+  from {
+    transform: scale(1) translate(0, 0);
+  }
+  to {
+    transform: scale(1.08) translate(-1.5%, -1%);
+  }
+}
+
+@keyframes cue {
+  to {
+    top: 100%;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+@keyframes float {
+  to {
+    transform: translate(-8%, 12%);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+}
+
+@keyframes bob {
+  to {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes slideFade {
+  0% {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+  4% {
+    opacity: 1;
+  }
+  25% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes eq {
+  0%,
+  100% {
+    height: 20%;
+  }
+  50% {
+    height: 100%;
+  }
+}
+
+@keyframes prog {
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+#sprog {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--accent), var(--glow));
+  z-index: 70;
+  pointer-events: none;
+}
+
+#curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  background: linear-gradient(160deg, #231e18, #372f27 60%, #3d342b);
+  transform: translateY(101%);
+  display: grid;
+  place-items: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  #curtain {
+    display: none;
+  }
+}
+
+#curtain b {
+  font-family: var(--font-serif);
+  color: #fff;
+  font-size: clamp(22px, calc(3vw / var(--z)), 34px);
+  letter-spacing: -0.02em;
+  opacity: 0;
+}
+
+#curtain.play {
+  animation: curtain 0.9s var(--eo) both;
+}
+
+#curtain.play b {
+  animation: curtainTx 0.9s var(--eo) both;
+}
+
+@keyframes curtain {
+  0% {
+    transform: translateY(0);
+  }
+  35% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-101%);
+  }
+}
+
+@keyframes curtainTx {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  20%,
+  35% {
+    opacity: 1;
+    transform: none;
+  }
+  60%,
+  100% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes pageIn2 {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rv.pre {
+  opacity: 0;
+  transform: translateY(48px);
+}
+
+.rv.pre.in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 1s var(--eo) var(--d, 0s),
+    transform 1.2s var(--eo) var(--d, 0s);
+}
+
+.mk {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+.mk > span {
+  display: block;
+}
+
+.pre .mk > span {
+  transform: translateY(110%);
+}
+
+.pre.in .mk > span {
+  transform: none;
+  transition: transform 1.25s var(--eo) calc(var(--d, 0s) + 0.08s);
+}
+
+.pre:has(.mk) {
+  transform: none;
+}
+
+.rvi.pre,
+.rv.rvi.pre {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(10% 6% 10% 6% round 22px);
+}
+
+.rvi.pre > .bg {
+  transform: scale(1.2);
+}
+
+.rvi.pre.in {
+  clip-path: inset(0 0 0 0 round 0px);
+  transition: clip-path 1.4s var(--eo) var(--d, 0s);
+}
+
+.rvi.pre.in > .bg {
+  transform: scale(1);
+  transition: transform 1.8s var(--eo) var(--d, 0s);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rvi.pre {
+    clip-path: none;
+  }
+}
+
+@keyframes heroZoom {
+  from {
+    transform: scale(1.12);
+    filter: brightness(0.4);
+  }
+  to {
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes vframe {
+  0% {
+    opacity: 0;
+    transform: scale(1.12) translateX(1%);
+  }
+  4% {
+    opacity: 1;
+  }
+  25% {
+    opacity: 1;
+  }
+  29% {
+    opacity: 0;
+    transform: scale(1.02) translateX(-1%);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes livedot {
+  70% {
+    box-shadow: 0 0 0 8px rgba(255, 77, 77, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 77, 77, 0);
+  }
+}
+
+.plxi {
+  scale: 1.16;
+  will-change: translate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .plxi {
+    scale: 1;
+    translate: none !important;
+  }
+}
+
+@keyframes crossPulse {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@keyframes slideFade2 {
+  0% {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+  7.5% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 1;
+  }
+  58% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}

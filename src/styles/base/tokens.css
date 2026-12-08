@@ -1,0 +1,61 @@
+/* =====================================================================
+   디자인 토큰 (색 · 글꼴 · 간격 변수)
+   사이트 전체에서 쓰는 값입니다. 여기 값을 바꾸면 모든 페이지에 반영됩니다.
+   사용법: color: var(--accent);
+   ===================================================================== */
+
+:root {
+  --band: #2e2820;
+  --band-2: #3b3229;
+  --band-ink: #eef3f8;
+  --band-ink-2: #a9b8c9;
+  --ph-a: #25282c;
+  --ph-b: #1f2226;
+  --grad: linear-gradient(115deg, #322b23 0%, #3f372d 42%, #493e33 78%, #43392f 100%);
+  --dots: radial-gradient(rgba(255, 255, 255, 0.075) 1px, transparent 1.4px);
+  --w: 1240px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --navh: 0px;
+  --w-wide: 1600px;
+  --eo: cubic-bezier(0.16, 1, 0.3, 1);
+  --tint-photo: linear-gradient(115deg, rgba(27, 23, 19, 0.62) 0%, rgba(20, 26, 30, 0.38) 50%, rgba(26, 20, 14, 0.5) 100%);
+  --z: 1;
+  --bg: #15130f;
+  --bg-soft: #1d1a16;
+  --ink: #f4efe7;
+  --ink-2: #c9c0b3;
+  --ink-3: #978d80;
+  --line: #2f2a24;
+  --r: 3px;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --m-blob: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M53 1C75 0 97 13 99 39c2 25-5 46-25 56-20 9-47 6-61-8C-1 73 0 47 5 30 13 10 32 2 53 1Z'/%3E%3C/svg%3E");
+  --m-pebble: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M7 24C13 6 37 0 61 2s37 15 37 37-5 45-24 55-50 8-64-7S1 40 7 24Z'/%3E%3C/svg%3E");
+  --m-arch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 125' preserveAspectRatio='none'%3E%3Cpath d='M0 125V50C0 22 22 0 50 0s50 22 50 50v75Z'/%3E%3C/svg%3E");
+  --m-brush: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M1 3l9-1 12 1 14-2 16 1 14-1 13 1 10-1c2 5-1 9 1 14s-2 9 0 15 2 10-1 15 1 9 0 15 2 9-1 14 1 9-1 14l-11 1-13-1-15 1-13-1-16 1-12-1-9 1c-1-6 1-10-1-15s1-10 0-15-2-9 0-15 1-9-1-14 1-10 0-15 1-9 0-13Z'/%3E%3C/svg%3E");
+  --fire-lt: #ff6a9e;
+  --cloud: #1f7a73;
+  --brand-grad: linear-gradient(90deg, #a6004e 0%, #6b1450 26%, #22366c 50%, #2c6f78 72%, #3fb582 100%);
+  --accent-paper: var(--cloud);
+  --paper: #f3f4f7;
+  --pink: #161a26;
+  --pink-2: #474d5c;
+  --pline: rgba(22, 26, 38, 0.14);
+  --sun: #5cc2b8;
+  --cta: #12846c;
+  --cta-h: #0d6e5a;
+  --accent: #4fbfb2;
+  --glow: #5cc9bc;
+  --pink-3: #5b6170;
+  --ds-sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-body: var(--ds-sans);
+  --font-serif: var(--ds-sans);
+  --font-label: var(--ds-sans);
+  --font-ed: var(--ds-sans);
+  --ev-photo: url("/images/site/photo_hb3.jpg");
+}
+@media (min-width: 99999px) {
+  :root {
+    --w: 1680px;
+    --w-wide: 1840px;
+  }
+}

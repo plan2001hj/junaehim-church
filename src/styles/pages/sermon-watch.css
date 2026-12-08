@@ -1,0 +1,212 @@
+/* =====================================================================
+   설교 상세 · 시리즈 상세 — src/components/sermon/WatchView.tsx
+   ===================================================================== */
+
+.crumb {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--ink-3);
+  margin-bottom: 28px;
+}
+
+.crumb a:hover {
+  color: var(--accent);
+}
+
+.crumb b {
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.winfo .meta {
+  color: var(--ink-3);
+}
+
+.watchpg {
+  padding-block: 96px 96px;
+  background: linear-gradient(180deg, #191612 0%, var(--bg) 520px);
+}
+@media (max-width: 560px) {
+  .watchpg {
+    padding-top: 84px;
+  }
+}
+
+.wgrid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: clamp(20px, calc(3vw / var(--z)), 32px);
+  align-items: start;
+  margin-top: 8px;
+}
+@media (max-width: 1100px) {
+  .wgrid {
+    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+  }
+}
+@media (min-width: 99999px) {
+  .wgrid {
+    grid-template-columns: 1fr 480px;
+  }
+}
+
+.wmain {
+  min-width: 0;
+}
+@media (max-width: 1100px) {
+  .wmain {
+    display: contents;
+  }
+}
+
+.winfo {
+  display: grid;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.wmeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.wact .btn {
+  height: 42px;
+  font-size: 14px;
+}
+@media (max-width: 1100px) {
+  .wmain > .yt {
+    order: 1;
+    width: 100%;
+    flex: none;
+    aspect-ratio: 16/9;
+    height: auto;
+  }
+}
+@media (max-width: 1100px) {
+  .wmain > .winfo {
+    order: 2;
+  }
+}
+
+.yt:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+
+.shero2 {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding-block: 100px clamp(56px, 6vw, 96px);
+  color: #fff;
+}
+.shero2::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(20, 15, 11, 0.35), rgba(20, 15, 11, 0.55) 70%, var(--bg));
+}
+html.brand[data-pc="uni"] .shero2 {
+  --glow: #7fe3d5;
+  --accent: #7fe3d5;
+}
+
+.shbg {
+  position: absolute;
+  inset: -12%;
+  z-index: -2;
+  filter: blur(36px) saturate(1.2) brightness(0.55);
+  transform: scale(1.1);
+}
+
+.shbg .scover {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto !important;
+}
+
+.shbg .scover .cvt {
+  display: none;
+}
+
+.shero2 .crumb {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.shgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+  margin-top: 28px;
+  max-width: 1180px;
+  margin-inline: auto;
+}
+@media (max-width: 900px) {
+  .shgrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.shcover .scover {
+  aspect-ratio: 16/9;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+}
+
+.shinfo {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+
+.shinfo h1 {
+  font-size: clamp(34px, 3.6vw, 56px);
+  line-height: 1.15;
+}
+
+.shinfo .period {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 15px;
+}
+
+.shinfo .desc {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: clamp(15px, 1.15vw, 17px);
+  line-height: 1.8;
+  max-width: 52ch;
+}
+
+.watchpg.has-sh {
+  padding-top: 24px;
+  background: var(--bg);
+}
+
+#moreSeries {
+  grid-auto-columns: calc((100% - 42px) / 4);
+}
+@media (max-width: 900px) {
+  #moreSeries {
+    grid-auto-columns: 78%;
+  }
+}
+
+.winfo .wmeta {
+  margin-top: 4px;
+}
+
+html.ty .shero2 h1 {
+  font-weight: 800 !important;
+  letter-spacing: -0.03em !important;
+}

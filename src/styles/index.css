@@ -1,0 +1,41 @@
+/* =====================================================================
+   전체 스타일 불러오기 — 아래 순서대로 적용됩니다 (순서를 바꾸지 마세요)
+   base → layout → components → pages → motion(움직임은 맨 마지막)
+   ===================================================================== */
+
+@import "./base/fonts.css";
+@import "./base/tokens.css";
+@import "./base/reset.css";
+@import "./base/layout.css";
+
+@import "./layout/header.css";
+@import "./layout/footer.css";
+@import "./layout/mobile-tabbar.css";
+
+@import "./components/button.css";
+@import "./components/heading.css";
+@import "./components/media.css";
+@import "./components/hero.css";
+@import "./components/player.css";
+@import "./components/carousel.css";
+@import "./components/series.css";
+@import "./components/playlist.css";
+@import "./components/event.css";
+@import "./components/connect.css";
+@import "./components/modal.css";
+@import "./components/form.css";
+
+@import "./pages/home/hero.css";
+@import "./pages/home/welcome.css";
+@import "./pages/home/about.css";
+@import "./pages/home/sermon.css";
+@import "./pages/home/location.css";
+@import "./pages/home/community.css";
+@import "./pages/worship.css";
+@import "./pages/about.css";
+@import "./pages/sermon.css";
+@import "./pages/sermon-watch.css";
+@import "./pages/ministry.css";
+@import "./pages/story.css";
+@import "./pages/welcome.css";
+@import "./motion.css";

@@ -1,0 +1,371 @@
+/* =====================================================================
+   처음 오신 분들께 ( /welcome/ ) — src/app/welcome/page.tsx
+   · 첫 방문 순서(.wc-steps) · 나이에 맞는 부서(.wc-groups) · 예배 시간/오시는 길(.wc-infogrid) · 더 알아보기(.wc-links)
+   · 강조색 : var(--accent) / 카드 모서리 : border-radius / 카드 사이 간격 : gap
+   ===================================================================== */
+
+/* ── 첫 방문 순서 ── */
+.wc-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.wc-steps li {
+  position: relative;
+  padding: 30px 26px 30px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.035);
+}
+/* 카드 사이를 잇는 화살표 */
+.wc-steps li + li::before {
+  content: "→";
+  position: absolute;
+  left: -15px;
+  top: 34px;
+  width: 12px;
+  text-align: center;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.35);
+}
+.wc-no {
+  display: block;
+  margin-bottom: 22px;
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--accent);
+}
+html.ty #app .wc-steps b {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+html.ty #app .wc-steps p {
+  margin: 10px 0 0;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--ink-2);
+  word-break: keep-all;
+}
+
+/* ── 나이에 맞는 예배와 부서 (밝은 바탕) ── */
+.wc-who {
+  padding-block: clamp(72px, 9vw, 120px);
+}
+.wc-head {
+  margin-bottom: 40px;
+}
+.wc-head .kicker {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-paper);
+}
+html.ty #app .wc-head h2 {
+  margin: 0;
+  font-size: clamp(30px, 3.4vw, 46px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+  color: var(--pink);
+}
+.wc-head h2 em {
+  font-style: normal;
+  color: var(--accent-paper);
+}
+html.ty #app .wc-head p {
+  margin: 14px 0 0;
+  font-size: 17px;
+  color: var(--pink-2);
+}
+.wc-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.wc-grp {
+  --gc: #2f9a6a;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 28px 26px;
+  border: 1px solid var(--pline);
+  border-top: 3px solid var(--gc);
+  border-radius: 18px;
+  background: #fff;
+  color: var(--pink);
+  text-decoration: none;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+.wc-grp.g-youth { --gc: #4a74d8; }
+.wc-grp.g-adult { --gc: #cf8a3d; }
+.wc-grp:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px -22px rgba(22, 26, 38, 0.35);
+}
+html.ty #app .wc-grp > small {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gc);
+}
+html.ty #app .wc-grp > b {
+  margin-top: 6px;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--pink);
+}
+.wc-grp ul {
+  list-style: none;
+  margin: 22px 0 26px;
+  padding: 0;
+  flex: 1 1 auto;
+}
+.wc-grp li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 11px 0;
+  border-top: 1px solid var(--pline);
+  font-size: 16px;
+}
+.wc-grp li span {
+  font-weight: 700;
+  color: var(--pink);
+}
+.wc-grp li em {
+  font-style: normal;
+  font-size: 14.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--pink-3);
+  white-space: nowrap;
+}
+.wc-go {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gc);
+}
+.wc-go i {
+  display: inline-block;
+  font-style: normal;
+  transition: transform 0.3s var(--ease);
+}
+.wc-grp:hover .wc-go i {
+  transform: translateX(4px);
+}
+
+/* ── 예배 시간 · 오시는 길 ── */
+.wc-info {
+  background: var(--bg-soft);
+  background-image: var(--dots);
+  background-size: 18px 18px;
+}
+.wc-infogrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+html.ty #app .wc-infogrid h2 {
+  margin: 0 0 26px;
+}
+.wc-times {
+  list-style: none;
+  margin: 0 0 26px;
+  padding: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+.wc-times li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 16px;
+  align-items: baseline;
+  padding: 17px 2px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+.wc-times span {
+  font-size: 17px;
+  font-weight: 600;
+  color: #fff;
+}
+html.ty #app .wc-times b {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+.wc-times small {
+  grid-column: 1 / -1;
+  font-size: 14px;
+  color: var(--ink-3);
+}
+.wc-loc {
+  padding: 34px 32px 32px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.04);
+}
+html.ty #app .wc-addr {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: #fff;
+  word-break: keep-all;
+}
+.wc-addr small {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ink-3);
+}
+html.ty #app .wc-tel {
+  margin: 18px 0 24px;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+.wc-tel a {
+  margin-left: 8px;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--accent);
+  text-decoration: none;
+}
+.wc-loc .acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+/* ── 더 알아보기 ── */
+.wc-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.wc-links a {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  padding: 30px 28px 30px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.035);
+  color: #fff;
+  text-decoration: none;
+  transition: background 0.3s, border-color 0.3s;
+}
+.wc-links a:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.wc-links small {
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+html.ty #app .wc-links b {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.wc-links span {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  padding-right: 34px;
+  word-break: keep-all;
+}
+.wc-links i {
+  position: absolute;
+  right: 26px;
+  bottom: 28px;
+  font-style: normal;
+  font-size: 18px;
+  color: var(--accent);
+  transition: transform 0.3s var(--ease);
+}
+.wc-links a:hover i {
+  transform: translateX(5px);
+}
+
+/* ── 태블릿 · 휴대폰 ── */
+@media (max-width: 1000px) {
+  .wc-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .wc-steps li + li::before {
+    display: none;
+  }
+  .wc-groups,
+  .wc-links {
+    grid-template-columns: 1fr;
+  }
+  .wc-infogrid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .wc-steps {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  /* 번호를 왼쪽에, 글을 오른쪽에 */
+  .wc-steps li {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr);
+    padding: 22px 20px;
+  }
+  .wc-no {
+    grid-row: 1 / span 2;
+    margin: 2px 0 0;
+    font-size: 26px;
+  }
+  html.ty #app .wc-steps b {
+    font-size: 18px;
+  }
+  html.ty #app .wc-steps p {
+    margin-top: 6px;
+    font-size: 15px;
+  }
+  .wc-head {
+    margin-bottom: 28px;
+  }
+  .wc-grp {
+    padding: 24px 20px 22px;
+  }
+  .wc-loc {
+    padding: 26px 20px 24px;
+  }
+  .wc-loc .acts .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  .wc-links a {
+    padding: 24px 20px;
+  }
+}
+
+/* 예배 시간 · 오시는 길 제목 크기 */
+html.ty #app .wc-infogrid h2 {
+  margin: 10px 0 26px;
+  font-size: clamp(28px, 2.8vw, 38px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}

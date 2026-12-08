@@ -1,0 +1,13 @@
+/* =====================================================================
+   글꼴 파일
+   프리텐다드(본문) — public/fonts/ 에 있는 파일을 불러옵니다.
+   IBM Plex Sans KR(큰 제목)은 src/app/layout.tsx 에서 구글 폰트로 불러옵니다.
+   ===================================================================== */
+
+@font-face {
+  font-family: "Pretendard Variable";
+  src: url("/fonts/PretendardVariable.woff2") format("woff2");
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+}

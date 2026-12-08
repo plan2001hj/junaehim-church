@@ -1,0 +1,270 @@
+/* =====================================================================
+   페이지 하단 연결 배너 — src/components/common/Connect.tsx
+   ===================================================================== */
+
+.connect::before {
+  content: "";
+  position: absolute;
+  right: -10%;
+  top: -60%;
+  width: 60%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.18), transparent 65%);
+  animation: float 9s ease-in-out infinite alternate;
+  z-index: 1;
+}
+html.brand .connect {
+  background: linear-gradient(110deg, #3a0d2c 0%, #1a1838 48%, #0f3a37 100%) !important;
+}
+
+.connect .wrap {
+  padding-block: clamp(64px, calc(8vw / var(--z)), 96px);
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.connect h2 {
+  font-size: clamp(30px, calc(4.6vw / var(--z)), 52px);
+}
+html.ty .connect h2 {
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.035em !important;
+}
+
+.connect .eyebrow {
+  opacity: 0.8;
+}
+html.brand .connect .eyebrow {
+  color: #fff !important;
+}
+
+.connect .acts {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+@media (max-width: 760px) {
+  .connect .acts {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.connect.fs {
+  background: var(--band);
+  min-height: auto;
+}
+
+.connect .tint {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 1;
+}
+html.brand .connect .tint {
+  background: rgba(10, 8, 16, 0.35) !important;
+}
+
+.connect.fs .wrap {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 40px;
+  padding-block: clamp(80px, calc(10vw / var(--z)), 128px);
+}
+
+.connect.fs h2 {
+  font-size: clamp(40px, calc(7vw / var(--z)), 96px);
+  letter-spacing: -0.05em;
+  line-height: 1.08;
+}
+@media (max-width: 760px) {
+  .connect.fs .acts {
+    width: 100%;
+  }
+}
+
+.connect,
+.connect h2 {
+  color: #fff;
+}
+@media (max-width: 760px) {
+  .connect .btn {
+    justify-content: center;
+    padding: 0 12px;
+  }
+}
+html.brand .connect .btn {
+  background: var(--cta) !important;
+  color: #fff !important;
+}
+
+html.brand :is(.connect) .btn.ghost {
+  background: transparent !important;
+  color: #fff !important;
+  border-color: rgba(255, 255, 255, 0.6) !important;
+}
+
+/* 배너 문구 크기 — 가운데 숫자(vw)를 키우면 화면 폭에 따라 더 커집니다 (최소 23px, 최대 38px) */
+/* 글씨 두께(font-weight): 400 보통 · 500 중간 · 600 약간 굵게 · 800 아주 굵게
+   줄간격(line-height): 숫자가 클수록 줄 사이가 넓어집니다 */
+html.ty .connect h2.cslogan {
+  margin-top: 28px;
+  font-size: clamp(31px, 4vw, 62px) !important; /* 문구 크기: 최소 31px ~ 최대 62px */
+  font-weight: 300 !important; /* 기본은 가늘게 */
+  line-height: 1.36 !important;
+  letter-spacing: -0.04em !important;
+  word-break: keep-all;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+}
+/* 강조하는 말 (예배와 말씀 · 연합의 비전) — 굵게 */
+html.ty .connect h2.cslogan b {
+  font-weight: 700;
+}
+/* 첫 줄 "주내힘교회는" — 작게 얹는 머리말 */
+html.ty .connect h2.cslogan .cs-lead {
+  display: block;
+  margin-bottom: 0.9em;
+  font-size: max(0.4em, 15px);
+  font-weight: 500;
+  letter-spacing: 0;
+  opacity: 0.85;
+}
+/* 문구와 버튼 사이 */
+.connect.fs .wrap {
+  gap: 52px;
+}
+/* 글자가 놓이는 왼쪽을 조금 더 어둡게 해서 잘 읽히게 */
+html.brand .connect .tint {
+  background: linear-gradient(90deg, rgba(10, 8, 16, 0.62) 0%, rgba(10, 8, 16, 0.3) 48%, rgba(10, 8, 16, 0.12) 100%) !important;
+}
+@media (max-width: 760px) {
+  html.brand .connect .tint {
+    background: rgba(10, 8, 16, 0.5) !important;
+  }
+  .connect.fs .wrap {
+    gap: 40px;
+  }
+}
+
+/* 배너 높이 — 가운데 값(화면 높이의 %)을 키우면 더 길어집니다 (최소 520px, 최대 860px) */
+.connect.fs {
+  min-height: clamp(520px, calc(82svh / var(--z)), 860px);
+  /* 아래 고정 배경이 배너 밖으로 삐져나오지 않게 잘라 줍니다 (지우면 사진이 화면 전체를 덮습니다) */
+  clip-path: inset(0);
+}
+
+/* 배경 고정 효과 — 스크롤해도 사진은 제자리에 있고, 배너가 창문처럼 그 위를 지나갑니다 */
+.connect .plx.fixedbg {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  transform: none !important;
+  will-change: auto;
+}
+
+/* =====================================================================
+   빛 십자가 오브제 — 메인 첫 화면(hero.css)과 같은 모양
+   <Connect cross /> 로 켠 페이지에만 나타납니다. (현재: 교회 소개)
+   · 위치: left(가로) · top(세로) / 크기: width · height / 밝기: crossPulse 로 은은하게 숨쉼
+   ===================================================================== */
+.connect .ccross {
+  position: absolute;
+  left: 78%;
+  top: 36%;
+  width: 380px;
+  height: 420px;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(closest-side, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.35) 40%, rgba(255, 255, 255, 0)) center/10px 100%
+      no-repeat,
+    radial-gradient(closest-side, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.25) 40%, rgba(255, 255, 255, 0)) center 38%/100% 10px
+      no-repeat,
+    radial-gradient(closest-side, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0)) center 38%/120px 120px no-repeat;
+  filter: blur(1.5px);
+  mix-blend-mode: screen;
+  animation: crossPulse 6s ease-in-out infinite;
+}
+@media (max-width: 900px) {
+  .connect .ccross {
+    left: 80%;
+    top: 24%;
+    width: 200px;
+    height: 230px;
+  }
+}
+
+/* =====================================================================
+   사진을 줄여 오른쪽 아래에 놓는 배너 — <Connect low /> (현재: 주내힘 이야기)
+   사진이 배너 전체를 덮지 않고 오른쪽 아래에 작게 놓이며, 왼쪽·위쪽 가장자리는 배경색으로 스며듭니다.
+   · width : 사진 크기 (배너 폭의 %) — 키우면 사진이 커집니다
+   · mask-image 의 % : 가장자리가 스며드는 길이 — 키우면 더 부드럽게 사라집니다
+   · 배너 바탕색 : 아래 background 의 색 세 개 (사진의 노을빛에 맞춘 어두운 색)
+   ===================================================================== */
+html.brand .connect.bglow {
+  background: linear-gradient(115deg, #17131c 0%, #221a22 45%, #3a2a24 100%) !important;
+}
+.connect.bglow .plx.fixedbg {
+  position: absolute;
+  top: auto;
+  left: auto;
+  right: 0;
+  bottom: 0;
+  width: 64%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: 100%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 32%), linear-gradient(180deg, transparent 0%, #000 34%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 32%), linear-gradient(180deg, transparent 0%, #000 34%);
+  mask-composite: intersect;
+}
+.connect.bglow .plx.fixedbg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+.connect.bglow::before {
+  display: none;
+}
+html.brand .connect.bglow .tint {
+  background: linear-gradient(90deg, rgba(10, 8, 16, 0.3) 0%, rgba(10, 8, 16, 0.1) 50%, rgba(10, 8, 16, 0) 100%) !important;
+}
+@media (max-width: 900px) {
+  .connect.bglow .plx.fixedbg {
+    width: 100%;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 40%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 40%);
+  }
+  /* 사진이 버튼 아래에 놓이도록 아래쪽을 비워 둠 */
+  .connect.bglow.fs .wrap {
+    justify-content: flex-start;
+    padding-bottom: calc(56vw + 24px);
+  }
+}
+
+/* =====================================================================
+   배경 고정 효과 끄기 — <Connect still /> (현재: 교회 소개 · 부서 소개 · 주내힘 이야기)
+   사진이 화면에 고정되지 않고, 배너 안에 놓여 함께 스크롤됩니다.
+   ===================================================================== */
+.connect.nofix .plx.fixedbg {
+  position: absolute;
+  inset: 0;
+}
+.connect.nofix .plx.fixedbg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

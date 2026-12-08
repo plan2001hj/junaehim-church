@@ -1,0 +1,473 @@
+/* =====================================================================
+   하위 페이지 큰 배너 · 배경 영상 요소
+   .vhero 사진 배너(교회 소개·예배 안내·주일 설교) / .phero 단순 배너(주내힘 이야기) / .vbg 교차 전환 배경 / .vlive · .vmute · .vprog 재생 표시
+   ===================================================================== */
+
+.scrollcue {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  width: 1px;
+  height: 44px;
+  background: rgba(255, 255, 255, 0.25);
+  overflow: hidden;
+}
+.scrollcue::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -50%;
+  width: 1px;
+  height: 50%;
+  background: #fff;
+  animation: cue 2s var(--ease) infinite;
+}
+.scrollcue {
+  z-index: 3;
+}
+@media (max-width: 760px) {
+  .scrollcue {
+    display: none;
+  }
+}
+
+.phero::after {
+  font-family: var(--font-label);
+  font-size: clamp(80px, calc(16vw / var(--z)), 220px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  animation: fadeUp 1.2s var(--ease) both;
+}
+@media (max-width: 760px) {
+  .phero::after {
+    font-size: 96px;
+  }
+}
+html.brand .phero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    rgba(166, 0, 78, 0.42) 0%,
+    rgba(107, 20, 80, 0.18) 30%,
+    rgba(34, 54, 108, 0.1) 52%,
+    rgba(44, 111, 120, 0.2) 74%,
+    rgba(63, 181, 130, 0.38) 100%
+  );
+  mix-blend-mode: screen;
+  z-index: 0;
+  opacity: 0.55;
+}
+
+.phero h1 {
+  margin-top: 16px;
+  animation: fadeUp 0.9s var(--ease) 0.05s both;
+}
+
+.phero p {
+  margin-top: 18px;
+  max-width: 52ch;
+  font-size: 17px;
+  animation: fadeUp 0.9s var(--ease) 0.18s both;
+}
+
+.phero .eyebrow {
+  animation: fadeUp 0.9s var(--ease) both;
+}
+
+.vhero {
+  color: #fff;
+  background: var(--band);
+}
+
+.vhero .bg {
+  position: absolute;
+  inset: -14% 0;
+  animation: none;
+}
+
+.vhero .shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(31, 26, 22, 0.88) 0%, rgba(46, 39, 32, 0.5) 60%, rgba(52, 45, 37, 0.25)),
+    linear-gradient(0deg, rgba(21, 18, 15, 0.65), transparent 40%);
+}
+
+.vhero .wrap {
+  display: grid;
+  gap: 26px;
+  padding-block: 140px clamp(72px, calc(9vw / var(--z)), 120px);
+}
+
+.vhero .slogan {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: fadeUp 1s var(--ease) both;
+}
+.vhero .slogan::before {
+  content: "";
+  height: 1px;
+  background: currentColor;
+}
+.vhero .slogan {
+  color: #cfe6f2;
+}
+.vhero .slogan::before {
+  width: 40px;
+}
+html.ty .vhero .slogan {
+  font-weight: 700 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase;
+}
+
+.vhero h1 {
+  font-size: clamp(48px, calc(9vw / var(--z)), 112px);
+  line-height: 1.1;
+}
+
+.vhero h1 .ln {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.vhero h1 .ln > span {
+  display: inline-block;
+  animation: rise 1.2s var(--ease) both;
+}
+
+.vhero h1 .ln:nth-child(2) > span {
+  animation-delay: 0.14s;
+}
+
+.vhero p {
+  color: #d5e1de;
+  font-size: clamp(16px, calc(2vw / var(--z)), 20px);
+  animation: fadeUp 1s var(--ease) 0.4s both;
+}
+
+.shade2 {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(20, 15, 11, 0.78), rgba(20, 15, 11, 0.35) 65%, rgba(20, 15, 11, 0.15)),
+    linear-gradient(0deg, rgba(20, 15, 11, 0.55), transparent 45%);
+}
+
+.vhero.fs {
+  justify-content: flex-end;
+}
+
+.phero.fs {
+  background: var(--band);
+  color: #fff;
+  padding-block: 0;
+  justify-content: flex-end;
+}
+.phero.fs::after {
+  color: #fff;
+}
+@media (max-width: 900px) {
+  .phero.fs {
+    min-height: calc(68svh / var(--z));
+  }
+}
+
+.phero.fs .wrap {
+  padding-block: 140px clamp(64px, calc(8vw / var(--z)), 104px);
+}
+
+.phero.fs .eyebrow {
+  color: var(--glow);
+}
+
+.phero.fs p {
+  color: #d5e1de;
+}
+
+.phero.fs h1 {
+  font-size: clamp(48px, calc(9vw / var(--z)), 120px);
+}
+@media (max-width: 760px) {
+  .vhero .wrap,
+  .phero.fs .wrap {
+    padding-block: 110px 64px;
+  }
+}
+@media (max-width: 900px) {
+  .vhero .wrap,
+  .phero.fs .wrap {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+.vhero .bg > .pimg {
+  animation: kenburns 26s ease-in-out infinite alternate;
+}
+
+.slogan,
+.phero::after {
+  font-stretch: 125%;
+}
+
+.phero .shade2 {
+  background: linear-gradient(0deg, rgba(26, 22, 18, 0.92) 5%, rgba(46, 39, 32, 0.45) 70%, rgba(38, 33, 27, 0.55));
+}
+
+.phero .scrollcue {
+  display: none;
+}
+
+.phero.fs::after,
+.phero::after {
+  display: none !important;
+}
+@media (min-width: 99999px) {
+  .vhero h1,
+  .phero.fs h1 {
+    font-size: clamp(104px, calc(5.2vw / var(--z)), 148px);
+  }
+}
+@media (min-width: 99999px) {
+  .phero p,
+  .vhero p {
+    font-size: clamp(17px, calc(0.95vw/var (--z)), 21px);
+    max-width: 56ch;
+  }
+}
+@media (min-width: 99999px) {
+  .phero.fs,
+  .vhero.fs {
+    min-height: min(calc(82svh / var(--z)), 980px);
+  }
+}
+
+.whero .scrollcue {
+  z-index: 2;
+}
+
+.vbg {
+  overflow: hidden;
+}
+
+.vbg img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  animation: vframe 24s linear infinite;
+  animation-delay: calc(var(--i) * 6s);
+}
+
+.vlive {
+  position: absolute;
+  z-index: 3;
+  left: max(24px, calc((calc(100vw / var(--z)) - var(--w)) / 2));
+  top: 96px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #fff;
+  padding: 7px 12px;
+  border-radius: 99px;
+}
+@media (max-width: 700px) {
+  .vlive {
+    top: 76px;
+    left: 16px;
+  }
+}
+
+.vlive i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(255, 77, 77, 0.6);
+  animation: livedot 1.6s infinite;
+}
+html.brand .vlive i {
+  background: var(--fire-lt) !important;
+}
+
+.vmute {
+  position: absolute;
+  z-index: 3;
+  right: max(24px, calc((calc(100vw / var(--z)) - var(--w)) / 2));
+  top: 92px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: #fff;
+}
+.vmute:hover {
+  border-color: var(--accent);
+}
+@media (max-width: 700px) {
+  .vmute {
+    top: 72px;
+    right: 16px;
+  }
+}
+html.brand .vmute:hover {
+  background: var(--cta) !important;
+  color: #fff !important;
+}
+
+.vmute svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.vmute .w {
+  display: none;
+}
+
+.vmute[aria-pressed="true"] .w {
+  display: block;
+}
+
+.vmute[aria-pressed="true"] .x {
+  display: none;
+}
+
+.vprog {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.vprog i {
+  display: block;
+  height: 100%;
+  width: 0;
+  animation: prog 24s linear infinite;
+}
+html.brand .vprog i {
+  background: var(--brand-grad) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vbg img:first-child {
+    opacity: 1;
+  }
+}
+
+.ytbg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 1.6s var(--eo);
+  pointer-events: none;
+}
+
+.ytbg.on {
+  opacity: 1;
+}
+
+.ytbg iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, 177.78cqh);
+  height: max(56.25cqw, 100cqh);
+  transform: translate(-50%, -50%) scale(1.18);
+  border: 0;
+  pointer-events: none;
+}
+
+.vlive,
+.vmute {
+  backdrop-filter: none !important;
+  background: rgba(12, 10, 8, 0.62) !important;
+}
+
+.vhero h1 .ln:first-child > span,
+.phero.fs h1 {
+  font-family: var(--font-serif);
+}
+
+.vhero h1 em {
+  font-family: var(--font-serif) !important;
+  color: var(--glow);
+}
+
+.vhero .slogan,
+.phero .eyebrow {
+  font-family: var(--font-ed);
+  font-size: 18px;
+}
+
+.vhero,
+.phero.fs {
+  position: relative;
+}
+.vhero::after,
+.phero.fs::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--grain);
+  opacity: 0.1;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+html.brand .phero > .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+html.brand :is(.vhero, .phero) :is(em, .ln:nth-child(2)) {
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+}
+
+html.brand[data-pc="uni"] :is(.vhero, .phero) {
+  --glow: #7fe3d5;
+  --accent: #7fe3d5;
+}
+
+html.brand[data-pc="uni"] :is(.vhero, .phero) :is(.btn.primary, .sfs-cta) {
+  background: var(--cta) !important;
+  color: #fff !important;
+}
+
+html.ty :is(.vhero, .phero) h1 {
+  font-weight: 800 !important;
+  letter-spacing: -0.035em !important;
+}
+
+html.ty #app section.vhero.fs:not(.whero):not(.cpmini) h1 {
+  font-size: clamp(40px, calc(6.4vw / var(--z)), 86px) !important;
+}
+
+/* 주내힘 이야기 배너 제목 — 다른 페이지처럼 뒤쪽 낱말(<em>)만 강조색으로 */
+html.ty #app .phero.fs h1 em {
+  font-style: normal;
+  color: var(--glow) !important;
+}

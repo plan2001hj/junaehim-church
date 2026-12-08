@@ -1,0 +1,285 @@
+/* =====================================================================
+   버튼 · 텍스트 링크
+   .btn(.primary/.ghost/.sm) 버튼 / .tlink · .more 화살표 링크 / .sfs-cta 재생 버튼 / .ytbtn 유튜브 버튼 / .copy 복사 버튼
+   ===================================================================== */
+
+.more {
+  font-size: 15px;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 4px;
+  background: linear-gradient(var(--accent), var(--accent)) left bottom/0% 2px no-repeat;
+  transition: background-size 0.35s var(--ease);
+}
+.more:hover {
+  background-size: 100% 2px;
+}
+.more {
+  color: var(--ink);
+}
+.more:hover {
+  color: var(--accent);
+}
+
+.more i {
+  transition: transform 0.3s var(--ease);
+}
+.more:hover i {
+  transform: translateX(4px);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  border: 1px solid transparent;
+  transition:
+    transform 0.25s var(--ease),
+    background 0.25s,
+    color 0.25s,
+    box-shadow 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn {
+  height: 50px;
+  padding: 0 24px;
+}
+@media (min-width: 99999px) {
+  .btn {
+    height: 56px;
+    padding: 0 30px;
+    font-size: 16px;
+  }
+}
+.btn {
+  border-radius: 2px !important;
+}
+html.ty .btn {
+  letter-spacing: 0.01em;
+  font-weight: 600;
+}
+
+.btn i {
+  transition: transform 0.3s var(--ease);
+}
+.btn:hover i {
+  transform: translateX(5px);
+}
+
+.acct {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.acct b {
+  font-variant-numeric: tabular-nums;
+  color: inherit;
+  user-select: all;
+}
+
+.copy {
+  opacity: 0.85;
+}
+.copy:hover {
+  opacity: 1;
+  color: var(--accent);
+}
+.copy {
+  min-height: 36px;
+  padding: 6px 14px;
+  font-size: 13px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: transparent;
+  color: inherit;
+}
+
+.sfs-cta {
+  margin-top: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 17px;
+  transition:
+    transform 0.3s var(--ease),
+    box-shadow 0.3s;
+}
+.sfs-cta:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.6);
+}
+.sfs-cta {
+  height: 56px;
+  border-radius: 6px;
+  padding: 0 24px 0 8px;
+}
+
+.sfs-cta .pi {
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.sfs-cta .pi::after {
+  content: "";
+  border-left: 14px solid #fff;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  margin-left: 4px;
+}
+.sfs-cta .pi::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  animation: pulse 2.4s var(--ease) infinite;
+  border-color: rgba(255, 255, 255, 0.6);
+}
+.sfs-cta .pi {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+}
+.sfs-cta .pi::before {
+  display: none;
+}
+
+button.btn {
+  appearance: none;
+  -webkit-appearance: none;
+  font: inherit;
+}
+
+.btn.ghost {
+  color: var(--ink);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 100%/0% 100%;
+  transition:
+    background-size 0.55s var(--eo),
+    color 0.3s,
+    border-color 0.3s,
+    transform 0.25s var(--ease);
+}
+
+.btn.sm {
+  height: 40px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+@media (min-width: 99999px) {
+  .btn.sm {
+    height: 42px;
+    padding: 0 18px;
+    font-size: 14px;
+  }
+}
+
+.btn.primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn.primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.38) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.9s var(--eo);
+}
+.btn.primary:hover::after {
+  transform: translateX(120%);
+}
+html.brand .btn.primary:hover {
+  box-shadow: 0 12px 28px -12px var(--accent) !important;
+}
+
+.tlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  padding: 6px 0;
+  border-bottom: 1px solid currentColor;
+  cursor: pointer;
+  font-family: inherit;
+}
+.tlink:hover {
+  color: var(--accent);
+}
+
+.tlink i {
+  transition: transform 0.4s var(--eo);
+}
+.tlink:hover i {
+  transform: translateX(5px);
+}
+
+.tlink.dark {
+  color: var(--pink);
+}
+
+.paper .more {
+  color: var(--pink);
+}
+
+.ytbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 22px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 2px;
+  color: #fff;
+  font-size: 15px;
+  transition:
+    background 0.3s,
+    border-color 0.3s;
+}
+.ytbtn:hover {
+  background: #fff;
+  color: #111;
+  border-color: #fff;
+}
+
+.ytbtn svg {
+  width: 24px;
+  height: 24px;
+}
+
+html.brand .btn.primary,
+html.brand .sfs-cta .pi,
+html.brand .sfs-cta {
+  background: var(--cta) !important;
+  color: #fff !important;
+}
+
+html.brand .sfs-cta .pi {
+  background: rgba(255, 255, 255, 0.18) !important;
+}
+
+html.brand .btn.primary:hover,
+html.brand .sfs-cta:hover {
+  background: var(--cta-h) !important;
+}
+
+html.ty :is(.more, .tlink) {
+  font-weight: 600;
+}
+
+html.ty :is(.sfs-cta, .ytbtn) {
+  font-weight: 700 !important;
+}

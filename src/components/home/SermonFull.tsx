@@ -1,0 +1,82 @@
+import Link from "next/link";
+import type { CSSProperties } from "react";
+import { photos } from "@/data/photos";
+import { fmtDate, sermonPhoto, sermons } from "@/data/sermons";
+import { Mk } from "@/components/common/Heading";
+import { PhotoBox } from "@/components/common/Photo";
+import Carousel from "@/components/common/Carousel";
+import InlinePlayThumb from "@/components/common/InlinePlayThumb";
+import LiveBadge from "@/components/common/LiveBadge";
+
+/* 메인 · 주일 설교 (화면 가득 배경 + 지난 설교 슬라이드) — 스타일: src/styles/pages/home/sermon.css */
+
+/** 배경 사진 (번갈아 나옴) */
+const BACKGROUNDS = [photos.worship_hero3, photos.sfs_2];
+
+export default function SermonFull() {
+  const latest = sermons[0];
+  const past = sermons.slice(1, 11);
+
+  return (
+    <section className="sfs fs" data-expand="">
+      <div className="bg vbg" data-plx=".2" aria-hidden="true">
+        {BACKGROUNDS.map((src, i) => (
+          <img key={src} src={src} alt="" style={{ "--i": i } as CSSProperties} />
+        ))}
+      </div>
+      <div className="sfs-shade" aria-hidden="true" />
+      <LiveBadge label="재생 중 · 음소거" />
+      <div className="vprog" aria-hidden="true">
+        <i />
+      </div>
+
+      {/* 이번 주 설교 */}
+      <div className="wrap sfs-ed">
+        <div className="sdate rv">
+          <span>Sunday Sermon</span>
+          <b>{latest.date.slice(5).replace("-", ".")}</b>
+          <small>{latest.date.slice(0, 4)}</small>
+        </div>
+        <div className="stxt rv">
+          <h2>
+            <Mk>
+              주일 <em>설교</em>
+            </Mk>
+          </h2>
+          <p className="sfs-title">{latest.title}</p>
+          <Link className="sfs-cta" href={`/sermon/${latest.id}/`}>
+            <span className="pi" aria-hidden="true" />
+            설교 보기
+          </Link>
+        </div>
+      </div>
+
+      {/* 지난 설교 */}
+      <div className="wrap sfs-past">
+        <div className="pastlab">
+          <span>지난 설교</span>
+          <Link href="/sermon/#archive">
+            전체 보기 <i>→</i>
+          </Link>
+        </div>
+        <Carousel trackClassName="spast" trackId="pastTrack" prevLabel="이전 설교" nextLabel="다음 설교">
+          {past.map((s, i) => (
+            <div className="pcard" key={s.id}>
+              <InlinePlayThumb sermon={s} className="zoom pth">
+                <PhotoBox name={sermonPhoto(s)} />
+                <span className="pb" aria-hidden="true" />
+              </InlinePlayThumb>
+              <Link href={`/sermon/${s.id}/`}>
+                <small>
+                  <em>{String(i + 1).padStart(2, "0")}</em>
+                  {fmtDate(s.date)}
+                </small>
+                <b>{s.title}</b>
+              </Link>
+            </div>
+          ))}
+        </Carousel>
+      </div>
+    </section>
+  );
+}

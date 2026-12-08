@@ -1,0 +1,98 @@
+/* =====================================================================
+   검색창 · 페이지 번호 · 빈 목록 안내
+   ===================================================================== */
+
+.empty {
+  padding: 56px;
+  text-align: center;
+  color: var(--ink-3);
+  border: 1px dashed var(--line);
+  border-radius: var(--r);
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  transition: border-color 0.2s;
+}
+.search:focus-within {
+  border-color: var(--accent);
+}
+
+.search svg {
+  width: 20px;
+  height: 20px;
+  stroke: var(--ink-3);
+  fill: none;
+  stroke-width: 2;
+  flex: none;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  outline: none;
+}
+
+.pager {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 48px;
+}
+
+.pager button {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+.pager button:disabled {
+  opacity: 0.35;
+}
+
+.pager button.on {
+  background: #fff;
+  color: #111;
+  font-weight: 700;
+}
+
+.yt {
+  position: relative;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+}
+
+.arcpager {
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.arcpager .gap {
+  color: var(--ink-3);
+  padding: 0 4px;
+}
+
+.arcpager .pinfo {
+  width: 100%;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-3);
+  margin-top: 8px;
+}

@@ -1,0 +1,1099 @@
+/* =====================================================================
+   예배 안내 페이지 — src/app/worship/page.tsx
+   ===================================================================== */
+
+.svc {
+  border-left: 1px solid var(--line);
+}
+@media (max-width: 760px) {
+  .svc {
+    border: 0;
+  }
+}
+.svc {
+  position: relative;
+  aspect-ratio: 3/4.1;
+  overflow: hidden;
+  isolation: isolate;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px;
+}
+.svc::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+@media (max-width: 700px) {
+  .svc {
+    aspect-ratio: 4/4.4;
+    padding: 18px;
+  }
+}
+html.brand .svc::after {
+  background: linear-gradient(180deg, rgba(12, 10, 14, 0.45), rgba(12, 10, 14, 0.15) 35%, rgba(12, 10, 14, 0.92)) !important;
+}
+
+.svc:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.svc b {
+  display: block;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+
+.svc small {
+  color: var(--ink-3);
+  font-size: 13px;
+}
+
+.faq {
+  display: grid;
+}
+
+.faq details {
+  transition: border-color 0.3s;
+}
+
+.faq summary {
+  list-style: none;
+  cursor: pointer;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+}
+.faq summary::after {
+  content: "+";
+  line-height: 1;
+  transition: transform 0.35s var(--ease);
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq details[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.faq details p {
+  animation: fadeUp 0.4s var(--ease);
+}
+
+#gather,
+#location,
+#offering {
+  scroll-margin-top: 90px;
+}
+
+.svcards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+@media (max-width: 1000px) {
+  .svcards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.svcards {
+  align-items: start;
+}
+
+.svc > .bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.svc:hover > .bg {
+  transform: scale(1.06);
+}
+
+.svc > .bg .pimg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.svday {
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 6px 12px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(12, 10, 8, 0.62) !important;
+}
+
+.svin {
+  display: grid;
+  gap: 6px;
+}
+
+.svin small {
+  font-size: 15px;
+  color: var(--glow);
+  font-weight: 600;
+}
+
+.svin b {
+  font-family: var(--font-label);
+  font-stretch: 110%;
+  font-size: clamp(30px, calc(3.2vw / var(--z)), 48px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+.svin span {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.svc .ex {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+}
+
+.dpwrap {
+  display: grid;
+  grid-template-columns: 1.1fr repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 14px;
+}
+@media (max-width: 1000px) {
+  .dpwrap {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 700px) {
+  .dpwrap {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dphead {
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  padding: 26px;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+@media (max-width: 1000px) {
+  .dphead {
+    grid-column: 1/-1;
+  }
+}
+
+.dphead h3 {
+  font-size: 22px;
+  letter-spacing: -0.03em;
+}
+
+.dphead p {
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+.dphead .btn {
+  width: fit-content;
+  margin-top: 6px;
+}
+
+.dpc {
+  position: relative;
+  min-height: 200px;
+  overflow: hidden;
+  isolation: isolate;
+  color: #fff;
+  display: flex;
+  align-items: flex-end;
+  padding: 20px;
+}
+.dpc::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, transparent 30%, rgba(20, 15, 11, 0.88));
+}
+@media (max-width: 700px) {
+  .dpc {
+    min-height: 150px;
+  }
+}
+
+.dpc > .bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.dpc:hover > .bg {
+  transform: scale(1.06);
+}
+
+.dpc > .bg .pimg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dpc b {
+  display: block;
+  font-size: 20px;
+}
+
+.dpc small {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+}
+
+.locband {
+  position: relative;
+  min-height: min(calc(92svh / var(--z)), 820px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+@media (max-width: 700px) {
+  .locband {
+    display: block;
+    min-height: 0;
+  }
+}
+
+.locmap {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.locmap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(20, 15, 11, 0.92) 0%, rgba(20, 15, 11, 0.6) 38%, transparent 62%);
+}
+@media (max-width: 700px) {
+  .locmap {
+    position: relative;
+    height: 300px;
+  }
+  .locmap::after {
+    background: linear-gradient(180deg, transparent 50%, var(--bg));
+  }
+}
+
+.locmap svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.locin {
+  padding-block: 96px;
+  width: 100%;
+}
+@media (max-width: 700px) {
+  .locin {
+    padding-block: 0 64px;
+  }
+}
+
+.loccard {
+  max-width: 480px;
+  display: grid;
+  gap: 18px;
+}
+
+.loccard h2 {
+  font-size: clamp(32px, calc(4.4vw / var(--z)), 52px);
+}
+
+.loccard .addr {
+  font-size: 18px;
+  color: #fff;
+  display: grid;
+  gap: 4px;
+}
+
+.loccard .addr small {
+  font-size: 13px;
+}
+
+.locl {
+  list-style: none;
+  display: grid;
+  gap: 2px;
+  margin: 6px 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.locl li {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.locl i {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(58, 169, 223, 0.14);
+  display: grid;
+  place-items: center;
+}
+
+.locl i svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.locl small {
+  display: block;
+  font-size: 12px;
+}
+
+.locl b {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.loccard .acts {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.offband {
+  color: #fff;
+  isolation: isolate;
+  min-height: calc(80svh / var(--z));
+}
+
+.offband > .bg {
+  position: absolute;
+  inset: -6%;
+  z-index: -2;
+}
+
+.offband > .bg .pimg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.offband > .shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(20, 15, 11, 0.88), rgba(20, 15, 11, 0.55));
+}
+
+.offin {
+  display: grid;
+  grid-template-columns: 1fr minmax(320px, 440px);
+  gap: 48px;
+  align-items: center;
+  padding-block: 96px;
+}
+@media (max-width: 700px) {
+  .offin {
+    grid-template-columns: 1fr;
+  }
+}
+
+.offin h2 {
+  font-size: clamp(34px, calc(4.6vw / var(--z)), 56px);
+  margin: 12px 0 16px;
+}
+
+.offin p {
+  color: rgba(255, 255, 255, 0.8);
+  max-width: 40ch;
+}
+
+.offcard {
+  display: grid;
+  gap: 10px;
+  padding: 32px;
+  background: var(--paper) !important;
+  color: var(--pink) !important;
+  border: 0 !important;
+}
+
+.offcard small {
+  font-weight: 600;
+  color: var(--accent-paper) !important;
+}
+
+.offcard b {
+  font-family: var(--font-label);
+  font-size: clamp(24px, calc(2.4vw / var(--z)), 32px);
+  user-select: all;
+}
+html.ty .offcard b {
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.offcard span {
+  font-size: 14px;
+  color: var(--pink-2) !important;
+}
+
+.offcard .btn {
+  margin-top: 10px;
+  width: 100%;
+  justify-content: center;
+}
+
+.svc > .bg,
+.dpc > .bg {
+  transition: transform 1.2s var(--eo);
+}
+
+.svc,
+.dpc,
+.offcard,
+.dphead,
+.loccard {
+  border-radius: var(--r) !important;
+}
+
+.svday,
+.offcard {
+  backdrop-filter: none !important;
+}
+
+.svc,
+.dpc {
+  border-radius: 2px !important;
+}
+
+.svc:nth-child(2) {
+  margin-top: 48px;
+}
+
+.svc:nth-child(4) {
+  margin-top: 48px;
+}
+@media (max-width: 700px) {
+  .svc:nth-child(2),
+  .svc:nth-child(4) {
+    margin-top: 24px;
+  }
+}
+
+.faqsec {
+  padding-block: clamp(96px, 9vw, 150px);
+}
+
+.fqgrid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: clamp(40px, 7vw, 120px);
+  align-items: start;
+}
+@media (max-width: 1000px) {
+  .fqgrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.fqhead {
+  position: sticky;
+  top: 110px;
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+@media (max-width: 1000px) {
+  .fqhead {
+    position: static;
+  }
+}
+
+.fqhead h2 {
+  font-size: clamp(44px, 5vw, 84px);
+  line-height: 1.04;
+}
+
+.fqhead h2 em {
+  font-family: var(--font-serif);
+  color: var(--accent-paper);
+}
+
+.fqhead p {
+  color: var(--pink-2);
+  max-width: 32ch;
+}
+
+.faqsec .faq {
+  gap: 0;
+  border-top: 1px solid var(--pink);
+}
+
+.faqsec .faq details {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--pline) !important;
+  border-radius: 0 !important;
+}
+
+.faqsec .faq summary {
+  padding: 28px 4px;
+  font-size: clamp(17px, 1.4vw, 21px);
+  letter-spacing: -0.02em;
+}
+.faqsec .faq summary::after {
+  color: var(--accent-paper);
+  font-size: 26px;
+}
+
+.faqsec .faq details[open] summary {
+  color: var(--accent-paper);
+}
+
+.faqsec .faq details p {
+  padding: 0 4px 28px;
+  color: var(--pink-2);
+  max-width: 60ch;
+}
+
+html.brand .locband :is(h2, h2 span, h3, b, strong, p, .addr, .btn.ghost) {
+  color: #fff !important;
+}
+
+html.brand .locband small {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+html.brand .locband .btn.ghost {
+  border-color: rgba(255, 255, 255, 0.6) !important;
+}
+
+html.ty :is(.faqsec h2, .locband h2, .offband h2) {
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+}
+
+html.ty :is(.date, time, .meta, .cnt2, .svc b, .e2date b) {
+  font-variant-numeric: tabular-nums;
+}
+
+html.ty .e2date b {
+  font-variant-numeric: tabular-nums;
+}
+
+html.ty :is(.faqsec h2, .locband h2) {
+  font-weight: 800 !important;
+  letter-spacing: -0.035em !important;
+}
+
+/* ------------------------------------------------------------
+   예배 시간 리스트 (예배 안내 · Gather with us) — 간격 · 줄간격
+   gap      = 카드와 카드 사이, 또는 글줄과 글줄 사이 간격
+   padding  = 카드 테두리와 글자 사이 안쪽 여백
+   ------------------------------------------------------------ */
+/* 예배 카드 4장 */
+#gather .svcards {
+  gap: 22px;
+}
+#gather .svc,
+#gather .svc:first-child {
+  padding: 28px;
+}
+#gather .svc .ex {
+  top: 28px;
+  right: 28px;
+}
+/* 카드 안 글자: 예배 이름 / 시간 / 장소 */
+#gather .svin {
+  gap: 14px;
+}
+#gather .svin small {
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+}
+#gather .svin b {
+  line-height: 1.12;
+}
+#gather .svin span {
+  line-height: 1.6;
+  margin-top: 2px;
+}
+
+/* 다음 세대 예배 줄 — 위 카드들과 띄우기 */
+#gather .dpwrap {
+  gap: 22px;
+  margin-top: 56px;
+}
+#gather .dphead {
+  padding: 32px;
+  gap: 14px;
+  /* "다음 세대 예배" 칸 배경색 — 페이지 포인트색(민트)과 같은 계열의 짙은 청록. --card-a(왼쪽 위), --card-b(오른쪽 아래) 두 값만 바꾸면 색이 바뀝니다 */
+  --card-a: #253a70;
+  --card-b: #16223f;
+  background: linear-gradient(145deg, var(--card-a), var(--card-b));
+  border-color: rgba(255, 255, 255, 0.12);
+  --accent: #a8ebe1;
+  --glow: #a8ebe1;
+}
+#gather .dphead p {
+  color: rgba(255, 255, 255, 0.84);
+}
+#gather .dphead p {
+  line-height: 1.7;
+}
+#gather .dphead .btn {
+  margin-top: 12px;
+}
+#gather .dpc {
+  min-height: 220px;
+  padding: 26px;
+}
+#gather .dpc b {
+  line-height: 1.3;
+}
+#gather .dpc small {
+  display: block;
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+@media (max-width: 700px) {
+  #gather .svcards,
+  #gather .dpwrap {
+    gap: 16px;
+  }
+  /* 좁은 화면: 카드 높이를 내용에 맞춰 늘려 글자가 겹치지 않게 */
+  #gather .svc,
+  #gather .svc:first-child {
+    padding: 18px;
+    aspect-ratio: auto;
+    min-height: 240px;
+    gap: 20px;
+  }
+  #gather .svc .ex {
+    top: 18px;
+    right: 18px;
+  }
+  #gather .svin {
+    gap: 9px;
+  }
+  #gather .svin b {
+    font-size: 27px;
+  }
+  #gather .dpwrap {
+    margin-top: 36px;
+  }
+  #gather .dphead,
+  #gather .dpc {
+    padding: 22px;
+  }
+  #gather .dpc {
+    min-height: 170px;
+  }
+}
+
+/* ---------- 다음 세대 예배 카드 — 사진 대신 색 카드 + 흰 선 그림 ----------
+   --c1(밝은 쪽) · --c2(어두운 쪽) 두 값으로 카드 색을 바꿉니다.
+   그림은 부서 소개의 마을 카드와 같은 것(새싹 · 꽃 · 나무)입니다. */
+#gather .dpc.dpa {
+  background: linear-gradient(150deg, var(--c1), var(--c2));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition:
+    transform 0.4s var(--eo),
+    border-color 0.3s;
+}
+#gather .dpc.dp1 { --c1: #3f6f34; --c2: #27471f; } /* 유치부 — 녹색 */
+#gather .dpc.dp2 { --c1: #1c6170; --c2: #113d48; } /* 초등부 — 청록 */
+#gather .dpc.dp3 { --c1: #6a2262; --c2: #3c123b; } /* 청소년부 — 보랏빛 자주 */
+#gather .dpc.dpa::after {
+  display: none;
+}
+#gather .dpc.dpa:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+/* 오른쪽 위의 옅은 원 장식 */
+#gather .dpc.dpa::before {
+  content: "";
+  position: absolute;
+  top: -46%;
+  right: -22%;
+  width: 78%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  z-index: -1;
+}
+#gather .dpc .dpart {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  width: 38%;
+  max-width: 104px;
+  color: #fff;
+  opacity: 0.95;
+  z-index: -1;
+  transition: transform 0.6s var(--eo);
+}
+#gather .dpc .dpart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#gather .dpc.dpa:hover .dpart {
+  transform: translateY(-4px) scale(1.04);
+}
+@media (max-width: 700px) {
+  #gather .dpc .dpart {
+    top: 12px;
+    right: 14px;
+    max-width: 84px;
+  }
+}
+
+/* 예배 안내 첫 화면 사진 — 세로 화면(휴대폰)에서는 손을 든 사람이 보이도록 오른쪽을 보여 줍니다.
+   첫 숫자가 클수록 사진의 오른쪽 부분이 보입니다. */
+@media (max-width: 900px) {
+  html.ty #app .whero .bg > .pimg {
+    object-position: 60% 50% !important;
+  }
+}
+
+/* 주일 2부(두 번째 카드) 배경 사진 위치 — 첫 번째 숫자가 작을수록 사진이 오른쪽으로 갑니다 (50% = 가운데) */
+html.ty #app #gather .svc:nth-child(2) > .bg .pimg {
+  object-position: 38% 50% !important;
+}
+
+/* =====================================================================
+   온라인 헌금 배경 그림 (offart) — src/components/worship/OfferingArt.tsx
+   어두운 바탕 + 오른쪽 위에서 빛나는 십자가 + 이웃을 돕는 흰 선 그림
+   · 바탕색 : .offband 의 background (왼쪽 위 → 오른쪽 아래)
+   · 선 그림의 진하기 : .offart svg 의 color 맨 끝 숫자 (0.34) / 옅은 선 : .offart-soft · .offart-ray · .offart-ring 의 opacity
+   · 십자가 위치·크기 : .offcross 의 left · top · width · height
+     (위치를 바꾸면 OfferingArt.tsx 의 CX · CY 도 같이 바꿔야 빛 줄기가 십자가에서 나옵니다)
+   ===================================================================== */
+html.ty #app .offband {
+  overflow: hidden;
+  background:
+    radial-gradient(60% 70% at 66% 22%, rgba(127, 227, 213, 0.13), transparent 70%),
+    radial-gradient(50% 60% at 8% 100%, rgba(166, 0, 78, 0.12), transparent 70%),
+    linear-gradient(135deg, #14110f 0%, #171a1f 55%, #141f26 100%);
+}
+.offart {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.offart svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: rgba(255, 255, 255, 0.34);
+}
+.offart-soft {
+  opacity: 0.6;
+}
+.offart-ray {
+  opacity: 0.55;
+  color: rgba(190, 245, 236, 0.5);
+}
+.offart-ring {
+  opacity: 0.4;
+  color: rgba(190, 245, 236, 0.5);
+}
+/* 빛나는 십자가 — 메인 배너의 십자가와 같은 방식 */
+.offcross {
+  position: absolute;
+  left: 66%;
+  top: 22%;
+  width: 300px;
+  height: 340px;
+  transform: translate(-50%, -50%);
+  background:
+    radial-gradient(closest-side, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.35) 40%, rgba(255, 255, 255, 0)) center/9px 100% no-repeat,
+    radial-gradient(closest-side, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.25) 40%, rgba(255, 255, 255, 0)) center 38%/100% 9px no-repeat,
+    radial-gradient(closest-side, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0)) center 38%/130px 130px no-repeat;
+  filter: blur(1.4px);
+  mix-blend-mode: screen;
+  animation: crossPulse 6s ease-in-out infinite;
+}
+@media (max-width: 900px) {
+  /* 좁은 화면 : 그림을 조금 키워 가운데 장면들이 보이게, 십자가는 작게 */
+  .offart svg {
+    inset: auto auto 0 -52%;
+    width: 200%;
+    height: auto;
+    aspect-ratio: 2 / 1;
+  }
+  /* 계좌 카드 아래에 그림이 보일 자리 */
+  html.ty #app .offband .offin {
+    padding-bottom: 230px !important;
+  }
+  .offcross {
+    left: 74%;
+    top: 12%;
+    width: 170px;
+    height: 200px;
+  }
+}
+
+/* =====================================================================
+   자주 묻는 질문 목록 (fq2) — 번호 + 질문 + 둥근 열기 버튼의 카드형
+   · 카드 사이 간격 : .fq2 의 gap / 카드 안 여백 : summary 의 padding
+   · 질문 글자 크기 : .fqq 의 font-size / 답 글자 크기 : details p 의 font-size
+   · 펼친 카드의 강조색 : #17856c (왼쪽 굵은 선 · 번호 · 버튼)
+   · 질문 내용 · 개수 : src/data/worship.ts 의 faq
+   ===================================================================== */
+html.ty #app .faqsec .fq2 {
+  display: grid;
+  gap: 12px;
+  border-top: 0;
+}
+html.ty #app .faqsec .fq2 details {
+  position: relative;
+  overflow: hidden;
+  background: #fff !important;
+  border: 1px solid rgba(22, 19, 15, 0.09) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 1px 2px rgba(22, 19, 15, 0.04);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+html.ty #app .faqsec .fq2 details:hover {
+  border-color: rgba(23, 133, 108, 0.45) !important;
+}
+html.ty #app .faqsec .fq2 details[open] {
+  border-color: rgba(23, 133, 108, 0.5) !important;
+  box-shadow: 0 18px 40px -24px rgba(22, 19, 15, 0.35);
+}
+/* 펼친 카드 왼쪽의 굵은 선 */
+html.ty #app .faqsec .fq2 details::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: #17856c;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+html.ty #app .faqsec .fq2 details[open]::before {
+  opacity: 1;
+}
+html.ty #app .faqsec .fq2 summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  padding: 24px 24px 24px 28px;
+  color: #16130f;
+  cursor: pointer;
+}
+html.ty #app .faqsec .fq2 summary::after {
+  display: none;
+}
+.fq2 .fqn {
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: #9a958d;
+  transition: color 0.3s;
+}
+.fq2 details[open] .fqn {
+  color: #17856c;
+}
+.fq2 .fqq {
+  font-size: clamp(17px, 1.35vw, 20px);
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.025em;
+  word-break: keep-all;
+}
+/* 둥근 열기(+) / 닫기(−) 버튼 */
+.fq2 .fqx {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #eef2f1;
+  transition: background 0.3s, transform 0.4s var(--eo);
+}
+.fq2 .fqx::before,
+.fq2 .fqx::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 13px;
+  height: 2px;
+  margin: -1px 0 0 -6.5px;
+  border-radius: 2px;
+  background: #17856c;
+  transition: transform 0.4s var(--eo), background 0.3s;
+}
+.fq2 .fqx::after {
+  transform: rotate(90deg);
+}
+.fq2 details[open] .fqx {
+  background: #17856c;
+}
+.fq2 details[open] .fqx::before,
+.fq2 details[open] .fqx::after {
+  background: #fff;
+}
+.fq2 details[open] .fqx::after {
+  transform: rotate(0deg);
+}
+html.ty #app .faqsec .fq2 details p {
+  max-width: none;
+  margin: 0;
+  /* 왼쪽 여백 = 번호 너비만큼 들여서 질문 글자와 줄을 맞춤 */
+  padding: 0 76px 26px 68px;
+  font-size: 16px;
+  line-height: 1.85;
+  letter-spacing: -0.012em;
+  word-break: keep-all;
+  color: #4d4943;
+}
+@media (max-width: 700px) {
+  html.ty #app .faqsec .fq2 summary {
+    gap: 12px;
+    padding: 20px 16px 20px 20px;
+  }
+  .fq2 .fqx {
+    width: 32px;
+    height: 32px;
+  }
+  html.ty #app .faqsec .fq2 details p {
+    padding: 0 20px 22px 20px;
+    font-size: 15px;
+  }
+}
+
+/* =====================================================================
+   다음 세대 예배 — 왼쪽 제목이 오른쪽 세 부서를 "품는" 하나의 판
+   · 전체를 감싸는 판 : #gather .dpwrap 의 background · border (색은 --card-a / --card-b)
+   · 제목 칸은 따로 떨어진 카드가 아니라 판의 머리말 (배경 없음, 오른쪽에 세로선)
+   · 세 카드 위의 이름표 줄 : .dplab ("3개 부서 · 유치부 · 초등부 · 청소년부" + 가로선)
+   ===================================================================== */
+html.ty #app #gather .dpwrap {
+  --card-a: #253a70;
+  --card-b: #16223f;
+  padding: 26px;
+  gap: 16px 18px;
+  grid-template-rows: auto 1fr;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 20px;
+  background: linear-gradient(145deg, var(--card-a), var(--card-b));
+  box-shadow: 0 30px 60px -40px rgba(0, 0, 0, 0.7);
+}
+html.ty #app #gather .dphead {
+  grid-row: 1 / span 2;
+  align-content: center;
+  padding: 10px 28px 10px 8px;
+  background: none;
+  border: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 0 !important;
+}
+html.ty #app #gather .dphead h3 {
+  font-size: clamp(24px, 2vw, 30px);
+  letter-spacing: -0.03em;
+}
+#gather .dplab {
+  grid-column: 2 / -1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.78);
+  white-space: nowrap;
+}
+#gather .dplab b {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(168, 235, 225, 0.16);
+  color: #a8ebe1;
+  font-size: 13px;
+  font-weight: 800;
+}
+/* 이름표에서 세 카드 끝까지 뻗는 가로선 */
+#gather .dplab i {
+  flex: 1 1 auto;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.06));
+}
+html.ty #app #gather .dpwrap .dpc {
+  border-radius: 12px !important;
+  min-height: 200px;
+}
+@media (max-width: 1000px) {
+  html.ty #app #gather .dpwrap {
+    grid-template-rows: none;
+  }
+  html.ty #app #gather .dphead {
+    grid-row: auto;
+    padding: 6px 4px 20px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  #gather .dplab {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 700px) {
+  html.ty #app #gather .dpwrap {
+    padding: 20px 16px 16px;
+    gap: 14px;
+    border-radius: 16px;
+  }
+  #gather .dplab {
+    font-size: 13px;
+    gap: 10px;
+  }
+  html.ty #app #gather .dpwrap .dpc {
+    min-height: 132px;
+  }
+}
+
+/* 온라인 헌금 — 위쪽 약도와의 경계 : 가운데가 밝은 민트색 가는 선 + 위에서 드리우는 그림자
+   · 선 색·굵기 : 첫 줄 linear-gradient 의 색과 "2px" / 그림자 진하기 : box-shadow 의 맨 끝 숫자 */
+html.ty #app .offband {
+  background:
+    linear-gradient(90deg, rgba(127, 227, 213, 0), rgba(127, 227, 213, 0.75) 30%, rgba(166, 120, 200, 0.6) 70%, rgba(166, 0, 78, 0)) top / 100% 2px no-repeat,
+    radial-gradient(60% 70% at 66% 22%, rgba(127, 227, 213, 0.13), transparent 70%),
+    radial-gradient(50% 60% at 8% 100%, rgba(166, 0, 78, 0.12), transparent 70%),
+    linear-gradient(135deg, #14110f 0%, #171a1f 55%, #141f26 100%);
+  box-shadow: inset 0 46px 60px -40px rgba(0, 0, 0, 0.75);
+}

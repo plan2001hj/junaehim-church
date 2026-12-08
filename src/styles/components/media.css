@@ -1,0 +1,158 @@
+/* =====================================================================
+   사진 틀 · 모양 마스크
+   .ph 사진 상자(.art 사진 / .photo 인물 / .mono 이름 타일) / .zoom 호버 확대 / .m-blob · .m-arch · .m-brush · .m-pebble 사진 모양
+   ===================================================================== */
+
+.ph {
+  position: relative;
+  background: repeating-linear-gradient(135deg, var(--ph-a) 0 14px, var(--ph-b) 14px 28px);
+  display: grid;
+  place-items: center;
+  color: var(--ink-3);
+  font-size: 13px;
+  overflow: hidden;
+  max-width: 100%;
+}
+
+.ph > span {
+  background: var(--bg);
+  padding: 4px 10px;
+  border-radius: 6px;
+  opacity: 0.92;
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.zoom {
+  overflow: hidden;
+}
+
+.zoom .ph {
+  transition: transform 0.9s var(--ease);
+}
+.zoom:hover .ph {
+  transform: scale(1.05);
+}
+
+.ph.art {
+  background: var(--band-2);
+}
+
+.ph.photo {
+  background: #111;
+}
+
+.ph.photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.plx {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -14%;
+  bottom: -14%;
+  z-index: 0;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .plx {
+    transform: none !important;
+  }
+}
+
+.pimg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(1.05);
+}
+
+.ph.art > .pimg {
+  position: absolute;
+  inset: 0;
+}
+
+.ph,
+.ph.art,
+.th {
+  background-color: #2f2921;
+}
+
+.ph.art:has(.pimg) {
+  background: linear-gradient(135deg, #302922, #463c31, #463c31);
+}
+
+.ph.mono {
+  background: linear-gradient(150deg, #312a22, #3d342b 55%, #3b332a) !important;
+  display: grid;
+  place-items: center;
+}
+
+.ph.mono span {
+  font-size: clamp(22px, calc(2vw / var(--z)), 30px);
+  color: rgba(255, 255, 255, 0.88);
+  background: none;
+  padding: 0;
+  font-family: var(--font-serif);
+}
+html.ty .ph.mono span {
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+}
+
+.ph.mono.big span {
+  font-size: clamp(40px, calc(4vw / var(--z)), 64px);
+}
+
+.rvi.pre.in .pimg {
+  transform: scale(1);
+  transition: transform 1.8s var(--eo) var(--d, 0s);
+}
+
+.m-blob,
+.m-pebble,
+.m-arch,
+.m-brush {
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  border-radius: 0 !important;
+}
+
+.m-blob {
+  -webkit-mask-image: var(--m-blob);
+  mask-image: var(--m-blob);
+}
+
+.m-pebble {
+  -webkit-mask-image: var(--m-pebble);
+  mask-image: var(--m-pebble);
+}
+
+.m-arch {
+  -webkit-mask-image: var(--m-arch);
+  mask-image: var(--m-arch);
+}
+
+.m-brush {
+  -webkit-mask-image: var(--m-brush);
+  mask-image: var(--m-brush);
+}
+
+.ph,
+.zoom {
+  border-radius: var(--r) !important;
+}
+
+html.brand .ex {
+  background: rgba(0, 0, 0, 0.7) !important;
+  opacity: 1 !important;
+}

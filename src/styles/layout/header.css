@@ -1,0 +1,863 @@
+/* =====================================================================
+   상단 메뉴 (GNB) — src/components/layout/Header.tsx
+   ===================================================================== */
+
+.nav.scrolled {
+  box-shadow: 0 6px 24px -18px rgba(0, 0, 0, 0.35);
+}
+
+.nav .wrap {
+  transition: height 0.3s var(--ease);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  font-size: 19px;
+}
+html.ty .logo {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.menu a {
+  position: relative;
+  transition: color 0.2s;
+}
+.menu a::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 2px;
+  height: 2px;
+  transform: scaleX(0);
+}
+html.brand .menu a::after {
+  background: var(--cta) !important;
+  color: #fff !important;
+}
+html.ty .menu a {
+  font-weight: 600;
+}
+
+.menu a:hover::after,
+.menu a.on::after {
+  transform: scaleX(1);
+}
+
+.mnav {
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s var(--ease);
+  display: grid !important;
+  background: var(--bg);
+  color: var(--ink);
+}
+@media (min-width: 901px) {
+  .mnav {
+    display: none !important;
+  }
+}
+
+.mnav > div {
+  overflow: hidden;
+}
+@media (min-width: 901px) {
+  .mnav > div {
+    flex-wrap: wrap;
+  }
+}
+
+.mnav a {
+  padding: 14px 0;
+  font-size: 18px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 901px) {
+  .mnav a {
+    border: 0;
+    font-size: 17px;
+  }
+}
+@media (max-width: 760px) {
+  .mnav a {
+    font-size: 22px;
+    font-weight: 600;
+    padding: 16px 0;
+    letter-spacing: -0.02em;
+  }
+}
+
+.mnav.open {
+  grid-template-rows: 1fr;
+}
+@media (max-width: 760px) {
+  .mnav.open {
+    height: calc(calc(100dvh / var(--z)) - 60px - env(safe-area-inset-top, 0px));
+    overflow: auto;
+  }
+}
+
+.nav:not(.scrolled):not(.open) .menu a {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.nav:not(.scrolled):not(.open) .menu a:hover,
+.nav:not(.scrolled):not(.open) .menu a.on {
+  color: #fff;
+}
+
+.nav,
+.nav.scrolled,
+.nav.open {
+  color: #fff;
+  backdrop-filter: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 50;
+  isolation: isolate;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition:
+    transform 0.55s var(--eo),
+    background 0.35s,
+    border-color 0.35s,
+    box-shadow 0.35s;
+}
+
+.nav .wrap,
+.nav.scrolled .wrap {
+  gap: 28px;
+}
+
+.nav .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 72px;
+}
+
+.nav .logo {
+  color: #fff;
+}
+
+.nav .menu a,
+.nav.scrolled .menu a,
+.nav.open .menu a {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.nav .menu a:hover,
+.nav .menu a.on {
+  color: #fff;
+}
+
+body:not(.scrolled)::before {
+  background: var(--band);
+  background: rgba(20, 15, 11, 0.72);
+}
+
+.mnav .wrap {
+  max-width: var(--w);
+}
+
+.mnav.open > div {
+  padding-block: 8px 20px;
+}
+@media (min-width: 901px) {
+  .mquick {
+    display: flex !important;
+    gap: 24px;
+    width: 100%;
+    margin: 8px 0 0;
+    padding: 16px 20px;
+    border-radius: 12px;
+    background: var(--bg-soft);
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+}
+.mquick {
+  display: none;
+}
+@media (max-width: 760px) {
+  .mquick {
+    display: grid;
+    gap: 10px;
+    margin: 24px 0 32px;
+    padding: 20px;
+    border-radius: var(--r);
+    background: var(--bg-soft);
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+}
+@media (min-width: 901px) {
+  .mquick b {
+    color: var(--ink);
+  }
+}
+@media (max-width: 760px) {
+  .mquick b {
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.nav::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 150px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(20, 15, 11, 0.72) 0%, rgba(20, 15, 11, 0.38) 55%, rgba(20, 15, 11, 0) 100%);
+  transition: opacity 0.35s;
+}
+html.ty .nav::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 28px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(14, 18, 28, 0.16) 0%, rgba(14, 18, 28, 0.06) 45%, rgba(14, 18, 28, 0) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.nav.scrolled,
+.nav.open {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+.nav.scrolled::before,
+.nav.open::before {
+  opacity: 0;
+}
+.nav.scrolled,
+.nav.open {
+  background: rgba(20, 21, 23, 0.96);
+}
+
+.nav.scrolled {
+  background: color-mix(in srgb, #141517 74%, transparent) !important;
+  backdrop-filter: blur(16px) saturate(140%);
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+.nav .menu a {
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+  white-space: nowrap;
+  padding: 8px 14px;
+  font-size: 15px;
+}
+@media (max-width: 1060px) and (min-width: 901px) {
+  .nav .menu a {
+    padding: 8px 9px;
+    font-size: 14px;
+  }
+}
+.nav .menu a::after {
+  transform-origin: right;
+  transition: transform 0.5s var(--eo);
+}
+.nav .menu a:hover::after {
+  transform-origin: left;
+}
+
+body.scrolled::before {
+  background: #141517;
+}
+
+.nav.scrolled .wrap {
+  height: 64px;
+}
+@media (max-width: 900px) {
+  .nav .wrap,
+  .nav.scrolled .wrap {
+    height: 60px;
+  }
+}
+@media (max-width: 760px) {
+  .nav .wrap {
+    height: 60px;
+  }
+}
+@media (max-width: 760px) {
+  .nav.scrolled .wrap {
+    height: 56px;
+  }
+}
+
+.nav .menu {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0 0 0 auto;
+  flex-wrap: nowrap;
+}
+@media (min-width: 901px) {
+  .nav .menu {
+    display: flex !important;
+  }
+}
+@media (max-width: 900px) {
+  .nav .menu {
+    display: none !important;
+  }
+}
+
+.navburger {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: #fff;
+  place-items: center;
+  margin-left: auto;
+}
+@media (max-width: 900px) {
+  .navburger {
+    display: grid;
+  }
+}
+
+.navburger svg {
+  width: 24px;
+  height: 24px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.mnav:not(.open) {
+  height: 0 !important;
+  visibility: hidden;
+  overflow: hidden;
+  border: 0;
+}
+
+.mnav:not(.open) > div {
+  padding: 0 !important;
+}
+
+.nav .menu .mi {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.nav .menu .dd {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  padding-top: 12px;
+  transform: translate(-50%, 8px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.25s,
+    transform 0.4s var(--eo),
+    visibility 0s 0.25s;
+  z-index: 60;
+}
+
+.nav .menu .mi:hover .dd,
+.nav .menu .mi:has(:focus-visible) .dd {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition:
+    opacity 0.25s,
+    transform 0.4s var(--eo);
+}
+
+.nav .menu .ddin {
+  min-width: 200px;
+  display: grid;
+  gap: 2px;
+  padding: 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.7);
+  backdrop-filter: none !important;
+  background: #1b1815 !important;
+}
+
+.nav .menu .dd a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.78) !important;
+  text-shadow: none;
+  white-space: nowrap;
+}
+.nav .menu .dd a::after {
+  display: none;
+}
+.nav .menu .dd a:hover {
+  background: rgba(58, 169, 223, 0.14);
+  color: #fff !important;
+}
+html.ty .nav .menu .dd a {
+  font-weight: 700 !important;
+}
+
+.nav .menu .dd a small {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.nav .menu .mega .ddin {
+  grid-template-columns: repeat(4, minmax(150px, 1fr)) 220px;
+  gap: 6px 10px;
+  padding: 18px;
+  width: min(1040px, calc(calc(100vw / var(--z)) - 48px));
+}
+@media (max-width: 1240px) {
+  .nav .menu .mega .ddin {
+    grid-template-columns: repeat(4, minmax(130px, 1fr));
+  }
+}
+
+.nav .menu .mega {
+  left: auto;
+  right: -220px;
+  transform: translate(0, 8px);
+}
+@media (max-width: 1240px) {
+  .nav .menu .mega {
+    right: -120px;
+  }
+}
+
+.nav .menu .mi:hover .mega,
+.nav .menu .mi:has(:focus-visible) .mega {
+  transform: none;
+}
+
+.ddcol {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+}
+
+.nav .menu .dd a.ddg {
+  font-size: 15px;
+  color: #fff !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px 8px 0 0;
+  margin-bottom: 4px;
+}
+
+.nav .menu .dd a.ddg i {
+  color: var(--accent);
+}
+
+.nav .menu .dd a.ddpromo {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 16px;
+  min-height: 220px;
+  border-radius: 10px;
+  white-space: normal;
+}
+@media (max-width: 1240px) {
+  .nav .menu .dd a.ddpromo {
+    display: none;
+  }
+}
+
+.ddpromo .bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+/* 부서 소개 펼침 메뉴의 그림 칸 — 부서 소개 맨 위 배너의 "세대를 잇는" 그림을 작게 보여 줍니다
+   · 그림 크기 : .ddart 의 inset (위·좌우 여백, 아래는 글자 자리)
+   · 칸 배경색 : a.ddpromo 의 background */
+.nav .menu .dd a.ddpromo {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.ddpromo .ddart {
+  position: absolute;
+  inset: 12px 12px 60px;
+  z-index: -2;
+  display: grid;
+  place-items: center;
+  container-type: size;
+  transition: transform 1s var(--eo);
+}
+.ddpromo .ddart .gen {
+  /* 칸의 가로·세로 중 작은 쪽에 맞춰 그림 전체가 들어오게 */
+  width: min(100cqw, calc(100cqh * 600 / 560));
+  max-width: none;
+  margin: 0;
+}
+.ddpromo .ddart .gen-ph {
+  box-shadow: none;
+}
+.ddpromo .ddart .gen-ph::after {
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.85);
+}
+.ddpromo .ddart .gen-ico {
+  border-width: 1px;
+}
+.ddpromo:hover .ddart {
+  transform: scale(1.04);
+}
+.ddpromo:has(.ddart)::before {
+  background: linear-gradient(180deg, transparent 62%, rgba(20, 15, 11, 0.55));
+}
+
+.ddpromo .bg .pimg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s var(--eo);
+}
+
+.ddpromo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, transparent 30%, rgba(20, 15, 11, 0.9));
+}
+
+.ddpromo b {
+  font-size: 16px;
+  color: #fff;
+}
+
+.ddpromo small {
+  color: var(--glow) !important;
+}
+
+.ddpromo:hover .pimg {
+  transform: scale(1.06);
+}
+
+.mnav .mgrp {
+  border-bottom: 1px solid var(--line);
+  padding: 6px 0 14px;
+}
+@media (min-width: 901px) {
+  .mnav .mgrp {
+    border: 0;
+  }
+}
+
+.mnav .mgrp a.mtop {
+  border: 0;
+  padding: 12px 0 8px;
+}
+
+.mnav .msub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mnav .msub a {
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  padding: 7px 12px !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 99px;
+  color: var(--ink-2);
+}
+
+.mnav a.mcta {
+  color: var(--accent);
+  border: 0;
+}
+
+.nav .mnav > .wrap,
+.nav.scrolled .mnav > .wrap {
+  height: auto !important;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+}
+
+html.ty .nav .menu a.top {
+  font-weight: 500 !important;
+}
+
+.logo.logo-img {
+  gap: 0;
+}
+
+.logo.logo-img img {
+  display: block;
+  height: 34px;
+  width: auto;
+}
+@media (max-width: 900px) {
+  .logo.logo-img img {
+    height: 28px;
+  }
+}
+
+.nav.scrolled .logo.logo-img img {
+  height: 30px;
+}
+
+.logo.logo-img .lg-c {
+  display: none;
+}
+
+html.ty .nav.scrolled:not(.open)::before {
+  opacity: 0 !important;
+}
+html.ty .nav.scrolled:not(.open)::after {
+  opacity: 1;
+}
+html.ty .nav.scrolled:not(.open) {
+  background: rgba(10, 12, 18, 0.8) !important;
+  backdrop-filter: saturate(1.4) blur(14px) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: none !important;
+  color: #fff;
+}
+
+html.ty .nav.scrolled:not(.open) .menu a {
+  color: #000 !important;
+  text-shadow: none !important;
+}
+html.ty .nav.scrolled:not(.open) .menu a::after {
+  background: #7fe3d5 !important;
+}
+
+html.ty .nav.scrolled:not(.open) .menu a:hover,
+html.ty .nav.scrolled:not(.open) .menu a.on {
+  color: #12846c !important;
+}
+
+html.ty .nav.scrolled:not(.open) .menu .ddin {
+  background: #fff !important;
+  border: 1px solid #e1e4ea !important;
+  box-shadow: 0 16px 40px -16px rgba(22, 26, 38, 0.25) !important;
+}
+
+html.ty .nav.scrolled:not(.open) .menu .dd a {
+  color: #161a26 !important;
+}
+html.ty .nav.scrolled:not(.open) .menu .dd a:hover {
+  background: rgba(18, 132, 108, 0.08) !important;
+  color: #12846c !important;
+}
+
+html.ty .nav.scrolled:not(.open) .menu .dd a small {
+  color: #5b6170 !important;
+}
+
+html.ty .nav.scrolled:not(.open) .menu .dd a.ddg {
+  border-bottom-color: #e1e4ea !important;
+}
+
+html.ty .nav > .wrap {
+  transition:
+    transform 0.35s ease,
+    height 0.3s ease;
+}
+
+html.ty .nav:not(.scrolled):not(.open) > .wrap {
+  transform: translateY(12px);
+}
+@media (max-width: 900px) {
+  html.ty .nav:not(.scrolled):not(.open) > .wrap {
+    transform: translateY(8px);
+  }
+}
+
+html.ty .nav:not(.scrolled):not(.open) .menu a.top {
+  color: #fff !important;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35) !important;
+}
+
+html.ty .nav:not(.scrolled):not(.open) .navburger {
+  color: #fff;
+}
+
+html.ty .nav .hsocial {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: 16px;
+}
+@media (max-width: 900px) {
+  html.ty .nav .hsocial {
+    margin-left: auto;
+    padding-left: 0;
+    gap: 12px;
+  }
+  html.ty .nav .hsocial::before {
+    display: none;
+  }
+  html.ty .nav .hsocial {
+    margin-right: -24px;
+  }
+}
+
+html.ty .nav .hsocial a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+html.ty .nav .hsocial a:hover {
+  transform: translateY(-1px);
+}
+
+html.ty .nav .hsocial svg {
+  width: 22px;
+  height: 22px;
+}
+@media (max-width: 900px) {
+  html.ty .nav .hsocial svg {
+    width: 21px;
+    height: 21px;
+  }
+}
+
+html.ty .nav:not(.scrolled):not(.open) .hsocial {
+  color: #fff;
+}
+
+html.ty .nav:not(.scrolled):not(.open) .hsocial a {
+  filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.35));
+}
+
+html.ty .nav.open .hsocial {
+  color: inherit;
+}
+@media (max-width: 900px) {
+  html.ty .nav .navburger {
+    margin-left: 6px;
+    position: relative;
+    z-index: 1;
+  }
+}
+
+html.ty .nav.scrolled:not(.open) > .wrap {
+  height: 72px !important;
+}
+@media (max-width: 900px) {
+  html.ty .nav.scrolled:not(.open) > .wrap {
+    height: 62px !important;
+  }
+}
+
+html.ty .nav.scrolled:not(.open) .logo .lg-w {
+  display: block;
+}
+
+html.ty .nav.scrolled:not(.open) .logo .lg-c {
+  display: none;
+}
+
+html.ty .nav.scrolled:not(.open) .menu a.top {
+  color: rgba(255, 255, 255, 0.92) !important;
+  text-shadow: none !important;
+}
+
+html.ty .nav.scrolled:not(.open) .menu a.top:hover,
+html.ty .nav.scrolled:not(.open) .menu a.top.on {
+  color: #7fe3d5 !important;
+}
+
+html.ty .nav.scrolled:not(.open) .hsocial {
+  color: #fff;
+}
+
+html.ty .nav.scrolled:not(.open) .hsocial a:hover {
+  color: #7fe3d5;
+}
+
+html.ty .nav.scrolled:not(.open) .navburger {
+  color: #fff;
+}
+
+/* ---------- 드롭다운 강제 닫힘 ----------
+   메뉴를 눌러 페이지를 옮겼거나 스크롤을 시작하면 닫힙니다.
+   마우스를 메뉴 글자에 다시 올리면 풀려서 평소처럼 열립니다. (Header.tsx 의 shut) */
+.nav.ddshut .menu .dd {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none;
+}
+
+/* =====================================================================
+   헤더 로고 색 변화 — 평소에는 흰 로고, 가끔 색이 바람처럼 왼쪽에서 오른쪽으로 스쳐 지나갑니다
+   흰 로고(.lg-w) 위에 색 로고(.lg-c)를 겹쳐 놓고, 비스듬한 띠 모양 가림막(mask)이 지나가는 자리만 색이 보입니다.
+   색은 머무르지 않고 띠와 함께 흘러 지나간 뒤 다시 흰색이 됩니다.
+   · 한 번 도는 시간 : animation 의 7s (길수록 드물게)
+   · 지나가는 빠르기 : @keyframes logoWind 의 58% → 92% 간격 (좁을수록 빠름)
+   · 색 띠의 너비·부드러움 : mask-image 의 38% · 46% · 54% · 62% (가운데 두 숫자 사이가 넓을수록 색이 오래 보임)
+   · 로고 파일 : Header.tsx — 흰색 logo_white.svg / 색 logo_color_white.svg
+   ===================================================================== */
+.nav .logo.logo-img {
+  position: relative;
+}
+html.ty #nav .logo.logo-img .lg-c {
+  display: block !important;
+  position: absolute;
+  left: 0;
+  top: 0;
+  -webkit-mask-image: linear-gradient(110deg, transparent 38%, #000 46%, #000 54%, transparent 62%);
+  mask-image: linear-gradient(110deg, transparent 38%, #000 46%, #000 54%, transparent 62%);
+  -webkit-mask-size: 300% 100%;
+  mask-size: 300% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 96% 0;
+  mask-position: 96% 0;
+  animation: logoWind 7s linear 2s infinite;
+}
+@keyframes logoWind {
+  0%,
+  58% {
+    -webkit-mask-position: 96% 0;
+    mask-position: 96% 0;
+    animation-timing-function: cubic-bezier(0.35, 0.1, 0.45, 0.95);
+  }
+  92%,
+  100% {
+    -webkit-mask-position: 42% 0;
+    mask-position: 42% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.ty #nav .logo.logo-img .lg-c {
+    animation: none;
+  }
+}
