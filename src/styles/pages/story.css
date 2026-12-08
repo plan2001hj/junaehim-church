@@ -1215,13 +1215,10 @@ html.ty #app .sd-nav b {
   }
 }
 
-/* 휴대폰: 상단 사진에서 맨 오른쪽 장면(웃는 얼굴)이 가운데 오도록
-   · 보이는 부분 : object-position 의 첫 숫자 (100% = 사진의 오른쪽 끝, 작을수록 왼쪽) */
+/* 휴대폰: 상단 사진 — 오른쪽의 웃는 얼굴이 중심, 왼쪽 끝에 손을 든 장면이 살짝 보이게
+   · 보이는 부분 : object-position 의 첫 숫자 (100% = 사진의 오른쪽 끝. 작을수록 사진이 오른쪽으로 가서 손 든 장면이 더 보임) */
 @media (max-width: 768px) {
   html.ty #app section.story-hero .plx img {
-    object-position: 100% 50% !important;
-    /* 오른쪽 끝보다 더 왼쪽으로 옮기기: 오른쪽 끝을 붙잡고 조금 확대 (숫자가 클수록 더 왼쪽 · 더 크게) */
-    scale: 1.14;
-    transform-origin: 100% 45%;
+    object-position: 87% 50% !important;
   }
 }
