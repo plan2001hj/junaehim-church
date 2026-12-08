@@ -743,3 +743,9 @@ html.ty #app .ev3-date b {
     font-size: 52px !important;
   }
 }
+
+/* 메인 교회 행사 — 대표 사진을 차분하게 (채도 · 밝기 낮춤)
+   · saturate : 색의 진하기 (1 = 원본, 작을수록 차분) / brightness : 밝기 (1 = 원본, 작을수록 어두움) */
+html.ty #app .ev3-ph img {
+  filter: saturate(0.5) brightness(0.8) contrast(0.95);
+}
