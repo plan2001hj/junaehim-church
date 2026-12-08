@@ -354,3 +354,57 @@ html.ty #app section.sfs .vbg img:nth-child(3) {
     object-position: 30% 50% !important;
   }
 }
+
+/* =====================================================================
+   지난 설교 — 좌우 화살표를 "전체 보기" 옆(줄 오른쪽 끝)으로 (PC · 태블릿)
+   사진 양옆에 있던 화살표를 위로 올려, 카드가 왼쪽 끝부터 가득 놓입니다.
+   · 화살표 크기 : width · height / 위치 : top · right
+   · 한 화면에 보이는 카드 수 : grid-auto-columns 의 나누는 수 ( /5 = 5장 )
+   · 휴대폰(560px 이하)은 그대로 카드 아래의 "이전 설교 / 다음 설교" 버튼입니다
+   ===================================================================== */
+@media (min-width: 561px) {
+  .sfs-past {
+    position: relative;
+  }
+  html.ty #app .sfs .pastlab {
+    padding-right: 100px;
+  }
+  html.ty #app .sfs-past .pcar {
+    display: block;
+  }
+  html.ty #app .sfs-past .pcar .arr {
+    position: absolute;
+    top: 30px;
+    right: 24px;
+    width: 38px;
+    height: 38px;
+  }
+  html.ty #app .sfs-past .pcar .arr:first-child {
+    right: 70px;
+  }
+  html.ty #app .sfs-past .pcar .arr svg {
+    width: 18px;
+    height: 18px;
+  }
+  html.ty #app .sfs-past .pcar .spast {
+    grid-auto-columns: calc((100% - 28px) / 3);
+  }
+}
+@media (min-width: 561px) and (max-width: 600px) {
+  html.ty #app .sfs-past .pcar .arr {
+    right: 16px;
+  }
+  html.ty #app .sfs-past .pcar .arr:first-child {
+    right: 62px;
+  }
+}
+@media (min-width: 900px) {
+  html.ty #app .sfs-past .pcar .spast {
+    grid-auto-columns: calc((100% - 42px) / 4);
+  }
+}
+@media (min-width: 1200px) {
+  html.ty #app .sfs-past .pcar .spast {
+    grid-auto-columns: calc((100% - 56px) / 5);
+  }
+}

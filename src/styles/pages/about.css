@@ -1026,3 +1026,10 @@ html.ty #app .senior .sbooks li b {
 .senior .sbooks li:first-child {
   border-top: 0;
 }
+
+/* 담임목사 저서 — 줄 사이의 가는 선 없앰 (다시 넣으려면 border-top 을 1px solid rgba(255,255,255,.09) 로) */
+.senior .sbooks li,
+.senior .sbooks li.wide {
+  border-top: 0;
+  padding: 10px 0;
+}

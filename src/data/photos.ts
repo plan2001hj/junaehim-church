@@ -84,6 +84,7 @@ export const photos = {
 
   // 행사 대표 사진
   ev_kids: dir + "photo_ev_kids.jpg",
+  christmas: dir + "christmas.png",
 
   // 교역자 얼굴 사진 (교회 소개)
   staff_kimnamguk: dir + "photo_staff_kimnamguk.jpg", // 김남국 담임목사

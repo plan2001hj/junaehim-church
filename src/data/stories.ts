@@ -19,7 +19,8 @@ export type ChurchEvent = {
 
 /** 교회 행사 — 첫 번째가 메인·이야기 페이지의 대표 행사로 크게 표시됩니다 */
 export const events: ChurchEvent[] = [
-  { title: "추수감사주일 연합예배", date: "2026-11-15", time: "오전 11:00", place: "본당", audience: "전 교인", signup: "신청 불필요", photo: "ev_kids", sample: true },
+  // 시간 · 장소 · 대상 · 신청은 임시로 적어 둔 것입니다. 확정되면 고치고 sample: true 를 지우세요.
+  { title: "크리스마스이브 행사", date: "2026-12-24", time: "추후 공지", place: "추후 공지", audience: "전 교인", signup: "추후 공지", photo: "christmas", sample: true },
   { title: "청년부 겨울 수련회", date: "2026-12-26", time: "2박 3일", place: "추후 공지", audience: "청년 1·2부", signup: "사전 신청", photo: "mb3", sample: true },
 ];
 
