@@ -97,6 +97,17 @@ export default function Header() {
   // 페이지가 바뀌면 모바일 메뉴 닫기
   useEffect(() => setOpen(false), [pathname]);
 
+  /* 모바일 메뉴의 링크를 누르면 언제나 메뉴를 닫음 — 지금 보고 있는 페이지와 같은 주소여도
+     (같은 페이지면 주소가 바뀌지 않아 위의 '페이지가 바뀌면 닫기'가 동작하지 않으므로)
+     같은 페이지의 큰 메뉴(예: 교회 소개 페이지에서 '교회 소개')를 누르면 맨 위로 올라갑니다. */
+  const closeMobile = (href: string) => {
+    setOpen(false);
+    const [path, hash] = href.split("#");
+    if (!hash && pathname.replace(/\/$/, "") === path.replace(/\/$/, "")) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
   const isCurrent = (item: NavItem) => pathname.startsWith(item.href.replace(/\/$/, ""));
   const mobileSub = (item: NavItem): [string, string][] =>
     item.mega ? ministryGroups.map((g) => [`/ministry/#g-${g.id}`, g.label]) : item.sub ?? [];
@@ -149,19 +160,19 @@ export default function Header() {
         <div className="wrap" id="mnavIn">
           {nav.map((item) => (
             <div className="mgrp" key={item.href}>
-              <Link className={isCurrent(item) ? "mtop on" : "mtop"} href={item.href}>
+              <Link className={isCurrent(item) ? "mtop on" : "mtop"} href={item.href} onClick={() => closeMobile(item.href)}>
                 {item.label}
               </Link>
               <div className="msub">
                 {mobileSub(item).map(([href, label]) => (
-                  <Link href={href} key={href}>
+                  <Link href={href} key={href} onClick={() => closeMobile(href)}>
                     {label}
                   </Link>
                 ))}
               </div>
             </div>
           ))}
-          <Link href="/welcome/" className="mcta">
+          <Link href="/welcome/" className="mcta" onClick={() => closeMobile("/welcome/")}>
             처음 오셨나요? →
           </Link>
           <div className="mquick">
