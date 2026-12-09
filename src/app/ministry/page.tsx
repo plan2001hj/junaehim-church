@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { ministriesOf, ministryGroups, type Ministry } from "@/data/ministries";
 import { Eyebrow } from "@/components/common/Heading";
-import { Photo, PhotoBox } from "@/components/common/Photo";
+import { PhotoBox } from "@/components/common/Photo";
 import Connect from "@/components/common/Connect";
 import { VillageArt } from "@/components/common/LineArt";
 import GenArt from "@/components/ministry/GenArt";
@@ -154,10 +154,14 @@ export default function MinistryPage() {
 
       {/* 02 청년부 */}
       <section className="gsec band fs" id="g-youth">
-        <div className="plx" data-plx=".3" aria-hidden="true">
-          <Photo name="hb3" />
+        {/* 배경: 사진 대신 짙은 바탕 + 작은 점 + 민트 빛 + 가는 선(세 공동체를 잇는 세 개의 원) — ministry.css 의 .ybg */}
+        <div className="ybg" aria-hidden="true">
+          <svg viewBox="0 0 600 400" fill="none" stroke="currentColor" strokeWidth="1">
+            <circle cx="230" cy="200" r="120" />
+            <circle cx="370" cy="200" r="120" />
+            <circle cx="300" cy="320" r="120" />
+          </svg>
         </div>
-        <div className="shade2" />
         <div className="wrap">
           <GroupHead index={1} />
           <div className="ygrid">

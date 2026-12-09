@@ -1869,3 +1869,62 @@ html.ty #app #g-adult .ph.art::after {
     gap: 8px;
   }
 }
+
+/* =====================================================================
+   02 청년부 배경 — 흐린 사진 대신: 짙은 바탕 + 작은 점 + 민트 빛 + 세 개의 원 선(세 공동체)
+   · 점 밝기 : radial-gradient 의 0.08 / 점 간격 : background-size
+   · 민트 빛 : ::before / 세 원 위치·크기 : .ybg svg
+   ===================================================================== */
+html.ty #app #g-youth {
+  background: linear-gradient(160deg, #12201d 0%, #131517 55%, #17141a 100%) !important;
+  overflow: hidden;
+}
+html.ty #app #g-youth .ybg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1.3px);
+  background-size: 18px 18px;
+  -webkit-mask-image: radial-gradient(120% 90% at 50% 30%, #000 30%, transparent 85%);
+  mask-image: radial-gradient(120% 90% at 50% 30%, #000 30%, transparent 85%);
+}
+html.ty #app #g-youth::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  right: -10%;
+  top: -25%;
+  width: 60%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(79, 209, 181, 0.16), transparent);
+  pointer-events: none;
+}
+html.ty #app #g-youth::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: -15%;
+  bottom: -30%;
+  width: 50%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(140, 110, 200, 0.1), transparent);
+  pointer-events: none;
+}
+html.ty #app #g-youth .ybg svg {
+  position: absolute;
+  right: 3%;
+  top: 2%;
+  width: min(520px, 42%);
+  height: auto;
+  color: rgba(127, 227, 213, 0.18);
+}
+@media (max-width: 760px) {
+  html.ty #app #g-youth .ybg svg {
+    width: 70%;
+    right: -18%;
+    top: 0;
+  }
+}
