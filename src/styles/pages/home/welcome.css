@@ -497,3 +497,40 @@ html.ty #app .bento .bc.solid .bline {
 html.ty #app .bento .bc.solid .bct small {
   color: #9be8dc;
 }
+
+/* =====================================================================
+   "다가오는 행사" 칸 — 따뜻한 베리·자두색 + 귀여운 선물상자 그림 (WelcomeBento.tsx 의 GiftArt)
+   · 바탕색 : background 의 세 가지 색 (왼쪽 위 → 오른쪽 아래)
+   · 오른쪽 위 노란 빛 : radial-gradient 의 0.28
+   · 그림 크기 : .bline 의 height / 위치 : right · top / 진하기 : opacity
+   ===================================================================== */
+html.ty #app .bento .bc.solid {
+  background:
+    radial-gradient(90% 80% at 100% 0%, rgba(255, 215, 106, 0.28), transparent 60%),
+    linear-gradient(140deg, #d0566a 0%, #a3365f 50%, #5e2357 100%);
+}
+html.ty #app .bento .bc.solid::after {
+  background: none;
+}
+html.ty #app .bento .bc.solid .bline {
+  right: 3%;
+  top: 8%;
+  height: 78%;
+  opacity: 1;
+  transition: transform 0.6s var(--eo);
+}
+html.ty #app .bento .bc.solid:hover .bline {
+  transform: translateY(-6px) rotate(-4deg);
+}
+html.ty #app .bento .bc.solid .bct small {
+  color: #ffe08a;
+  font-weight: 700;
+}
+html.ty #app .bento .bc.solid .bct p {
+  color: rgba(255, 255, 255, 0.88);
+}
+@media (prefers-reduced-motion: reduce) {
+  html.ty #app .bento .bc.solid:hover .bline {
+    transform: none;
+  }
+}
