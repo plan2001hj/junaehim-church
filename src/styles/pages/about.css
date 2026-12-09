@@ -1496,3 +1496,50 @@ html.ty #app #pastors .pcap {
     margin-top: 44px !important;
   }
 }
+
+/* 핸드폰(700px 이하) — 담임목사 '약력' · '저서' 제목을 크게 가운데로
+   · 제목 양옆으로 가는 선이 뻗는 가운데 제목 / 글자 크기 : h4 의 font-size
+   · 목록 내용은 왼쪽 정렬 그대로(여러 줄 목록은 왼쪽 정렬이 가장 읽기 편함)
+   · 블록 사이 여백 : .scareer.mo · .sbooks 의 margin-top */
+@media (max-width: 700px) {
+  html.ty #app #pastors .senior :is(.scareer, .sbooks) h4 {
+    justify-content: center;
+    gap: 14px;
+    margin: 0 0 28px;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #fff;
+  }
+  html.ty #app #pastors .senior :is(.scareer, .sbooks) h4::before {
+    content: "";
+    flex: 1 1 auto;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.18));
+  }
+  html.ty #app #pastors .senior :is(.scareer, .sbooks) h4::after {
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0));
+  }
+  html.ty #app #pastors .senior .sbooks h4 em {
+    order: 0;
+    margin-left: -6px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(79, 209, 181, 0.16);
+    color: #7fe3d5;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0;
+  }
+  html.ty #app #pastors .senior .scareer.mo {
+    margin-top: 56px;
+  }
+  html.ty #app #pastors .senior .sbooks {
+    margin-top: 64px;
+  }
+  html.ty #app #pastors .senior .scareer li {
+    font-size: 16px;
+    line-height: 1.6;
+    word-break: keep-all;
+  }
+}
