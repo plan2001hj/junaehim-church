@@ -1576,3 +1576,10 @@ html.ty #app #pastors .pcap {
     word-break: keep-all;
   }
 }
+
+/* 담임목사 사진 — 사진 틀은 그대로, 인물만 위로 올려 머리 위 파란 배경을 줄임
+   (사진 아래쪽을 기준으로 살짝 키움 — 올리는 정도는 scale 숫자, 1 이면 원래대로) */
+html.ty #app #pastors .senior .zoom.ptrait .ph.photo img {
+  scale: 1.1;
+  transform-origin: 60% 100%;
+}

@@ -502,3 +502,8 @@ html.ty #app section.sfs .vbg img:nth-child(3) {
     opacity: 0.35;
   }
 }
+
+/* 메인 주일 설교 — 사진 아래쪽(오시는 길 바로 위)의 왼→오른쪽 진행 선 숨김 */
+html.ty #app section.sfs .vprog {
+  display: none !important;
+}
