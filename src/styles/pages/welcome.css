@@ -471,3 +471,206 @@ html.ty #app .wc-steps .wc-no {
     font-size: 14.5px;
   }
 }
+
+/* =====================================================================
+   예배 시간 — 한 줄씩 카드 : 왼쪽 시간(작은 오전/오후 + 큰 숫자) | 오른쪽 예배 이름 + 장소
+   · 첫 줄(주일 1부)은 민트로 강조(.main) / 시간 칸 너비 : grid-template-columns 첫 값
+   ===================================================================== */
+html.ty #app .wc-times {
+  display: grid;
+  gap: 10px;
+  border-top: 0;
+  margin-bottom: 28px;
+}
+html.ty #app .wc-times li {
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 0;
+  align-items: center;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+}
+html.ty #app .wc-times li.main {
+  border-color: rgba(79, 209, 181, 0.45);
+  background: linear-gradient(100deg, rgba(79, 209, 181, 0.16), rgba(79, 209, 181, 0.04));
+}
+.wc-times .wt-when {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 2px;
+  align-self: stretch;
+  padding: 18px 8px;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+}
+.wc-times .wt-when small {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.55);
+}
+html.ty #app .wc-times .wt-when b {
+  font-size: 24px;
+  line-height: 1.1;
+  color: #7fe3d5;
+}
+.wc-times .wt-what {
+  display: grid;
+  gap: 6px;
+  padding: 18px 22px;
+}
+html.ty #app .wc-times .wt-what span {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+html.ty #app .wc-times .wt-what small {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  grid-column: auto;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.55);
+  word-break: keep-all;
+}
+.wc-times .wt-what svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: #7fe3d5;
+  stroke-width: 1.9;
+}
+
+/* =====================================================================
+   나이에 맞는 예배와 부서 — 카드 머리(색 타일 그림 + 이름) · 마을 이름 아래 부서명 · 나이는 색 알약
+   · 부서별 색 : .wc-grp 의 --gc (교육부 초록 · 청년부 파랑 · 장년부 주황)
+   ===================================================================== */
+html.ty #app .wc-grp {
+  padding: 0;
+  overflow: hidden;
+  border-top: 1px solid var(--pline);
+  box-shadow: 0 20px 40px -32px rgba(22, 26, 38, 0.35);
+}
+.wc-grp .wg-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 26px 26px 22px;
+  background: color-mix(in srgb, var(--gc) 9%, #fff);
+  border-bottom: 1px solid color-mix(in srgb, var(--gc) 18%, #fff);
+}
+.wc-grp .wg-ill {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--gc) 60%, transparent);
+  color: var(--gc);
+}
+.wc-grp .wg-ill svg {
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+html.ty body #app .wc-who .wc-grp .wg-top small {
+  display: block;
+  font-size: 13px !important;
+  font-weight: 700;
+  color: var(--gc);
+}
+html.ty body #app .wc-who .wc-grp .wg-top b {
+  display: block;
+  margin-top: 2px;
+  font-size: 25px !important;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--pink);
+}
+html.ty #app .wc-grp ul {
+  margin: 0;
+  padding: 8px 26px 4px;
+}
+html.ty #app .wc-grp li {
+  align-items: center;
+  padding: 13px 0;
+}
+html.ty #app .wc-grp li:first-child {
+  border-top: 0;
+}
+html.ty body #app .wc-who .wc-grp li span {
+  display: grid;
+  gap: 1px;
+  font-size: 15.5px !important;
+  font-weight: 700;
+}
+html.ty #app .wc-grp li span small {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--pink-3);
+}
+html.ty body #app .wc-who .wc-grp li em {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--gc) 10%, #fff);
+  color: color-mix(in srgb, var(--gc) 80%, #000);
+  font-size: 13px !important;
+  font-weight: 700;
+}
+html.ty body #app .wc-who .wc-grp .wc-go {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 10px 26px 24px;
+  padding: 13px 18px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--gc) 9%, #fff);
+  font-size: 14.5px !important;
+}
+
+/* 핸드폰(700px 이하) — 두 구역 머리말 가운데 정렬 · 크기 */
+@media (max-width: 700px) {
+  html.ty #app .wc-infogrid > div > :is(.eyebrow, h2) {
+    text-align: center;
+    justify-content: center;
+  }
+  html.ty #app .wc-infogrid h2 {
+    font-size: 34px !important;
+    margin-bottom: 28px !important;
+  }
+  html.ty #app .wc-infogrid > div:first-child > .tlink {
+    display: table;
+    margin-inline: auto;
+  }
+  html.ty #app .wc-times li {
+    grid-template-columns: 96px minmax(0, 1fr);
+  }
+  html.ty #app .wc-times .wt-when b {
+    font-size: 21px;
+  }
+  .wc-times .wt-what {
+    padding: 16px 18px;
+  }
+  html.ty #app .wc-times .wt-what span {
+    font-size: 16px;
+  }
+  .wc-grp .wg-top {
+    padding: 22px 20px 18px;
+  }
+  html.ty #app .wc-grp ul {
+    padding: 6px 20px 2px;
+  }
+  html.ty body #app .wc-who .wc-grp .wc-go {
+    margin: 8px 20px 20px;
+  }
+}

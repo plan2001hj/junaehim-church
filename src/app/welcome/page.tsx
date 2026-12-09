@@ -61,6 +61,36 @@ const STEPS: { title: string; text: string; ill: keyof typeof STEP_ART; pending?
   { title: "예배 후 인사", text: "안내 위원에게 처음 왔다고 말씀해 주세요.", ill: "heart", pending: true },
 ];
 
+/* 나이에 맞는 부서 카드 머리의 작은 그림 */
+const GROUP_ART = {
+  /* 새싹 — 아이 · 청소년 */
+  edu: (
+    <>
+      <path d="M24 42V24" />
+      <path d="M24 26c0-8-6-12-14-12 0 8 6 12 14 12z" fill="currentColor" fillOpacity=".18" />
+      <path d="M24 22c0-7 5-11 13-11 0 7-5 11-13 11z" fill="currentColor" fillOpacity=".18" />
+      <path d="M14 42h20" />
+    </>
+  ),
+  /* 함께 걷는 두 사람 — 청년 */
+  youth: (
+    <>
+      <circle cx="17" cy="12" r="5" fill="currentColor" fillOpacity=".18" />
+      <circle cx="32" cy="12" r="5" fill="currentColor" fillOpacity=".18" />
+      <path d="M8 40v-8a9 9 0 0 1 18 0v8" />
+      <path d="M23 26.5A9 9 0 0 1 41 32v8" />
+    </>
+  ),
+  /* 집 안의 하트 — 장년 · 가정 */
+  adult: (
+    <>
+      <path d="M6 22L24 7l18 15" />
+      <path d="M10 19v21h28V19" />
+      <path d="M24 35s-6-3.6-6-7.6a3.3 3.3 0 0 1 6-1.8 3.3 3.3 0 0 1 6 1.8c0 4-6 7.6-6 7.6z" fill="currentColor" fillOpacity=".18" />
+    </>
+  ),
+};
+
 /* 나이에 맞는 부서 카드에 쓰는 한 줄 소개 */
 const WHO: Record<string, string> = { edu: "아이 · 청소년과 함께라면", youth: "청년이라면", adult: "장년 · 가정이라면" };
 
@@ -117,12 +147,23 @@ export default function WelcomePage() {
           <div className="wc-groups">
             {groups.map((g, i) => (
               <Link className={`wc-grp g-${g.id} rv`} style={delay(i * 0.08)} href={`/ministry/#g-${g.id}`} key={g.id}>
-                <small>{WHO[g.id]}</small>
-                <b>{g.label}</b>
+                {/* 카드 머리: 색 타일 그림 + 누구라면 + 부서 이름 */}
+                <div className="wg-top">
+                  <span className="wg-ill" aria-hidden="true">
+                    <svg viewBox="0 0 48 48">{GROUP_ART[g.id as keyof typeof GROUP_ART]}</svg>
+                  </span>
+                  <div>
+                    <small>{WHO[g.id]}</small>
+                    <b>{g.label}</b>
+                  </div>
+                </div>
                 <ul>
                   {g.items.map((m) => (
                     <li key={m.name}>
-                      <span>{m.name}</span>
+                      <span>
+                        {m.name}
+                        {m.age && m.sub !== g.label && <small>{m.sub}</small>}
+                      </span>
                       <em>{m.age || m.sub}</em>
                     </li>
                   ))}
@@ -145,13 +186,28 @@ export default function WelcomePage() {
               <Mk>예배 시간</Mk>
             </h2>
             <ul className="wc-times">
-              {services.map((s) => (
-                <li key={s.name}>
-                  <span>{s.name}</span>
-                  <b>{s.time}</b>
-                  <small>{s.place}</small>
-                </li>
-              ))}
+              {services.map((s, i) => {
+                /* "오전 11:00" → 작은 "오전" + 큰 "11:00" */
+                const [ampm, clock] = s.time.includes(" ") ? s.time.split(" ") : ["", s.time];
+                return (
+                  <li className={i === 0 ? "main" : undefined} key={s.name}>
+                    <div className="wt-when">
+                      {ampm && <small>{ampm}</small>}
+                      <b>{clock}</b>
+                    </div>
+                    <div className="wt-what">
+                      <span>{s.name}</span>
+                      <small>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" />
+                          <circle cx="12" cy="9.5" r="2.5" />
+                        </svg>
+                        {s.place}
+                      </small>
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
             <Link className="tlink" href="/worship/#gather">
               예배 안내 전체 보기 <i>→</i>
