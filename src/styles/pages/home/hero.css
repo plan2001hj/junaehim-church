@@ -409,9 +409,20 @@ html.ty #app .hero2 .slides img:nth-child(4) {
    translate 의 첫 숫자를 키우면 더 오른쪽으로 갑니다. 왼쪽에 생기는 빈 곳은 부드럽게 사라지게 처리했습니다. */
 @media (min-width: 1100px), (orientation: landscape) {
   html.ty #app .hero2 .slides img:nth-child(2) {
-    translate: 9% 0;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%);
-    mask-image: linear-gradient(90deg, transparent, #000 14%);
+    translate: 12% 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%);
+    mask-image: linear-gradient(90deg, transparent, #000 15%);
+  }
+}
+/* 핸드폰(세로 화면)은 더 많이 오른쪽으로 — translate 의 첫 숫자가 옮기는 양.
+   왼쪽 빈 곳은 부드럽게 사라지게, 아래쪽은 원래처럼 흐려지게 두 겹으로 처리했습니다. */
+@media (max-width: 1099px) and (orientation: portrait) {
+  html.ty #app .hero2 .slides img:nth-child(2) {
+    translate: 18% 0;
+    -webkit-mask-image: linear-gradient(#000 82%, transparent), linear-gradient(90deg, transparent, #000 22%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(#000 82%, transparent), linear-gradient(90deg, transparent, #000 22%);
+    mask-composite: intersect;
   }
 }
 
