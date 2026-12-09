@@ -7,4 +7,4 @@
 :HL["/junaehim-church/images/site/photo_worship_hero3.jpg","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"sermon","h":64,"c":"$Q2"}]]
-0:{"b":"6_H2E8_bknwg4Yi1X7_WQ","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"27v0h5u7lidHJmv-b5iAS","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
