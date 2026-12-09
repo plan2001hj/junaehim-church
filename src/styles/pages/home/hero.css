@@ -439,3 +439,8 @@ html.ty #app .hero2 .slides img:nth-child(4) {
 html.ty #app .hero2 .slides img:nth-child(2) {
   filter: saturate(0.9) brightness(0.96);
 }
+
+/* 메인 배너 두 번째 사진(photo_min_women) 좌우 반전 */
+html.ty #app .hero2 .slides img:nth-child(2) {
+  scale: -1 1;
+}
