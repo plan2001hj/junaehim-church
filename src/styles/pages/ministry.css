@@ -1793,3 +1793,19 @@ html.ty #app .jn b {
     opacity: 1;
   }
 }
+
+/* =====================================================================
+   02 청년부 · 03 장년부 사진 — 톤다운 없이 원본 그대로 또렷하게
+   (위 '사진 톤 통일'의 채도·대비·세피아 보정과 색 막을 이 두 부서에서만 끕니다)
+   · 글자가 놓이는 청년부 카드 아래쪽 어두운 그라데이션은 글자 가독성용이라 남겨 둡니다
+   ===================================================================== */
+html.ty #app #g-youth .ycard .ph.art > .pimg,
+html.ty #app #g-youth .ycard .ph img,
+html.ty #app #g-adult .ph.art > .pimg,
+html.ty #app #g-adult .ph img {
+  filter: none !important;
+}
+html.ty #app #g-youth .ycard .ph.art::after,
+html.ty #app #g-adult .ph.art::after {
+  content: none;
+}
