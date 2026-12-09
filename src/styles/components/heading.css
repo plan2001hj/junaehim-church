@@ -287,3 +287,26 @@ html.ty .kicker {
     line-height: 1.4;
   }
 }
+
+/* =====================================================================
+   핸드폰(700px 이하) — 어두운 점무늬 배경 구역의 머리말: 위 · 아래 여백을 똑같이 56px
+   (구역 맨 위 → 영문 머리말 = 마지막 글줄 → 구분선)
+   · 밝은 배경(.paper) 구역은 건드리지 않습니다
+   · 값 바꾸기 : 아래 --head-space 하나만 바꾸면 위아래가 함께 바뀝니다
+   ===================================================================== */
+@media (max-width: 700px) {
+  html.ty #app section:not(.paper):has(> .wrap > .sec-head) {
+    --head-space: 56px;
+    padding-top: var(--head-space) !important;
+  }
+  html.ty #app section:not(.paper) > .wrap > .sec-head {
+    /* 글줄 아래 여유(약 4px)를 빼서 눈으로 보는 간격이 위와 같게 */
+    padding-bottom: calc(var(--head-space, 56px) - 4px) !important;
+  }
+}
+@media (max-width: 700px) {
+  /* 주일 설교 "7개 시리즈" 같은 개수 표시 — 제목과 살짝 띄우기 */
+  html.ty #app .sec-head > .cnt2 {
+    margin-top: 14px;
+  }
+}
