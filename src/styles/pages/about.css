@@ -1583,3 +1583,44 @@ html.ty #app #pastors .senior .zoom.ptrait .ph.photo img {
   scale: 1.1;
   transform-origin: 60% 100%;
 }
+/* =====================================================================
+   PC(1100px 이상) — 담임목사 약력 · 저서 글씨 키우고 위아래 여백 넉넉하게
+   · 제목(약력 · 저서) : h4 font-size / 목록 글씨 : li · b font-size
+   · 목록 줄 간격 : 약력 ol 의 gap / 저서 li 의 padding
+   · 사진 ↔ 약력 사이 : .scareer.pc 의 padding-top / 소개 글 ↔ 저서 사이 : .sbooks 의 margin-top
+   ===================================================================== */
+@media (min-width: 1100px) {
+  html.ty #app #pastors :is(.scareer.pc, .sbooks) h4 {
+    margin-bottom: 26px !important;
+    font-size: 17px !important;
+  }
+  html.ty #app #pastors .scareer.pc {
+    padding-top: 40px !important;
+  }
+  html.ty #app #pastors .scareer.pc ol {
+    gap: 20px !important;
+  }
+  html.ty #app #pastors .scareer.pc li {
+    font-size: 17.5px !important;
+    line-height: 1.6 !important;
+  }
+  html.ty #app #pastors .sbooks {
+    margin-top: 72px !important;
+    margin-bottom: 24px !important;
+  }
+  html.ty #app #pastors .sbooks li {
+    gap: 16px !important;
+    padding: 13px 0 !important;
+  }
+  html.ty #app #pastors .sbooks li i {
+    font-size: 14px !important;
+  }
+  html.ty #app #pastors .sbooks li b {
+    font-size: 18px !important;
+    line-height: 1.5 !important;
+  }
+  html.ty #app #pastors .sbooks li small {
+    margin-top: 4px;
+    font-size: 14.5px !important;
+  }
+}
