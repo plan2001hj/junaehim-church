@@ -154,7 +154,8 @@ html.ty #app .about2 .vb {
 }
 
 html.ty #app .about2 h2 {
-  font-size: clamp(28px, calc(2.8vw / var(--z)), 40px) !important;
+  /* 제목 크기: 핸드폰 최소 31px ~ PC 최대 46px */
+  font-size: clamp(31px, calc(3.2vw / var(--z)), 46px) !important;
   font-weight: 700 !important;
   line-height: 1.3 !important;
   letter-spacing: -0.03em !important;
