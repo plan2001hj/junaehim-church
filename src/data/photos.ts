@@ -4,7 +4,10 @@
    아래 경로를 새 파일 이름으로 바꾸면 됩니다.
    ===================================================================== */
 
-const dir = "/images/site/";
+/** public 폴더 파일 주소 — 깃허브 페이지처럼 하위 폴더에 올릴 때 앞부분(/junaehim-church)을 자동으로 붙입니다. */
+export const asset = (path: string) => (process.env.NEXT_PUBLIC_BASE_PATH || "") + path;
+
+const dir = asset("/images/site/");
 
 export const photos = {
   // 인물 (마커스워십 제공)

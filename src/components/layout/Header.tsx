@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { contact, nav, type NavItem } from "@/data/site";
+import { asset } from "@/data/photos";
 import { services } from "@/data/worship";
 import { ministriesOf, ministryGroups } from "@/data/ministries";
 import GenArt from "@/components/ministry/GenArt";
@@ -117,8 +118,8 @@ export default function Header() {
       <div className="wrap">
         <Link className="logo logo-img" href="/" aria-label="주내힘교회 홈">
           {/* 평소에는 흰 로고(lg-w), 가끔 그 위로 색 심볼 로고(lg-c)가 서서히 나타났다 사라집니다 — header.css 의 logoTint */}
-          <img className="lg-w" src="/images/logo_white.svg" alt="주내힘교회" />
-          <img className="lg-c" src="/images/logo_color_white.svg" alt="" aria-hidden="true" />
+          <img className="lg-w" src={asset("/images/logo_white.svg")} alt="주내힘교회" />
+          <img className="lg-c" src={asset("/images/logo_color_white.svg")} alt="" aria-hidden="true" />
         </Link>
 
         <nav className="menu" id="menu" aria-label="주 메뉴" onClick={closeDropdown}>

@@ -51,7 +51,7 @@
   --font-serif: var(--ds-sans);
   --font-label: var(--ds-sans);
   --font-ed: var(--ds-sans);
-  --ev-photo: url("/images/site/photo_hb3.jpg");
+  --ev-photo: url("../../../public/images/site/photo_hb3.jpg");
 }
 @media (min-width: 99999px) {
   :root {

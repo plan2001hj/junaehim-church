@@ -4,6 +4,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import MobileTabBar from "@/components/layout/MobileTabBar";
 import ScrollEffects from "@/components/layout/ScrollEffects";
+import { asset } from "@/data/photos";
 import "@/styles/index.css";
 
 export const metadata: Metadata = {
@@ -11,11 +12,11 @@ export const metadata: Metadata = {
   description: "쉼과 여유, 따뜻함과 꿈이 있는 교회 — 주내힘교회",
   icons: {
     icon: [
-      { url: "/images/favicon.ico", sizes: "any" },
-      { url: "/images/favicon-32.png", type: "image/png", sizes: "32x32" },
-      { url: "/images/favicon-192.png", type: "image/png", sizes: "192x192" },
+      { url: asset("/images/favicon.ico"), sizes: "any" },
+      { url: asset("/images/favicon-32.png"), type: "image/png", sizes: "32x32" },
+      { url: asset("/images/favicon-192.png"), type: "image/png", sizes: "192x192" },
     ],
-    apple: "/images/apple-touch-icon.png",
+    apple: asset("/images/apple-touch-icon.png"),
   },
 };
 

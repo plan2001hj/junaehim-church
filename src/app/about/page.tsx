@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { site } from "@/data/site";
+import { asset } from "@/data/photos";
 import { about, partners, pastor } from "@/data/church";
 import VisualHero from "@/components/common/VisualHero";
 import { Eyebrow, SectionHead } from "@/components/common/Heading";
@@ -147,7 +148,7 @@ export default function AboutPage() {
             <div className="fact rv" style={delay(0.16)}>
               {/* 교회 로고 칸은 실제 로고의 심볼 부분만 보여 줌 */}
               <span className="fact-ico logo" aria-hidden="true">
-                <img src="/images/logo_white.svg" alt="" />
+                <img src={asset("/images/logo_white.svg")} alt="" />
               </span>
               <Eyebrow>교회 로고</Eyebrow>
               <h3>CI 의미</h3>

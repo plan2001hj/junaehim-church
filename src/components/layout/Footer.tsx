@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { contact, nav, site } from "@/data/site";
+import { asset } from "@/data/photos";
 import CopyButton from "@/components/common/CopyButton";
 
 /* 하단 푸터 — 스타일: src/styles/layout/footer.css */
@@ -11,7 +12,7 @@ export default function Footer() {
           {/* 로고 · 주소 · SNS */}
           <div>
             <div className="logo logo-img" style={{ marginBottom: 16 }}>
-              <img src="/images/logo_white.svg" alt={site.name} />
+              <img src={asset("/images/logo_white.svg")} alt={site.name} />
             </div>
             <p className="fct-pc">
               {contact.address}
