@@ -247,3 +247,43 @@ html.ty .kicker {
     margin-inline: auto;
   }
 }
+
+/* =====================================================================
+   핸드폰(700px 이하) — 구역 머리말 위아래 여백 정돈 (모든 페이지)
+   영문 머리말 ↕ 20px ↕ 제목 ↕ 20px ↕ 설명 글 ↕ 36px ↕ 구분선 ↕ 40px ↕ 내용
+   · 각 간격 : h2 의 margin-top / p 의 margin-top / .sec-head 의 padding-bottom · margin-bottom
+   ===================================================================== */
+@media (max-width: 700px) {
+  html.ty #app :is(.sec-head, .swhead, .wc-head, .c2head, .e2head, .fqhead) h2 {
+    margin-top: 20px !important;
+    margin-bottom: 0 !important;
+  }
+  html.ty #app :is(.sec-head, .swhead, .wc-head, .c2head, .e2head, .fqhead) p {
+    margin-top: 20px !important;
+    line-height: 1.65;
+    word-break: keep-all;
+  }
+  html.ty #app .sec-head {
+    padding-bottom: 36px !important;
+    margin-bottom: 40px !important;
+  }
+  html.ty #app :is(.swhead, .wc-head, .c2head, .e2head, .fqhead) {
+    margin-bottom: 36px;
+  }
+}
+@media (max-width: 700px) {
+  /* 머리말 속 칸 사이 간격은 위의 margin 으로만 (페이지마다 같은 간격이 되도록) */
+  html.ty #app :is(.sec-head, .swhead, .wc-head, .c2head, .e2head, .fqhead) {
+    gap: 0;
+  }
+  html.ty #app :is(.sec-head, .swhead, .wc-head, .c2head, .e2head, .fqhead) > :is(a, .tlink, .more, .btn) {
+    margin-top: 24px;
+  }
+}
+@media (max-width: 700px) {
+  html.ty #app :is(.wc-head, .c2head, .e2head, .fqhead) .kicker {
+    display: block;
+    margin: 0 !important;
+    line-height: 1.4;
+  }
+}
