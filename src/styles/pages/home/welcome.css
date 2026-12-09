@@ -514,3 +514,25 @@ html.ty #app .bento .bc.solid .bline {
     font-size: 44px !important;
   }
 }
+
+/* =====================================================================
+   핸드폰(700px 이하) — 메인 "Join us this Sunday / 주내힘에 오신 것을 환영합니다" 머리말 여백
+   구역 맨 위 ↕ 60px ↕ 영문 머리말 ↕ 20px ↕ 제목 ↕ 20px ↕ 설명 ↕ 60px ↕ 아래 카드
+   · 위 : section 의 padding-top / 아래 : .welcome 의 margin-bottom
+   ===================================================================== */
+@media (max-width: 700px) {
+  html.ty body #app section.home-fit:has(> .wrap > .welcome) {
+    padding-top: 60px !important;
+  }
+  html.ty body #app .welcome {
+    gap: 20px !important;
+    margin-bottom: 60px !important;
+  }
+  html.ty body #app .welcome h2 {
+    margin-top: 20px !important;
+  }
+  html.ty body #app .welcome p {
+    margin-top: 0 !important;
+    line-height: 1.65 !important;
+  }
+}
