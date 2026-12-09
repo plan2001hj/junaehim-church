@@ -85,6 +85,7 @@ export const photos = {
   // 메인 · 환영합니다 카드
   join_sermon: dir + "photo_join_sermon_knk10.jpg",
   join_comm: dir + "photo_join_comm3.jpg",
+  join_comm1: dir + "photo_join_comm.jpg",
   join_svc: dir + "photo_join_svc.jpg",
 
   // 행사 대표 사진
