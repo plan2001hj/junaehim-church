@@ -5,8 +5,8 @@ import type { PhotoName } from "./photos";
 
 /* day = 예배 안내 페이지 사진 왼쪽 위 작은 표시 글자 */
 export const services: { name: string; day: string; time: string; place: string; photo: PhotoName }[] = [
-  { name: "주일 1부", day: "주일1부", time: "오전 11:00", place: "본당", photo: "worship_hero" },
-  { name: "주일 2부 청년부예배", day: "주일2부", time: "오후 2:30", place: "본당", photo: "worship_hero3" },
+  { name: "주일 1부", day: "주일 1부", time: "오전 11:00", place: "본당", photo: "worship_hero" },
+  { name: "주일 2부 청년부예배", day: "주일 2부", time: "오후 2:30", place: "본당", photo: "worship_hero3" },
   { name: "수요예배", day: "수요일", time: "저녁 7:30", place: "본당", photo: "pray" },
   { name: "샘터모임", day: "교구별", time: "교구별", place: "교구별로 정한 날짜와 시간", photo: "living" },
 ];
