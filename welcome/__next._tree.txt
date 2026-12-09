@@ -4,7 +4,7 @@
 :HC["/",""]
 :HL["https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&display=swap","style"]
 :HL["/junaehim-church/images/logo_white.svg","image"]
-:HL["/junaehim-church/images/site/photo_min_hero.jpg","image"]
+:HL["/junaehim-church/images/site/photo_welcome.jpg","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"welcome","h":64,"c":"$Q2"}]]
-0:{"b":"XncHJiQ7pyc3PMI-DeJ9L","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"QK-AcaySMnG6ojC92ZCX0","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
