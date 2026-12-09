@@ -15,6 +15,18 @@ const delay = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
 
 /* 교회 소개 페이지 ( /about/ ) — 스타일: src/styles/pages/about.css */
 export default function AboutPage() {
+  // 담임목사 약력 목록 (PC용·핸드폰용 두 곳에서 같이 씀)
+  const careerList = (
+    <>
+      <h4>약력</h4>
+      <ol>
+        {pastor.career.map((t) => (
+          <li key={t}>{t}</li>
+        ))}
+      </ol>
+    </>
+  );
+
   return (
     <>
       <VisualHero className="ahero" photo="cross_tree" label="About" line1="주님만이" line2="나의 힘이시다" desc={`${about.nameVerse} · ${site.tagline}`} />
@@ -29,13 +41,9 @@ export default function AboutPage() {
                 {/* 담임목사 사진 — 파일은 src/data/photos.ts 의 staff_kimnamguk */}
                 <Portrait name="staff_kimnamguk" alt={`${pastor.name} ${pastor.title}`} />
               </div>
-              <div className="scareer rv" style={delay(0.08)}>
-                <h4>약력</h4>
-                <ol>
-                  {pastor.career.map((t) => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ol>
+              {/* PC: 사진 아래 약력 */}
+              <div className="scareer pc rv" style={delay(0.08)}>
+                {careerList}
               </div>
             </div>
             <div className="rv" style={delay(0.1)}>
@@ -58,6 +66,8 @@ export default function AboutPage() {
                   </p>
                 ))}
               </div>
+              {/* 핸드폰·태블릿(900px 이하): 소개 글 다음, 저서보다 먼저 나오는 약력 (PC에서는 숨김) */}
+              <div className="scareer mo">{careerList}</div>
               {/* 저서 — 첫 항목(시리즈)은 넓게, 나머지는 두 줄로 */}
               <div className="sbooks">
                 <h4>

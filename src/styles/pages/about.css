@@ -1033,3 +1033,20 @@ html.ty #app .senior .sbooks li b {
   border-top: 0;
   padding: 10px 0;
 }
+
+/* ── 담임목사 약력 위치 (핸드폰·태블릿) ──
+   PC(901px 이상): 사진 아래 약력(.scareer.pc)만 보임
+   900px 이하   : 사진 → 이름·소개 글 → 약력(.scareer.mo) → 저서 순서
+   약력과 저서 사이 간격 = .scareer.mo 의 margin-top / .sbooks 의 margin-top */
+.senior .scareer.mo {
+  display: none;
+}
+@media (max-width: 900px) {
+  .senior .scareer.pc {
+    display: none;
+  }
+  .senior .scareer.mo {
+    display: block;
+    margin-top: 40px;
+  }
+}
