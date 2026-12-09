@@ -322,3 +322,8 @@ html.ty #app section.comm2 .c2head h2 .t-serif {
     font-size: clamp(42px, 11.8vw, 50px) !important;
   }
 }
+
+/* 메인 14–19세 청소년부(예썰마을) 사진 — 사진을 왼쪽으로 옮김 (첫 숫자가 클수록 사진이 왼쪽으로 가고 오른쪽이 더 보임) */
+.j3 .jimg .pimg {
+  object-position: 72% 50%;
+}
