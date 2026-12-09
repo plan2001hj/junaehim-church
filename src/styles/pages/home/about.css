@@ -209,3 +209,28 @@ html.ty #app .about2 blockquote cite {
 html.ty #app .about2 .vals li .vk {
   color: var(--accent-paper);
 }
+
+/* 핸드폰(700px 이하) — About 구역 '교회 소개 →' 를 버튼 모양으로
+   · 바탕색 : background / 글자색 : color / 둥글기 : border-radius */
+@media (max-width: 700px) {
+  html.ty #app .about2 .a2txt > .tlink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 50px;
+    padding: 0 26px;
+    margin-top: 8px;
+    border: 0;
+    border-radius: 999px;
+    background: #16130f;
+    color: #fff !important;
+    font-size: 15px;
+    font-weight: 700;
+    box-shadow: 0 14px 28px -18px rgba(22, 19, 15, 0.6);
+  }
+  html.ty #app .about2 .a2txt > .tlink i {
+    font-style: normal;
+    color: #7fe3d5;
+  }
+}
