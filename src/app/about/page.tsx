@@ -41,6 +41,17 @@ export default function AboutPage() {
                 {/* 담임목사 사진 — 파일은 src/data/photos.ts 의 staff_kimnamguk */}
                 <Portrait name="staff_kimnamguk" alt={`${pastor.name} ${pastor.title}`} />
               </div>
+              {/* 핸드폰(700px 이하)에서만: 메인 '교회 소개'처럼 아치 사진 아래에 겹쳐 놓는 이름 상자
+                  (오른쪽 칸의 같은 이름 묶음은 핸드폰에서 화면에서만 숨김) — 스타일: about.css 의 .pcap */}
+              <div className="pcap" aria-hidden="true">
+                <span className="eyebrow">Senior pastor</span>
+                <b>
+                  {pastor.name}
+                  <br />
+                  <em>{pastor.title}</em>
+                </b>
+                <small>{pastor.nameEn}</small>
+              </div>
               {/* PC: 사진 아래 약력 */}
               <div className="scareer pc rv" style={delay(0.08)}>
                 {careerList}

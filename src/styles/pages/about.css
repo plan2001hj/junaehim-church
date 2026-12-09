@@ -1274,3 +1274,85 @@ html.ty #app #together .fact p {
     margin-top: 32px;
   }
 }
+
+/* =====================================================================
+   핸드폰(700px 이하) — 담임목사 사진을 메인 '교회 소개'와 같은 구성으로
+   위가 둥근 아치 사진 + 아래쪽에 겹쳐 놓인 이름 상자(.pcap · 어두운 톤)
+   · 이름 상자 위치 : .pcap 의 margin (위로 겹치는 정도 -104px / 왼쪽 띄움 12%)
+   · 이름 크기 : .pcap b 의 font-size / 상자 색 : background
+   · PC 는 그대로(선 액자 사진 + 오른쪽 이름) — .pcap 은 PC 에서 보이지 않습니다
+   ===================================================================== */
+html.ty #app #pastors .pcap {
+  display: none;
+}
+@media (max-width: 700px) {
+  html.ty #app #pastors .senior .zoom.ptrait {
+    -webkit-mask-image: var(--m-arch);
+    mask-image: var(--m-arch);
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    border-radius: 0 !important;
+    margin-top: 0;
+  }
+  html.ty #app #pastors .senior .zoom.ptrait::before {
+    display: none;
+  }
+  html.ty #app #pastors .senior .zoom.ptrait .ph {
+    border-radius: 0 !important;
+  }
+  html.ty #app #pastors .pcap {
+    /* 핸드폰에서 사진(order 1) 바로 다음, 소개 글(order 2) 앞에 오도록 */
+    order: 1;
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: 0;
+    margin: -104px 0 0 12%;
+    padding: 24px 24px 22px;
+    background: #1f1b17;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 24px 40px -28px rgba(0, 0, 0, 0.8);
+  }
+  html.ty #app #pastors .pcap .eyebrow {
+    display: block;
+    font-size: 12px;
+    color: #7fe3d5;
+  }
+  html.ty #app #pastors .pcap b {
+    display: block;
+    margin-top: 12px;
+    font-size: clamp(38px, 11vw, 46px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+    color: #fff;
+  }
+  html.ty #app #pastors .pcap b em {
+    font-style: normal;
+    color: #7fe3d5;
+  }
+  html.ty #app #pastors .pcap small {
+    display: block;
+    margin-top: 14px;
+    font-size: 13.5px;
+    letter-spacing: 0.02em;
+    color: rgba(255, 255, 255, 0.6);
+  }
+  /* 오른쪽 칸의 같은 이름 묶음(영문 머리말 · 이름 · 영문 이름)은 화면에서만 숨김 (화면 읽기 프로그램에는 그대로) */
+  html.ty #app #pastors .senior > div:last-child > :is(.eyebrow, h2, .en) {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    margin: 0 !important;
+  }
+  html.ty #app #pastors .senior > div:last-child {
+    position: relative;
+  }
+  html.ty #app #pastors .senior .quote {
+    margin-top: 0 !important;
+  }
+}
