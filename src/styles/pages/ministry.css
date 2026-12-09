@@ -1809,3 +1809,12 @@ html.ty #app #g-youth .ycard .ph.art::after,
 html.ty #app #g-adult .ph.art::after {
   content: none;
 }
+
+/* 핸드폰(700px 이하): 맨 위 "세대를 잇는 공동체" 제목 크게 — 크기 : font-size */
+@media (max-width: 700px) {
+  html.ty body #app .mhero h1 {
+    font-size: 54px !important;
+    line-height: 1.12 !important;
+    letter-spacing: -0.045em !important;
+  }
+}
