@@ -5,9 +5,27 @@ import { services } from "@/data/worship";
 import { events } from "@/data/stories";
 import { Eyebrow, Mk } from "@/components/common/Heading";
 import { Photo } from "@/components/common/Photo";
-import { LineArt } from "@/components/common/SeriesArt";
 
 /* 메인 · "주내힘에 오신 것을 환영합니다" 카드 4장 — 스타일: src/styles/pages/home/welcome.css */
+/** "다가오는 행사" 칸 배경의 선 그림 — 별이 빛나는 달력 + 하트 + 반짝이
+ *  선 굵기: strokeWidth (2) / 크기·위치·진하기: home/welcome.css 의 .bc.solid .bline */
+function EventArt() {
+  return (
+    <svg viewBox="0 0 152 146">
+      <g fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="30" y="58" width="92" height="78" rx="12" />
+      <path d="M30 80h92" />
+      <path d="M52 50v16M100 50v16" />
+      <path d="M76 124c-12-8-20-15-20-23a9 9 0 0 1 20-3a9 9 0 0 1 20 3c0 8-8 15-20 23z" />
+      <path d="M76 8l3.6 9 9.4 1-7 6.4 2 9.4-8-5-8 5 2-9.4-7-6.4 9.4-1z" />
+      <path d="M52 22l-6-5M100 22l6-5M44 36h-8M108 36h8" />
+      <path d="M138 70l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z" />
+      <path d="M14 106l1.4 3.6 3.6 1.4-3.6 1.4-1.4 3.6-1.4-3.6-3.6-1.4 3.6-1.4z" />
+      </g>
+    </svg>
+  );
+}
+
 export default function WelcomeBento() {
   const latest = sermons[0];
   const nextEvent = events[0];
@@ -74,7 +92,7 @@ export default function WelcomeBento() {
           {/* 다가오는 행사 */}
           <Link className="bc solid rv" style={{ "--d": ".18s" } as CSSProperties} href="/story/">
             <span className="bline" aria-hidden="true">
-              <LineArt kind="hands" />
+              <EventArt />
             </span>
             <span className="bct">
               <small>함께해요</small>

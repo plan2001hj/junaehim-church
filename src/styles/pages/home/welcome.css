@@ -497,3 +497,12 @@ html.ty #app .bento .bc.solid .bline {
 html.ty #app .bento .bc.solid .bct small {
   color: #9be8dc;
 }
+
+/* "다가오는 행사" 배경 선 그림 (WelcomeBento.tsx 의 EventArt — 별이 빛나는 달력)
+   · 크기 : height / 위치 : right · top / 진하기 : opacity */
+html.ty #app .bento .bc.solid .bline {
+  right: 5%;
+  top: 12%;
+  height: 76%;
+  opacity: 0.5;
+}
