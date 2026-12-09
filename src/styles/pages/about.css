@@ -1624,3 +1624,188 @@ html.ty #app #pastors .senior .zoom.ptrait .ph.photo img {
     font-size: 14.5px !important;
   }
 }
+/* =====================================================================
+   교역자 약력 팝업 (.spop) — StaffSection.tsx
+   PC : 왼쪽 큰 세로 사진(.spop-ph) + 오른쪽 이름 · 맡은 일 · 학력/약력
+   핸드폰(760px 이하) : 아래에서 올라오는 창, 위에 사진 · 아래 글
+   · 사진 너비 : grid-template-columns 첫 값(300px) / 사진 비율 : .spop-ph 의 aspect-ratio
+   · 이름 크기 : h3 font-size / 목록 글씨 : li font-size
+   ===================================================================== */
+.mbox:has(.spop) {
+  max-width: 880px;
+  padding: 0;
+  overflow: auto;
+  border-radius: 24px;
+  background: linear-gradient(160deg, #23201c 0%, #181613 100%);
+  color: #f3eee6;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 40px 80px -30px rgba(0, 0, 0, 0.8);
+}
+.mbox:has(.spop) .x {
+  top: 18px;
+  right: 18px;
+  z-index: 3;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(20, 18, 15, 0.6);
+  color: #fff;
+}
+.spop {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  min-height: 440px;
+}
+.spop-ph {
+  position: relative;
+  min-height: 100%;
+  overflow: hidden;
+  background: #2c2823;
+}
+.spop-ph .ph {
+  position: absolute !important;
+  inset: 0;
+  height: 100% !important;
+  aspect-ratio: auto !important;
+  border-radius: 0 !important;
+}
+.spop-ph .ph img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+.spop-ph::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 70%, rgba(24, 22, 19, 0.55));
+  pointer-events: none;
+}
+.spop-ph .ph.mono span {
+  font-size: 34px;
+}
+.spop-body {
+  padding: 44px 44px 40px;
+}
+.spop-role {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #7fe3d5;
+}
+.spop-role::before {
+  content: "";
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: #4fd1b5;
+}
+.spop-body h3 {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 12px 0 0;
+  font-size: 34px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  color: #fff;
+}
+.spop-body h3 em {
+  font-style: normal;
+  font-size: 18px;
+  font-weight: 700;
+  color: #7fe3d5;
+}
+.spop-duty {
+  margin: 10px 0 0;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: rgba(243, 238, 230, 0.68);
+  word-break: keep-all;
+}
+.spop-sec {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.spop-sec h4 {
+  margin: 0 0 14px;
+  font-size: 13px !important;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: rgba(243, 238, 230, 0.5);
+}
+.spop-sec ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.spop-sec li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 15.5px;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  color: rgba(243, 238, 230, 0.9);
+  word-break: keep-all;
+}
+.spop-sec li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.68em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #4fd1b5;
+}
+@media (max-width: 760px) {
+  .mbox:has(.spop) {
+    border-radius: 24px 24px 0 0;
+    max-height: calc(90vh / var(--z));
+  }
+  .spop {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .spop-ph {
+    height: 320px;
+    min-height: 0;
+  }
+  .spop-ph::after {
+    background: linear-gradient(180deg, transparent 55%, #221f1b);
+  }
+  .spop-body {
+    margin-top: -36px;
+    position: relative;
+    padding: 0 24px 36px;
+  }
+  .spop-body h3 {
+    font-size: 30px !important;
+  }
+  .spop-sec {
+    margin-top: 22px;
+    padding-top: 18px;
+  }
+  .spop-sec li {
+    font-size: 15px;
+  }
+}/* PC: 약력이 길면 오른쪽 글만 스크롤되고 사진은 그대로 */
+@media (min-width: 761px) {
+  .mbox:has(.spop) {
+    overflow: hidden;
+  }
+  .spop {
+    max-height: calc(86vh / var(--z));
+  }
+  .spop-body {
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+  }
+}

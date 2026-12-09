@@ -45,38 +45,39 @@ export default function StaffSection() {
       {/* 약력 팝업 */}
       {selected && (
         <Modal onClose={close}>
-          <div className="mhead">
-            <StaffPhoto person={selected} />
-            <div>
-              <h3>
-                {selected.name} {selected.role}
-              </h3>
-              <p>
-                주내힘교회 {selected.role} · {selected.duty}
-              </p>
+          {/* 약력 팝업 — 왼쪽 큰 사진 + 오른쪽 이름·약력 (핸드폰은 위 사진, 아래 글) · 스타일: about.css 의 .spop */}
+          <div className="spop">
+            <div className="spop-ph">
+              <StaffPhoto person={selected} />
             </div>
-          </div>
-          <div className="kv" style={{ marginTop: 0 }}>
-            {selected.edu.length > 0 && (
-              <div>
-                <h4>학력 · 안수</h4>
-                <ul>
-                  {selected.edu.map((t) => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
-            {selected.career.length > 0 && (
-              <div>
-                <h4>주요 약력</h4>
-                <ul>
-                  {selected.career.map((t) => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
+            <div className="spop-body">
+              <span className="spop-role">주내힘교회 {selected.role}</span>
+              <h3>
+                {selected.name}
+                <em>{selected.role}</em>
+              </h3>
+              {selected.duty && <p className="spop-duty">{selected.duty}</p>}
+              {selected.edu.length > 0 && (
+                <div className="spop-sec">
+                  <h4>학력 · 안수</h4>
+                  <ul>
+                    {selected.edu.map((t) => (
+                      <li key={t}>{t}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {selected.career.length > 0 && (
+                <div className="spop-sec">
+                  <h4>주요 약력</h4>
+                  <ul>
+                    {selected.career.map((t) => (
+                      <li key={t}>{t}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
           </div>
         </Modal>
       )}
