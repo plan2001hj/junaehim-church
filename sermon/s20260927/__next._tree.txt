@@ -1,6 +1,6 @@
-:HL["/junaehim-church/_next/static/chunks/0g7a7sp4dnd11.css","style"]
-:HL["/junaehim-church/_next/static/chunks/1ce9do0pymimk.css","style"]
-:HL["/junaehim-church/_next/static/chunks/0h2b3ie7dfol0.css","style"]
+:HL["/junaehim-church/_next/static/chunks/0sdq51t4a9uyd.css","style"]
+:HL["/junaehim-church/_next/static/chunks/2-im2fotbzd3o.css","style"]
+:HL["/junaehim-church/_next/static/chunks/0dwpnscivji_v.css","style"]
 :HC["/",""]
 :HL["https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&display=swap","style"]
 :HL["/junaehim-church/images/logo_white.svg","image"]
@@ -14,4 +14,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"id","t":"d","k":"s20260927","s":["series"]},"h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"sermon","h":262208,"c":"$Q2"}]]
-0:{"b":"sOKGFyIuJjkTibDCS-nt5","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
+0:{"b":"cBq-04bKq90Z1tPLVup7A","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
