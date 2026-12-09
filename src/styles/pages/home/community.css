@@ -197,8 +197,8 @@ html.ty #app .jc .cap b {
    · 확대 정도 : scale (1 = 확대 없음) / 확대 중심(가로 세로) : transform-origin */
 .j1 .jimg .pimg {
   object-position: 45% 50%;
-  scale: 1.45;
-  transform-origin: 46% 28%;
+  scale: 1.3;
+  transform-origin: 46% 0%;
 }
 
 .j2 {
