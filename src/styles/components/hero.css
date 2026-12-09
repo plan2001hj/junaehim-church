@@ -471,3 +471,60 @@ html.ty #app .phero.fs h1 em {
   font-style: normal;
   color: var(--glow) !important;
 }
+
+/* =====================================================================
+   PC(901px 이상) — 서브페이지 맨 위 배너 글씨를 '교회 소개' 배너와 똑같이 통일
+   (예배 안내 · 부서 소개 · 주내힘 이야기) · 핸드폰은 건드리지 않습니다
+   · 영문 머리말 : 18px 굵게, 자간 0.14em, 앞 선 40px
+   · 제목 : 교회 소개와 같은 크기 clamp(40px ~ 86px), 줄 간격 1.1
+   · 설명 : 20px, 줄 간격 1.65
+   · 간격 : 머리말 ↕ 26px ↕ 제목 ↕ 26px ↕ 설명 / 배너 아래 여백 = 교회 소개와 같음
+   ===================================================================== */
+@media (min-width: 901px) {
+  /* 제목 크기 */
+  html.ty body #app section.vhero.fs.whero h1,
+  html.ty body #app .mhero.fs .mhero-txt h1,
+  html.ty body #app .phero.fs.story-hero h1 {
+    font-size: clamp(40px, calc(6.4vw / var(--z)), 86px) !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.035em !important;
+  }
+  /* 부서 소개 · 주내힘 이야기 : 교회 소개는 한 줄마다 0.08em 아래 여백이 있어 줄 간격을 1.18 로 맞춤 */
+  html.ty body #app .mhero.fs .mhero-txt h1,
+  html.ty body #app .phero.fs.story-hero h1 {
+    line-height: 1.18 !important;
+    margin: 26px 0 0 !important;
+  }
+
+  /* 영문 머리말 (Ministry · Story) */
+  html.ty body #app .mhero.fs .mhero-txt .eyebrow,
+  html.ty body #app .phero.fs.story-hero .eyebrow {
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.14em !important;
+    line-height: 1.65 !important;
+    gap: 12px !important;
+    color: #cfe6f2 !important;
+  }
+  html.ty body #app .mhero.fs .mhero-txt .eyebrow::before,
+  html.ty body #app .phero.fs.story-hero .eyebrow::before {
+    width: 40px !important;
+    height: 1px !important;
+    background: currentColor !important;
+  }
+
+  /* 설명 글 */
+  html.ty body #app .mhero.fs .mhero-txt p,
+  html.ty body #app .phero.fs.story-hero p {
+    font-size: clamp(16px, calc(2vw / var(--z)), 20px) !important;
+    line-height: 1.65 !important;
+    margin: 26px 0 0 !important;
+    max-width: none !important;
+    color: #d5e1de !important;
+  }
+
+  /* 주내힘 이야기 : 배너 아래 여백을 교회 소개와 같게 */
+  html.ty body #app .phero.fs.story-hero > .wrap {
+    padding-bottom: clamp(72px, calc(9vw / var(--z)), 120px) !important;
+  }
+}

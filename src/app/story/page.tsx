@@ -18,7 +18,9 @@ export default function StoryPage() {
         <div className="wrap" data-fade="">
           <Eyebrow>Story</Eyebrow>
           <h1>
-            주내힘 <em>이야기</em>
+            주내힘의
+            <br />
+            <em>이야기</em>
           </h1>
           <p>소식·행사·영상·자료를 나눕니다.</p>
         </div>
