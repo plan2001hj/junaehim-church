@@ -1048,25 +1048,43 @@ html.ty #app .senior .sbooks li b {
 }
 
 /* =====================================================================
-   담임목사 사진 — 큰 네모 대신 위가 둥근 아치 실루엣 (메인 '교회 소개'의 아치 사진과 같은 모양)
+   담임목사 사진 — 선 액자 : 둥근 네모 사진 + 뒤에 살짝 어긋난 민트색 선
    · 사진 너비 : 원래 칸 너비 그대로 (줄이지 않음)
-   · 사진 색 : 원본 그대로 또렷하게 (톤다운 없음 — 차분하게 하려면 img 에 filter: saturate(0.8) 등)
+   · 모서리 둥글기 : border-radius 의 22px (사진과 선 둘 다)
+   · 선이 어긋난 정도 : ::before 의 inset (14px — 휴대폰 10px) / 선 색 : border 색
+   · 사진 색 : 원본 그대로 또렷하게
    ===================================================================== */
 html.ty #app #pastors .senior .zoom.ptrait {
   position: relative;
-  -webkit-mask-image: var(--m-arch);
-  mask-image: var(--m-arch);
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  border-radius: 0 !important;
+  overflow: visible;
+  -webkit-mask-image: none;
+  mask-image: none;
+  border-radius: 22px !important;
+  isolation: isolate;
+}
+html.ty #app #pastors .senior .zoom.ptrait::before {
+  content: "";
+  position: absolute;
+  inset: 14px -14px -14px 14px;
+  z-index: -1;
+  border: 1.5px solid rgba(127, 227, 213, 0.6);
+  border-radius: 22px;
+  pointer-events: none;
 }
 html.ty #app #pastors .senior .zoom.ptrait .ph {
-  border-radius: 0 !important;
+  border-radius: 22px !important;
+  overflow: hidden;
 }
 html.ty #app #pastors .senior .zoom.ptrait .ph.photo img {
   filter: none;
+}
+@media (max-width: 900px) {
+  html.ty #app #pastors .senior .zoom.ptrait::before {
+    inset: 10px -10px -10px 10px;
+  }
+  html.ty #app #pastors .senior .zoom.ptrait {
+    margin-bottom: 10px;
+  }
 }
 /* 사진에 마우스를 올려도 확대하지 않음 (차분하게) */
 html.ty #app #pastors .senior .zoom.ptrait:hover .ph {
