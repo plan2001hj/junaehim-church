@@ -1145,3 +1145,25 @@ html.ty #app .offband {
     padding-bottom: 44px;
   }
 }
+
+/* 핸드폰(700px 이하) — '오시는 길' · '온라인 헌금' 머리말(영문 머리말 · 제목 · 설명) 가운데 정렬 */
+@media (max-width: 700px) {
+  html.ty body #app .loccard > :is(.eyebrow, h2),
+  html.ty body #app .offin > div:first-child > :is(.eyebrow, h2, p) {
+    text-align: center !important;
+    justify-content: center !important;
+    margin-inline: auto !important;
+  }
+  html.ty body #app .loccard > .eyebrow,
+  html.ty body #app .offin > div:first-child > .eyebrow {
+    display: flex !important;
+  }
+}
+/* 제목 바로 아래 주소도 함께 가운데로 (아래 전화 · 이메일 목록은 왼쪽 정렬 유지) */
+@media (max-width: 700px) {
+  html.ty body #app .loccard > .addr {
+    text-align: center;
+    word-break: keep-all;
+    text-wrap: balance;
+  }
+}
