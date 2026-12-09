@@ -1776,3 +1776,20 @@ html.ty #app .jn b {
     gap: 10px;
   }
 }
+
+/* ── 휴대폰(760px 이하): 01 교육부 마을 카드 왼쪽 그림 — 더 크고 진하게 ──
+   · 그림 크기 : svg 의 width (전 52px) / 선 굵기 : stroke-width (전 1.6 → 작은 화면에서 너무 가늘었음)
+   · 그림 칸 너비 : grid-template-columns 의 첫 값 (전 88px) */
+@media (max-width: 760px) {
+  html.ty #app .gcard.vcard {
+    grid-template-columns: 96px minmax(0, 1fr);
+  }
+  html.ty #app .vcard .vart {
+    padding-top: 22px;
+  }
+  html.ty #app .vcard .vart svg {
+    width: 76px;
+    stroke-width: 2.6;
+    opacity: 1;
+  }
+}
