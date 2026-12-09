@@ -165,7 +165,8 @@ export default function WorshipPage() {
               <Mk>오시는 길</Mk>
             </h2>
             <p className="addr">
-              {contact.address}
+              {/* 괄호 안(약수동 844)은 줄이 갈리지 않게 */}
+              {contact.address.replace(/\([^)]*\)/, (m) => m.replace(/ /g, "\u00a0"))}
               <small>우편번호 {contact.zip}</small>
             </p>
             <ul className="locl">

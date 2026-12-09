@@ -1167,3 +1167,27 @@ html.ty #app .offband {
     text-wrap: balance;
   }
 }
+
+/* 핸드폰(700px 이하) — '오시는 길' 제목 크게 + 구역 위아래 여백 정리
+   지도 그림(260px) → 바로 FIND US … 버튼 ↕ 56px ↕ 구역 끝
+   · 제목 크기 : h2 의 font-size / 지도 높이 : .locmap 의 height / 아래 여백 : .locin 의 padding-bottom */
+@media (max-width: 700px) {
+  html.ty body #app .locband .locmap {
+    height: 260px;
+  }
+  html.ty body #app .locband .locin {
+    padding-block: 0 56px !important;
+    margin-top: -12px;
+  }
+  html.ty body #app .locband .loccard {
+    gap: 16px;
+  }
+  html.ty body #app .locband .loccard h2 {
+    margin: 2px 0 6px !important;
+    font-size: 40px !important;
+    line-height: 1.15 !important;
+  }
+  html.ty body #app .locband .loccard .acts {
+    margin-top: 8px;
+  }
+}
