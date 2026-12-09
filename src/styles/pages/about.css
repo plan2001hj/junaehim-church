@@ -1809,3 +1809,11 @@ html.ty #app #pastors .senior .zoom.ptrait .ph.photo img {
     scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
   }
 }
+/* 핸드폰(700px 이하) — 담임목사 '약력' · '저서' 를 위 소개 박스 안 글씨 시작 위치(왼쪽 39px)에 맞춤
+   · 들여쓰기 양 : padding-inline (23px = 박스 안 글씨 위치 39px − 화면 여백 16px) */
+@media (max-width: 700px) {
+  html.ty body #app .senior .scareer.mo,
+  html.ty body #app .senior .sbooks {
+    padding-inline: 23px !important;
+  }
+}
