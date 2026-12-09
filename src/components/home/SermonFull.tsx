@@ -16,6 +16,11 @@ const BACKGROUNDS = [photos.worship_hero3, photos.sfs_2];
 export default function SermonFull() {
   const latest = sermons[0];
   const past = sermons.slice(1, 11);
+  /* 지난 설교 사진 순서: 원래 5번·4번 자리 사진을 01·02번으로 올리고, 나머지 사진은 03번부터 원래 순서대로.
+     (설교 제목·날짜 순서는 그대로, 사진만 바뀜) 원래대로 되돌리려면 PHOTO_TOP 을 [] 로 */
+  const PHOTO_TOP = [4, 3];
+  const basePhotos = past.map(sermonPhoto);
+  const pastPhotos = [...PHOTO_TOP.map((i) => basePhotos[i]), ...basePhotos.filter((_, i) => !PHOTO_TOP.includes(i))];
 
   return (
     <section className="sfs fs" data-expand="">
@@ -63,7 +68,7 @@ export default function SermonFull() {
           {past.map((s, i) => (
             <div className="pcard" key={s.id}>
               <InlinePlayThumb sermon={s} className="zoom pth">
-                <PhotoBox name={sermonPhoto(s)} />
+                <PhotoBox name={pastPhotos[i]} />
                 <span className="pb" aria-hidden="true" />
               </InlinePlayThumb>
               <Link href={`/sermon/${s.id}/`}>
