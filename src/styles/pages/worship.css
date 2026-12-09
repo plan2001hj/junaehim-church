@@ -1126,3 +1126,13 @@ html.ty #app .offband {
     justify-content: center;
   }
 }
+
+/* 핸드폰(700px 이하): "다음 세대 예배" 제목 크게 — 크기 : font-size */
+@media (max-width: 700px) {
+  html.ty #app #gather .dphead h3 {
+    margin-top: 4px;
+    font-size: 30px !important;
+    line-height: 1.25;
+    letter-spacing: -0.035em;
+  }
+}
