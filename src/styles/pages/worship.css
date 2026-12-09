@@ -1276,29 +1276,9 @@ html.brand #gather .svc.sva::after,
     linear-gradient(160deg, var(--c1), var(--c2)) padding-box,
     linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.16) 55%, rgba(255, 255, 255, 0) 95%) border-box;
 }
-/* 핸드폰(700px 이하) — '오시는 길' · '온라인 헌금' 전체 가운데 정렬
-   · 전화 · 이메일 · 교통 · 주차 목록 : 아이콘을 위, 글씨를 아래로 쌓아 가운데 정렬
-   · 버튼 · 헌금 카드(은행 · 계좌번호 · 예금주) 도 가운데 */
+/* 핸드폰(700px 이하) — '온라인 헌금' 카드(은행 · 계좌번호 · 예금주) 가운데 정렬
+   ('오시는 길' 은 이전처럼 목록 · 버튼 왼쪽 정렬 유지) */
 @media (max-width: 700px) {
-  html.ty body #app .loccard {
-    text-align: center;
-  }
-  html.ty body #app .loccard .locl li {
-    display: flex !important;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    padding: 16px 0;
-    text-align: center;
-  }
-  html.ty body #app .loccard .locl li > div,
-  html.ty body #app .loccard .locl li > span {
-    text-align: center;
-    word-break: keep-all;
-  }
-  html.ty body #app .loccard .acts {
-    justify-content: center !important;
-  }
   html.ty body #app .offcard {
     justify-items: center;
     text-align: center;
