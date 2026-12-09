@@ -28,9 +28,10 @@ const ICONS: Record<string, ReactNode> = {
   car: <path d="M5 16V11l2-5h10l2 5v5zM5 16v3M19 16v3M5 11h14" />,
 };
 
-function LocationItem({ icon, label, value, selectable, pending }: { icon: string; label: string; value: string; selectable?: boolean; pending?: boolean }) {
-  return (
-    <li className={pending ? "tbd" : undefined}>
+/** href 를 주면 눌러서 바로 연결 (전화 = tel:, 이메일 = mailto:) */
+function LocationItem({ icon, label, value, selectable, pending, href }: { icon: string; label: string; value: string; selectable?: boolean; pending?: boolean; href?: string }) {
+  const body = (
+    <>
       <i>
         <svg viewBox="0 0 24 24">{ICONS[icon]}</svg>
       </i>
@@ -38,6 +39,17 @@ function LocationItem({ icon, label, value, selectable, pending }: { icon: strin
         <small>{label}</small>
         <b style={selectable ? { userSelect: "all" } : undefined}>{value}</b>
       </span>
+    </>
+  );
+  return (
+    <li className={pending ? "tbd" : href ? "lnk" : undefined}>
+      {href ? (
+        <a href={href} aria-label={`${label} ${value}`}>
+          {body}
+        </a>
+      ) : (
+        body
+      )}
     </li>
   );
 }
@@ -157,8 +169,8 @@ export default function WorshipPage() {
               <small>우편번호 {contact.zip}</small>
             </p>
             <ul className="locl">
-              <LocationItem icon="phone" label="전화" value={contact.phone} selectable />
-              <LocationItem icon="mail" label="이메일" value={contact.email} selectable />
+              <LocationItem icon="phone" label="전화" value={contact.phone} href={`tel:${contact.phone.replaceAll("-", "")}`} />
+              <LocationItem icon="mail" label="이메일" value={contact.email} href={`mailto:${contact.email}`} />
               <LocationItem icon="bus" label="대중교통" value="약수역 인근 · 안내 문구 필요" pending />
               <LocationItem icon="car" label="주차" value="주차 가능 여부·위치 필요" pending />
             </ul>
