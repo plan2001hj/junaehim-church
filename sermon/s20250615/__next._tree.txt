@@ -1,6 +1,6 @@
 :HL["/junaehim-church/_next/static/chunks/3jqqnclitz_6m.css","style"]
-:HL["/junaehim-church/_next/static/chunks/2-im2fotbzd3o.css","style"]
-:HL["/junaehim-church/_next/static/chunks/0dwpnscivji_v.css","style"]
+:HL["/junaehim-church/_next/static/chunks/05sschui2axu6.css","style"]
+:HL["/junaehim-church/_next/static/chunks/0eni4_481i3e6.css","style"]
 :HC["/",""]
 :HL["https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&display=swap","style"]
 :HL["/junaehim-church/images/logo_white.svg","image"]
@@ -14,4 +14,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"id","t":"d","k":"s20250615","s":["series"]},"h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"sermon","h":262208,"c":"$Q2"}]]
-0:{"b":"27v0h5u7lidHJmv-b5iAS","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
+0:{"b":"TSUG7Qgi2jdDqvjnPocs3","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
