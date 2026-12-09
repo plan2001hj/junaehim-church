@@ -310,3 +310,14 @@ html.ty .kicker {
     margin-top: 14px;
   }
 }
+@media (max-width: 700px) {
+  /* 주일 설교 "Latest 최신 설교" — 위(구역 맨 위 → 머리말)와 아래(제목 → 영상) 여백을 똑같이 56px */
+  html.ty #app #latest.swhero {
+    padding-top: 56px !important;
+  }
+  html.ty #app #latest .swhead {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    margin-bottom: 52px !important;
+  }
+}
