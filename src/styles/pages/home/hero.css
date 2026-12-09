@@ -420,12 +420,12 @@ html.ty #app .hero2 .slides img:nth-child(4) {
    · 위아래는 배경으로 부드럽게 흐려지게 처리 */
 @media (max-width: 1099px) and (orientation: portrait) {
   html.ty #app .hero2 .slides img:nth-child(2) {
-    top: 8%;
-    height: 52%;
+    top: 3%;
+    height: 76%;
     translate: none;
-    object-position: 60% 50% !important;
-    -webkit-mask-image: linear-gradient(transparent, #000 8%, #000 80%, transparent);
-    mask-image: linear-gradient(transparent, #000 8%, #000 80%, transparent);
+    object-position: 64% 50% !important;
+    -webkit-mask-image: linear-gradient(transparent, #000 6%, #000 82%, transparent);
+    mask-image: linear-gradient(transparent, #000 6%, #000 82%, transparent);
   }
 }
 
