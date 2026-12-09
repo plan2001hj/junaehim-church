@@ -27,6 +27,8 @@ function PlayerInfo({ sermon, started, onPlay }: { sermon: Sermon; started: bool
         ) : (
           <span className="tag">{sermon.category}</span>
         )}
+        {/* 핸드폰에서만 보이는 날짜 (분류 옆) — 아래 날짜 칸은 핸드폰에서 숨김 (sermon.css 의 .hi2-date) */}
+        <span className="hi2-date">{fmtDate(sermon.date)}</span>
         {started && (
           <span className="hi2-now">
             <i aria-hidden="true" />
@@ -38,7 +40,7 @@ function PlayerInfo({ sermon, started, onPlay }: { sermon: Sermon; started: bool
       <div className="hi2-foot">
       <dl className="hi2-facts">
         {facts.map(([k, v]) => (
-          <div key={k}>
+          <div key={k} data-k={k}>
             <dt>{k}</dt>
             <dd>{v}</dd>
           </div>
