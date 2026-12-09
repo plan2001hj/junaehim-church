@@ -1503,7 +1503,9 @@ html.ty #app #pastors .pcap {
    · 블록 사이 여백 : .scareer.mo · .sbooks 의 margin-top */
 @media (max-width: 700px) {
   html.ty #app #pastors .senior :is(.scareer, .sbooks) h4 {
-    justify-content: center;
+    /* 제목 왼쪽 정렬 (가운데로 되돌리려면 center 로, 아래 ::before 의 display 도 지움) */
+    justify-content: flex-start;
+    text-align: left;
     gap: 14px;
     margin: 0 0 28px;
     font-size: 24px;
@@ -1512,6 +1514,7 @@ html.ty #app #pastors .pcap {
     color: #fff;
   }
   html.ty #app #pastors .senior :is(.scareer, .sbooks) h4::before {
+    display: none;
     content: "";
     flex: 1 1 auto;
     height: 1px;
