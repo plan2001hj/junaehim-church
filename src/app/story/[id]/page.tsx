@@ -72,6 +72,10 @@ export default async function StoryDetailPage({ params }: { params: Promise<{ id
     return (
       <>
         <section className="sd-hero">
+          {/* 배너 뒤 연한 사진 — 행사 사진 (진하기: story.css 의 .sd-bg opacity) */}
+          <div className="sd-bg" aria-hidden="true">
+            <Photo name={event.photo} />
+          </div>
           <div className="wrap">
             <Link className="sd-crumb" href="/story/?cat=행사">
               주내힘 이야기 <i>/</i> 행사
@@ -126,6 +130,10 @@ export default async function StoryDetailPage({ params }: { params: Promise<{ id
   return (
     <>
       <section className="sd-hero">
+        {/* 배너 뒤 연한 사진 — 분류별 사진 (data/stories.ts 의 catPhoto) */}
+        <div className="sd-bg" aria-hidden="true">
+          <Photo name={catPhoto[st.category] ?? "notes"} />
+        </div>
         <div className="wrap">
           <Link className="sd-crumb" href={`/story/?cat=${encodeURIComponent(st.category)}`}>
             주내힘 이야기 <i>/</i> {catLabel(st.category)}
