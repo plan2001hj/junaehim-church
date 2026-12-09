@@ -1286,14 +1286,12 @@ html.ty #app #pastors .pcap {
   display: none;
 }
 @media (max-width: 700px) {
+  /* 사진 모양: 아치 대신 위쪽 양옆만 둥근 네모 — 둥근 정도는 border-radius 의 첫 두 숫자(28px) */
   html.ty #app #pastors .senior .zoom.ptrait {
-    -webkit-mask-image: var(--m-arch);
-    mask-image: var(--m-arch);
-    -webkit-mask-size: 100% 100%;
-    mask-size: 100% 100%;
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-    border-radius: 0 !important;
+    -webkit-mask-image: none;
+    mask-image: none;
+    border-radius: 28px 28px 0 0 !important;
+    overflow: hidden;
     margin-top: 0;
   }
   html.ty #app #pastors .senior .zoom.ptrait::before {
