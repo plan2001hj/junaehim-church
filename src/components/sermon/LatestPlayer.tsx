@@ -63,13 +63,18 @@ function PlayerInfo({ sermon, started, onPlay }: { sermon: Sermon; started: bool
 
 /* 최신 설교 큰 화면에 처음 보이는 대표 사진 — src/data/photos.ts 의 이름으로 바꿉니다 */
 const POSTER: PhotoName = "hb4b02";
-/** 오른쪽 목록 첫 번째(가장 최근 설교) 칸의 사진 — public/images/site/photo_sth_new1b.jpg */
+/** 가장 최근 설교(마지막 때 이렇게 기도하라)의 목록 사진 — public/images/site/photo_sth_new1b.jpg */
 const FIRST_THUMB: PhotoName = "sth_new1";
 
 /* 주일 설교 · 최신 설교 (큰 플레이어 + 오른쪽 재생목록) — 스타일: src/styles/pages/sermon.css */
 export default function LatestPlayer() {
-  const queue = sermons.slice(0, 15);
-  const [current, setCurrent] = useState(queue[0]);
+  const recent = sermons.slice(0, 15);
+  /* 재생목록 순서: 최근 4·5번째 설교를 맨 위(01·02)로 올리고, 나머지는 원래 순서대로 이어 붙임.
+     원래(최신순)로 되돌리려면 PIN_TOP 을 [] 로 바꾸면 됩니다. */
+  const PIN_TOP = [3, 4];
+  const queue = [...PIN_TOP.map((i) => recent[i]), ...recent.filter((_, i) => !PIN_TOP.includes(i))];
+  // 큰 화면에 처음 띄우는 설교는 그대로 가장 최근 설교(영상 있음)
+  const [current, setCurrent] = useState(sermons[0]);
   // 처음에는 대표 사진(POSTER)을 보여 주고, 누르면 그 자리에서 영상이 재생됩니다.
   const [started, setStarted] = useState(false);
   const player = useRef<HTMLDivElement>(null);
@@ -133,7 +138,7 @@ export default function LatestPlayer() {
                   <button className={on ? "wqi on" : "wqi"} onClick={() => play(s)} key={s.id}>
                     <span className="n">{String(i + 1).padStart(2, "0")}</span>
                     <div className="th">
-                      <Photo name={i === 0 ? FIRST_THUMB : sermonPhoto(s)} />
+                      <Photo name={s === sermons[0] ? FIRST_THUMB : sermonPhoto(s)} />
                       {/* 재생 중인 설교는 사진 위에 움직이는 막대 표시 */}
                       {on && (
                         <span className="eq" aria-hidden="true">
