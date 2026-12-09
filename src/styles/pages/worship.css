@@ -834,11 +834,11 @@ html.brand #gather .svc.sva::after {
   }
 }
 
-/* 예배 안내 첫 화면 사진 — 세로 화면(휴대폰)에서는 기도하는 여성의 얼굴이 보이도록 가운데쯤을 보여 줍니다.
+/* 예배 안내 첫 화면 사진 — 세로 화면(휴대폰)에서는 손을 든 사람이 보이도록 오른쪽을 보여 줍니다.
    첫 숫자가 클수록 사진의 오른쪽 부분이 보입니다. */
 @media (max-width: 900px) {
   html.ty #app .whero .bg > .pimg {
-    object-position: 48% 50% !important;
+    object-position: 60% 50% !important;
   }
 }
 
