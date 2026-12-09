@@ -202,3 +202,10 @@ html.ty #app .about2 blockquote cite {
     padding-left: 6%;
   }
 }
+
+/* ── 메인 교회 소개 · 핵심가치 단어 색 통일 ──
+   원래는 홀수 줄(쉼·따뜻함)만 포인트색이었음 → 여유·꿈도 '쉼'과 같은 색으로.
+   다시 번갈아 쓰려면 이 블록을 지우면 됨 */
+html.ty #app .about2 .vals li .vk {
+  color: var(--accent-paper);
+}
