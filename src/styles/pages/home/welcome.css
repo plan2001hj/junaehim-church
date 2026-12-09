@@ -536,3 +536,24 @@ html.ty #app .bento .bc.solid .bline {
     line-height: 1.65 !important;
   }
 }
+
+/* 핸드폰(700px 이하) — "주내힘에 오신 것을 환영합니다" 제목 크게 + 위아래 여백 넉넉히
+   · 제목 크기 : h2 의 font-size / 위 여백 : section 의 padding-top / 아래(카드까지) : .welcome 의 margin-bottom */
+@media (max-width: 700px) {
+  html.ty body #app .home-fit .wrap > .welcome h2 {
+    font-size: 41px !important;
+    line-height: 1.22 !important;
+    letter-spacing: -0.045em !important;
+    margin-top: 22px !important;
+  }
+  html.ty body #app .home-fit .wrap > .welcome p {
+    font-size: 16px !important;
+    margin-top: 22px !important;
+  }
+  html.ty body #app section.home-fit:has(> .wrap > .welcome) {
+    padding-top: 72px !important;
+  }
+  html.ty body #app .welcome {
+    margin-bottom: 56px !important;
+  }
+}
