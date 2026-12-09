@@ -506,3 +506,11 @@ html.ty #app .bento .bc.solid .bline {
   height: 76%;
   opacity: 0.5;
 }
+
+/* 핸드폰(700px 이하) — 메인 "교회 행사" 제목 크게 (바로 위 "세대마다 함께 자라갑니다"와 비슷한 크기)
+   · 크기 : font-size */
+@media (max-width: 700px) {
+  html.ty body #app .ev3 .e2head h2 {
+    font-size: 44px !important;
+  }
+}

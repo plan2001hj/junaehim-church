@@ -1254,3 +1254,11 @@ html.ty #app #together .fact p {
     margin-top: 12px;
   }
 }
+
+/* 핸드폰(700px 이하) — 담임목사 한 줄 소개 "연합을 통한 하나님 나라의 부흥을 꿈꾸는 목회자입니다." 가운데 정렬 */
+@media (max-width: 700px) {
+  html.ty #app #pastors .senior .quote {
+    text-align: center;
+    word-break: keep-all;
+  }
+}
