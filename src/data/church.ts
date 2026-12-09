@@ -13,10 +13,10 @@ export const about = {
 
 /** 메인 페이지 "교회 소개 요약"에 나오는 네 가지 가치 */
 export const values = [
-  { name: "쉼", short: "예수 안에서 누리는 영혼의 쉼" },
-  { name: "여유", short: "세상을 향해 열린 교회" },
-  { name: "따뜻함", short: "열심보다 따뜻한 배려" },
-  { name: "꿈", short: "다음 세대를 잇는 연합의 꿈" },
+  { name: "쉼", en: "Rest", short: "예수 안에서 영혼의 참된 쉼을 누립니다." },
+  { name: "여유", en: "Openness", short: "세상을 향해 마음을 활짝 여는 교회가 됩니다." },
+  { name: "따뜻함", en: "Warmth", short: "열심보다 먼저, 따뜻한 배려로 서로를 품습니다." },
+  { name: "꿈", en: "Dream", short: "다음 세대를 잇는 연합의 꿈을 함께 꿉니다." },
 ];
 
 export const pastor = {
