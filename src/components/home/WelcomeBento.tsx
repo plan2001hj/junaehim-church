@@ -7,20 +7,24 @@ import { Eyebrow, Mk } from "@/components/common/Heading";
 import { Photo } from "@/components/common/Photo";
 
 /* 메인 · "주내힘에 오신 것을 환영합니다" 카드 4장 — 스타일: src/styles/pages/home/welcome.css */
-/** "다가오는 행사" 칸 배경의 선 그림 — 별이 빛나는 달력 + 하트 + 반짝이
+/** "다가오는 행사" 칸 배경의 선 그림 — 십자가 종탑이 있는 작은 교회 + 반짝이
  *  선 굵기: strokeWidth (2) / 크기·위치·진하기: home/welcome.css 의 .bc.solid .bline */
 function EventArt() {
   return (
     <svg viewBox="0 0 152 146">
       <g fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="30" y="58" width="92" height="78" rx="12" />
-      <path d="M30 80h92" />
-      <path d="M52 50v16M100 50v16" />
-      <path d="M76 124c-12-8-20-15-20-23a9 9 0 0 1 20-3a9 9 0 0 1 20 3c0 8-8 15-20 23z" />
-      <path d="M76 8l3.6 9 9.4 1-7 6.4 2 9.4-8-5-8 5 2-9.4-7-6.4 9.4-1z" />
-      <path d="M52 22l-6-5M100 22l6-5M44 36h-8M108 36h8" />
-      <path d="M138 70l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z" />
-      <path d="M14 106l1.4 3.6 3.6 1.4-3.6 1.4-1.4 3.6-1.4-3.6-3.6-1.4 3.6-1.4z" />
+      <path d="M76 6v20M68 13h16" />
+      <path d="M76 26l-18 22v14h36V48z" />
+      <path d="M70 62v-9a6 6 0 0 1 12 0v9" />
+      <path d="M40 82l36-20 36 20" />
+      <path d="M46 79v57h60V79" />
+      <path d="M68 136v-22a8 8 0 0 1 16 0v22" />
+      <path d="M54 106V96a4 4 0 0 1 8 0v10zM90 106V96a4 4 0 0 1 8 0v10z" />
+      <path d="M18 136h116" />
+      <path d="M28 136c0-10 6-16 10-16s8 6 8 16M106 136c0-10 6-16 10-16s8 6 8 16" />
+      <path d="M128 36l1.8 4.6 4.6 1.8-4.6 1.8-1.8 4.6-1.8-4.6-4.6-1.8 4.6-1.8z" />
+      <path d="M24 56l1.4 3.6 3.6 1.4-3.6 1.4-1.4 3.6-1.4-3.6-3.6-1.4 3.6-1.4z" />
+      <path d="M112 14l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z" />
       </g>
     </svg>
   );
