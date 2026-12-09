@@ -67,6 +67,8 @@ export const photos = {
   mb3: dir + "photo_ma-ba-03.jpg",
   mb4: dir + "photo_ma-ba-04.jpg",
   mb5: dir + "photo_ma-ba-05.jpg",
+  // 메인 주일 설교 배경 2번 — photo_ma-ba-05.jpg 를 좌우로 뒤집은 사본
+  mb5_flip: dir + "photo_ma-ba-05_flip.jpg",
   teen_worship: dir + "ma-ba-04.png",
   hb0: dir + "photo_hb0.jpg",
   hb1: dir + "photo_hb1.jpg",
