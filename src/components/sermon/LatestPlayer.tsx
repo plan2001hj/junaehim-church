@@ -76,6 +76,8 @@ export default function LatestPlayer() {
      원래(최신순)로 되돌리려면 PIN_TOP 을 [] 로 바꾸면 됩니다. */
   const PIN_TOP = [3, 4];
   const queue = [...PIN_TOP.map((i) => recent[i]), ...recent.filter((_, i) => !PIN_TOP.includes(i))];
+  // 재생목록 01번과 03번 자리 맞바꿈 → 01 마지막 때 이렇게 기도하라 · 03 나의 아이덴티티! (되돌리려면 이 줄을 지우면 됨)
+  [queue[0], queue[2]] = [queue[2], queue[0]];
   // 처음에 보이는(지금 보는) 설교: 가장 최근 설교 '마지막 때 이렇게 기도하라' (recent[0])
   const [current, setCurrent] = useState(recent[0]);
   // 처음에는 대표 사진(POSTER)을 보여 주고, 누르면 그 자리에서 영상이 재생됩니다.

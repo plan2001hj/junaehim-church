@@ -640,6 +640,6 @@ html.ty #app .bento .bc.solid .bline {
 /* 메인 환영 카드 — '주일 예배 오전 11:00 · 오후 2:30' 카드의 배경 사진 확대
    · 확대 정도 : scale (1 이면 원래 크기) / 확대 기준점 : transform-origin (가로% 세로%) */
 .bento .bc:nth-child(3) .bcbg img {
-  scale: 1.9;
+  scale: 1.7;
   transform-origin: 52% 32%;
 }

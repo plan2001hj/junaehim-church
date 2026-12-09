@@ -2238,3 +2238,25 @@ html.ty #app .ss-card:hover span.ss-ico {
     white-space: nowrap;
   }
 }
+/* 핸드폰: 최신 설교 제목(예: 마지막 때 이렇게 기도하라) 위아래 여백 줄임
+   · 제목 위 : h2 margin-top / 제목 아래(구분선까지) : .hi2-foot margin-top · 구분선 아래 : padding-top */
+@media (max-width: 700px) {
+  html.ty #app .hi2 h2 {
+    margin-top: 8px !important;
+    margin-bottom: 0 !important;
+  }
+  html.ty #app .hi2 .hi2-foot {
+    margin-top: 14px !important;
+    padding-top: 16px !important;
+  }
+}@media (max-width: 700px) {
+  html.ty #app .hi2 {
+    gap: 0 !important;
+  }
+  html.ty #app .hi2 h2 {
+    margin-top: 10px !important;
+  }
+  html.ty #app .hi2 .hi2-foot {
+    margin-top: 16px !important;
+  }
+}
