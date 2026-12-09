@@ -484,7 +484,7 @@ html.ty #app .senior {
 }
 /* 담임목사 사진 위치 — 첫 번째 숫자가 클수록 사진의 오른쪽이 더 보입니다 (50% = 가운데) */
 html.ty #app .senior .ph.photo img {
-  object-position: 68% 50%;
+  object-position: 60% 50%;
 }
 html.ty #app .senior h2 {
   margin-top: 18px;
@@ -502,8 +502,8 @@ html.ty #app .senior .quote {
   padding-top: 36px;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   max-width: none;
-  font-size: clamp(21px, calc(2.2vw / var(--z)), 27px);
-  line-height: 1.6;
+  font-size: clamp(24px, calc(2.6vw / var(--z)), 32px);
+  line-height: 1.55;
   letter-spacing: -0.025em;
   word-break: keep-all;
 }
@@ -1489,8 +1489,8 @@ html.ty #app #pastors .pcap {
   html.ty #app #pastors .senior .quote {
     margin-top: -4px !important;
     padding-top: 50px !important;
-    font-size: 24px !important;
-    line-height: 1.5 !important;
+    font-size: 27px !important;
+    line-height: 1.45 !important;
   }
   html.ty #app #pastors .senior .prose {
     margin-top: 44px !important;
