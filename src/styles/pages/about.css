@@ -1072,3 +1072,120 @@ html.ty #app #pastors .senior .zoom.ptrait .ph.photo img {
 html.ty #app #pastors .senior .zoom.ptrait:hover .ph {
   transform: none;
 }
+
+/* =====================================================================
+   교회 소개 · 교회명의 의미 / 소속 교단 / 교회 로고 — 세 칸 다듬기
+   · 오른쪽 위 그림(.fact-ico) : 방패와 십자가 / 예배당 / 실제 로고 심볼
+     크기 = width·height (PC 60px · 휴대폰 50px) / 진하기 = opacity
+   · 제목 · 성경 구절 · 설명 글의 크기와 간격을 정돈
+   ===================================================================== */
+#together .fact {
+  position: relative;
+  gap: 0;
+  padding: 30px 30px 32px;
+}
+#together .fact .fact-ico {
+  position: absolute;
+  top: 26px;
+  right: 26px;
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  opacity: 0.55;
+  transition: opacity 0.3s, transform 0.5s var(--ease);
+}
+#together .fact:hover .fact-ico {
+  opacity: 0.85;
+  transform: translateY(-3px);
+}
+#together .fact .fact-ico svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* 로고 파일(심볼 + 글자) 중 왼쪽 심볼만 보이게 잘라 냄 */
+#together .fact .fact-ico.logo {
+  overflow: hidden;
+  place-items: start;
+  justify-items: start;
+}
+/* 로고는 면으로 채워진 그림이라 선 그림보다 진해 보여서 조금 더 옅게 */
+#together .fact .fact-ico.logo {
+  opacity: 0.4;
+}
+#together .fact .fact-ico.logo img {
+  height: 60px;
+  width: auto;
+  max-width: none;
+  margin-left: 6px;
+}
+/* 그림과 겹치지 않게 머리말·제목은 오른쪽을 비움 */
+#together .fact .eyebrow,
+#together .fact h3 {
+  padding-right: 76px;
+}
+html.ty #app #together .fact h3 {
+  margin-top: 14px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.03em;
+  word-break: keep-all;
+  color: #fff;
+}
+#together .fact .verse {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: start;
+  margin-top: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #a8ebe1;
+}
+#together .fact .verse::before {
+  content: "";
+  width: 14px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+html.ty #app #together .fact p {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 15px;
+  line-height: 1.75;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+  color: rgba(255, 255, 255, 0.82);
+}
+@media (max-width: 800px) {
+  #together .fact {
+    padding: 24px 22px 26px;
+  }
+  #together .fact .fact-ico {
+    top: 22px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+  }
+  #together .fact .fact-ico.logo img {
+    height: 50px;
+  }
+  #together .fact .eyebrow,
+  #together .fact h3 {
+    padding-right: 62px;
+  }
+  html.ty #app #together .fact h3 {
+    font-size: 20px;
+  }
+}

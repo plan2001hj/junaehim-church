@@ -116,18 +116,29 @@ export default function AboutPage() {
             ))}
           </div>
           <div className="facts">
+            {/* 세 칸 오른쪽 위 그림 — 크기·진하기 : about.css 의 .fact-ico */}
             <div className="fact rv">
+              <span className="fact-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 2.8l7.5 2.8v5.6c0 4.8-3.2 8.6-7.5 10-4.3-1.4-7.5-5.2-7.5-10V5.6z" /><path d="M12 7.6v8.2M8.9 10.6h6.2" /></svg>
+              </span>
               <Eyebrow>교회명의 의미</Eyebrow>
               <h3>주님만이 나의 힘</h3>
               <span className="verse">{about.nameVerse}</span>
               <p>{about.nameMeaning}</p>
             </div>
             <div className="fact rv" style={delay(0.08)}>
+              <span className="fact-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 2.4v4.2M10.2 4.2h3.6" /><path d="M4.8 11.2L12 6.6l7.2 4.6" /><path d="M6.6 10.1v10.4h10.8V10.1" /><path d="M10.4 20.5v-3.4a1.6 1.6 0 0 1 3.2 0v3.4" /><circle cx="12" cy="12.6" r="1.4" /><path d="M3.4 20.5h17.2" /></svg>
+              </span>
               <Eyebrow>소속 교단</Eyebrow>
               <h3>대한예수교장로회(합신)</h3>
               <p className="tbd">{about.denomination}</p>
             </div>
             <div className="fact rv" style={delay(0.16)}>
+              {/* 교회 로고 칸은 실제 로고의 심볼 부분만 보여 줌 */}
+              <span className="fact-ico logo" aria-hidden="true">
+                <img src="/images/logo_white.svg" alt="" />
+              </span>
               <Eyebrow>교회 로고</Eyebrow>
               <h3>CI 의미</h3>
               <p className="tbd">{about.logoMeaning}</p>
