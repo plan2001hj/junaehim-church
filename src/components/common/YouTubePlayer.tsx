@@ -1,6 +1,7 @@
 import { fmtDate, sermonPhoto, type Sermon } from "@/data/sermons";
 import { Photo } from "./Photo";
 import FullscreenButton from "./FullscreenButton";
+import YtFrame from "./YtFrame";
 
 const Icon = ({ d }: { d: string }) => (
   <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -18,11 +19,10 @@ export default function YouTubePlayer({ sermon, size = "", autoplay = false }: {
   if (sermon.youtubeId) {
     return (
       <div className={`yt real ${size}`}>
-        <iframe
+        {/* 한 번에 하나만 재생 — 다른 영상이 재생되면 자동으로 일시정지 (YtFrame.tsx) */}
+        <YtFrame
           src={`https://www.youtube-nocookie.com/embed/${sermon.youtubeId}?rel=0&playsinline=1&modestbranding=1${autoplay ? "&autoplay=1" : ""}`}
           title={sermon.title}
-          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-          allowFullScreen
         />
       </div>
     );

@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { fmtDate, sermonPhoto, sermons, seriesOf, type Sermon } from "@/data/sermons";
 import { Eyebrow } from "@/components/common/Heading";
 import { Photo } from "@/components/common/Photo";
 import type { PhotoName } from "@/data/photos";
 import YouTubePlayer from "@/components/common/YouTubePlayer";
+import { claimPlay, releasePlay } from "@/components/common/soloPlay";
 
 /** 플레이어 아래 설교 정보 — 분류 · 제목 · (날짜 / 본문 / 설교자) · 버튼 */
 function PlayerInfo({ sermon, started, onPlay }: { sermon: Sermon; started: boolean; onPlay: () => void }) {
@@ -78,6 +79,13 @@ export default function LatestPlayer() {
   // 처음에는 대표 사진(POSTER)을 보여 주고, 누르면 그 자리에서 영상이 재생됩니다.
   const [started, setStarted] = useState(false);
   const player = useRef<HTMLDivElement>(null);
+  /* 한 번에 하나만 재생 — 큰 화면이 재생되면 아래 썸네일 재생은 멈추고,
+     썸네일이 재생되면 큰 화면은 대표 사진으로 돌아감 (soloPlay.ts) */
+  const stop = useCallback(() => setStarted(false), []);
+  useEffect(() => {
+    if (started) claimPlay(stop);
+  }, [started, current, stop]);
+  useEffect(() => () => releasePlay(stop), [stop]);
 
   const play = (s: Sermon) => {
     setCurrent(s);
