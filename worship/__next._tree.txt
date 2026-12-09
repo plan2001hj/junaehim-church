@@ -1,4 +1,4 @@
-:HL["/junaehim-church/_next/static/chunks/3b67aeespj4r6.css","style"]
+:HL["/junaehim-church/_next/static/chunks/0wdazcehtyrey.css","style"]
 :HL["/junaehim-church/_next/static/chunks/3vj4fc0cn-d48.css","style"]
 :HL["/junaehim-church/_next/static/chunks/0t7qitwtbbuv2.css","style"]
 :HC["/",""]
@@ -7,4 +7,4 @@
 :HL["/junaehim-church/images/site/photo_hb2n.jpg","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"worship","h":64,"c":"$Q2"}]]
-0:{"b":"pZxGmu2w5HlS-aMYp_9nI","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"5EyO9lpLjyBdYZcgJIH5S","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
