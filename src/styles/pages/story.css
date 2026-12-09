@@ -1253,3 +1253,68 @@ html.ty #app .sd-bg img {
     linear-gradient(90deg, rgba(20, 17, 15, 0.9) 0%, rgba(20, 17, 15, 0.55) 55%, rgba(20, 17, 15, 0.35) 100%),
     linear-gradient(180deg, rgba(20, 17, 15, 0.45) 0%, rgba(20, 17, 15, 0) 40%, rgba(20, 17, 15, 0.5) 100%);
 }
+
+/* =====================================================================
+   분류 탭 · 핸드폰(700px 이하) — 두 줄로 내려오지 않고 한 줄 세그먼트 바
+   · 흰 띠 하나 안에 다섯 칸이 나란히, 이름 아래에 개수를 작게
+   · 선택된 칸 : 짙은 남색 + 흰 글자 + 민트 숫자 (.on)
+   · '교육·특강 영상'은 핸드폰에서 '교육·특강'으로 짧게 보입니다 (StoryBoard.tsx 의 .st-s)
+   ===================================================================== */
+html.ty #app .stabs .st-s {
+  display: none;
+}
+@media (max-width: 700px) {
+  html.ty #app .stabs {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 2px;
+    width: 100%;
+    padding: 5px;
+    border: 1px solid rgba(22, 19, 15, 0.08);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 12px 30px -24px rgba(22, 19, 15, 0.5);
+  }
+  html.ty #app .stabs .st-f {
+    display: none;
+  }
+  html.ty #app .stabs .st-s {
+    display: inline;
+  }
+  html.ty #app .stabs button {
+    display: grid;
+    justify-items: center;
+    gap: 3px;
+    min-width: 0;
+    padding: 10px 2px 9px;
+    border-radius: 13px;
+    white-space: nowrap;
+    background: none;
+    box-shadow: none;
+    font-size: 14px;
+    letter-spacing: -0.035em;
+  }
+  html.ty #app .stabs button em {
+    min-width: 0;
+    height: auto;
+    padding: 0;
+    background: none;
+    color: #8a857c !important;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  html.ty #app .stabs button.on {
+    background: #151b27;
+    box-shadow: none;
+  }
+  html.ty #app .stabs button.on em {
+    background: none;
+    color: #7fe3d5 !important;
+  }
+}
+@media (max-width: 360px) {
+  html.ty #app .stabs button {
+    font-size: 13px;
+  }
+}

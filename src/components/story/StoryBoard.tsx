@@ -177,7 +177,9 @@ export default function StoryBoard() {
         <nav className="stabs" role="tablist" aria-label="분류">
           {tabs.map((c) => (
             <button role="tab" aria-selected={c === cat} className={c === cat ? "on" : ""} onClick={() => selectTab(c)} key={c}>
-              <span>{catLabel(c)}</span>
+              {/* 핸드폰에서는 짧은 이름(.st-s)으로 한 줄에 다 들어가게 — story.css 의 '분류 탭 · 핸드폰' */}
+              <span className="st-f">{catLabel(c)}</span>
+              <span className="st-s" aria-hidden="true">{catLabel(c).replace(/ 영상$/, "")}</span>
               <em>{countOf(c)}</em>
             </button>
           ))}
