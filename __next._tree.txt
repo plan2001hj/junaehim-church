@@ -1,4 +1,4 @@
-:HL["/junaehim-church/_next/static/chunks/0hrvimw2_msxm.css","style"]
+:HL["/junaehim-church/_next/static/chunks/06a_7hwdeomdd.css","style"]
 :HL["/junaehim-church/_next/static/chunks/29ug74zee64ld.css","style"]
 :HL["/junaehim-church/_next/static/chunks/0h2b3ie7dfol0.css","style"]
 :HC["/",""]
@@ -7,7 +7,7 @@
 :HL["/junaehim-church/images/site/photo_worship_hero3.jpg","image"]
 :HL["/junaehim-church/images/site/photo_sfs_worship.jpg","image"]
 :HL["/junaehim-church/images/site/banner_cross_tree_original.jpg","image"]
-:HL["/junaehim-church/images/site/photo_sfs_2.jpg","image"]
+:HL["/junaehim-church/images/site/photo_ma-ba-05_flip.jpg","image"]
 :HL["/junaehim-church/images/site/photo_sth_new2b.jpg","image"]
 :HL["/junaehim-church/images/site/photo_sth_new1b.jpg","image"]
 :HL["/junaehim-church/images/site/photo_sth_knk.jpg","image"]
@@ -22,4 +22,4 @@
 :HL["/junaehim-church/images/site/photo_sth_new2b2.jpg","image"]
 :HL["/junaehim-church/images/site/photo_sth_knk02.jpg","image"]
 1:[["children",{"s":"__PAGE__","h":128}]]
-0:{"b":"buHsO62Y84RXP7DFilVmE","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"rZgDJ6MvRn6mBhHghgSai","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
