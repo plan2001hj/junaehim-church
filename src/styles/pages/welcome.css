@@ -406,3 +406,68 @@ html.ty body #app .wc-who .wc-grp .wc-go {
     font-size: 22px !important;
   }
 }
+
+/* =====================================================================
+   첫 방문 순서 카드 — 색 배경 타일 안의 작은 선 그림(.wc-ill) + 번호는 오른쪽 위
+   · 타일 크기 : .wc-ill 의 width/height / 단계별 색 : .i-time · .i-door · .i-people · .i-heart 의 --ill
+   ===================================================================== */
+.wc-steps .wc-ill {
+  --ill: #4fd1b5;
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 24px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--ill) 15%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ill) 30%, transparent);
+  color: var(--ill);
+}
+.wc-steps .wc-ill svg {
+  width: 40px;
+  height: 40px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.wc-steps .i-door { --ill: #6fa8ff; }
+.wc-steps .i-people { --ill: #b996ff; }
+.wc-steps .i-heart { --ill: #f5b862; }
+html.ty #app .wc-steps .wc-no {
+  position: absolute;
+  top: 28px;
+  right: 26px;
+  margin: 0;
+  font-size: 22px;
+  color: rgba(255, 255, 255, 0.22);
+}
+@media (max-width: 560px) {
+  html.ty #app .wc-steps li {
+    grid-template-columns: 60px minmax(0, 1fr);
+    column-gap: 16px;
+    align-items: center;
+    padding: 20px 52px 20px 18px;
+  }
+  html.ty #app .wc-steps .wc-ill {
+    grid-row: 1 / span 2;
+    width: 60px;
+    height: 60px;
+    margin: 0;
+    border-radius: 18px;
+  }
+  html.ty #app .wc-steps .wc-ill svg {
+    width: 34px;
+    height: 34px;
+  }
+  html.ty #app .wc-steps .wc-no {
+    top: 18px;
+    right: 18px;
+    font-size: 16px;
+  }
+  html.ty #app .wc-steps p {
+    margin-top: 4px;
+    font-size: 14.5px;
+  }
+}

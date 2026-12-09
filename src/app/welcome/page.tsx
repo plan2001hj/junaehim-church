@@ -11,14 +11,54 @@ export const metadata = { title: "처음 오신 분들께 | 주내힘교회" };
 
 const delay = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
 
+/* 첫 방문 순서 카드의 작은 그림 (선 그림 · 색은 CSS 의 .wc-ill 배경과 글자색으로) */
+const STEP_ART = {
+  /* 시계 + 달력 */
+  time: (
+    <>
+      <rect x="7" y="11" width="28" height="26" rx="5" />
+      <path d="M7 19h28M14 7v7M28 7v7" />
+      <circle cx="33" cy="33" r="9" fill="currentColor" fillOpacity=".18" />
+      <path d="M33 28.5V33l3 2" />
+    </>
+  ),
+  /* 교회 문 + 들어가는 화살표 */
+  door: (
+    <>
+      <path d="M12 40V18L24 8l12 10v22" />
+      <path d="M19 40V29a5 5 0 0 1 10 0v11" fill="currentColor" fillOpacity=".18" />
+      <path d="M24 2v6M21 4.5h6" />
+      <path d="M4 40h40" />
+    </>
+  ),
+  /* 함께 모인 세 사람 */
+  people: (
+    <>
+      <circle cx="24" cy="14" r="5.5" fill="currentColor" fillOpacity=".18" />
+      <path d="M14 38v-4a10 10 0 0 1 20 0v4" />
+      <circle cx="10" cy="19" r="4" />
+      <path d="M3 36v-2a7 7 0 0 1 9-6.7" />
+      <circle cx="38" cy="19" r="4" />
+      <path d="M45 36v-2a7 7 0 0 0-9-6.7" />
+    </>
+  ),
+  /* 말풍선 속 하트 — 인사 */
+  heart: (
+    <>
+      <path d="M8 10h32a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H22l-8 7v-7H8a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z" />
+      <path d="M24 29s-7-4.3-7-9a3.8 3.8 0 0 1 7-2 3.8 3.8 0 0 1 7 2c0 4.7-7 9-7 9z" fill="currentColor" fillOpacity=".18" />
+    </>
+  ),
+};
+
 /* 첫 방문 순서 — 글자만 바꾸면 됩니다.
    1~3번은 예배 안내 페이지의 예배 시간 · 자주 묻는 질문 내용을 옮겨 적은 것이고,
    4번(예배 후 인사)은 임시 문구입니다. 실제 새가족 안내 절차에 맞게 고쳐 주세요. */
-const STEPS: { title: string; text: string; pending?: boolean }[] = [
-  { title: "예배 시간 확인", text: "주일 1부는 오전 11시, 2부 청년부예배는 오후 2시 30분에 본당에서 드립니다." },
-  { title: "10분 전에 도착", text: "예배 10분 전에 오시면 안내 위원이 자리를 안내해 드립니다." },
-  { title: "함께 예배", text: "아이들은 같은 시간, 부서별 장소에서 또래와 함께 예배합니다." },
-  { title: "예배 후 인사", text: "예배가 끝나면 안내 위원에게 처음 오셨다고 말씀해 주세요.", pending: true },
+const STEPS: { title: string; text: string; ill: keyof typeof STEP_ART; pending?: boolean }[] = [
+  { title: "예배 시간 확인", text: "주일 1부 오전 11시 · 2부 오후 2시 30분", ill: "time" },
+  { title: "10분 전에 도착", text: "안내 위원이 자리를 안내해 드려요.", ill: "door" },
+  { title: "함께 예배", text: "아이들은 같은 시간, 부서별로 예배해요.", ill: "people" },
+  { title: "예배 후 인사", text: "안내 위원에게 처음 왔다고 말씀해 주세요.", ill: "heart", pending: true },
 ];
 
 /* 나이에 맞는 부서 카드에 쓰는 한 줄 소개 */
@@ -36,7 +76,7 @@ export default function WelcomePage() {
 
   return (
     <>
-      <VisualHero className="wchero" photo="min_hero" label="Welcome" line1="처음 오신" line2="분들께" desc="편하게 오세요. 예배부터 자리까지 차근차근 안내해 드립니다." scrollCue />
+      <VisualHero className="wchero" photo="min_hero" label="Welcome" line1="처음 오신" line2="분들께" desc="편하게 오세요. 차근차근 안내해 드릴게요." scrollCue />
 
       {/* 첫 방문 순서 */}
       <section className="sec" id="first">
@@ -52,6 +92,9 @@ export default function WelcomePage() {
           <ol className="wc-steps">
             {STEPS.map((s, i) => (
               <li className={`rv${s.pending ? " tbd" : ""}`} style={delay(i * 0.07)} key={s.title}>
+                <span className={`wc-ill i-${s.ill}`} aria-hidden="true">
+                  <svg viewBox="0 0 48 48">{STEP_ART[s.ill]}</svg>
+                </span>
                 <span className="wc-no">{String(i + 1).padStart(2, "0")}</span>
                 <b>{s.title}</b>
                 <p>{s.text}</p>
@@ -69,7 +112,7 @@ export default function WelcomePage() {
             <h2>
               나이에 맞는 <em>예배와 부서</em>
             </h2>
-            <p>누구와 함께 오시든 자리가 있습니다. 눌러서 부서를 자세히 보세요.</p>
+            <p>누구와 오셔도 함께할 자리가 있어요.</p>
           </div>
           <div className="wc-groups">
             {groups.map((g, i) => (
@@ -150,7 +193,7 @@ export default function WelcomePage() {
               <em>질문</em>
             </h2>
             <p>
-              더 궁금하시면 <b style={{ userSelect: "all" }}>{contact.phone}</b>로 연락 주세요.
+              더 궁금하면 <b style={{ userSelect: "all" }}>{contact.phone}</b>
             </p>
           </div>
           <div className="faq fq2">
@@ -183,19 +226,19 @@ export default function WelcomePage() {
             <Link className="rv" href="/sermon/">
               <small>Sermon</small>
               <b>주일 설교 듣기</b>
-              <span>지난 설교를 영상으로 볼 수 있습니다.</span>
+              <span>설교 영상 다시 보기</span>
               <i>→</i>
             </Link>
             <Link className="rv" style={delay(0.07)} href="/about/">
               <small>About</small>
               <b>교회와 교역자 소개</b>
-              <span>주내힘교회가 어떤 교회인지 소개합니다.</span>
+              <span>어떤 교회인지 알아보기</span>
               <i>→</i>
             </Link>
             <Link className="rv" style={delay(0.14)} href="/story/">
               <small>Story</small>
               <b>주내힘 이야기</b>
-              <span>교회 소식과 행사를 모아 두었습니다.</span>
+              <span>소식과 행사 모아 보기</span>
               <i>→</i>
             </Link>
           </div>
