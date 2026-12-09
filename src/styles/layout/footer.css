@@ -238,3 +238,146 @@ footer .logo.logo-img img {
     flex-direction: column;
   }
 }
+
+/* =====================================================================
+   푸터 — 핸드폰(768px 이하) 다듬기
+   · 주소 · 전화 · 메일 : 민트 아이콘 + 한 줄씩(.fct) — 전화 · 메일은 누르면 바로 연결
+   · 메뉴 : 위에 가는 선, 민트 소제목, 넉넉한 줄 간격
+   · 맨 아래 : 왼쪽 저작권 · 슬로건 / 오른쪽 아래 SNS 아이콘(.sns-mo)
+   · PC 는 예전 그대로(.fct-pc · .sns-pc 가 보이고 .fct · .sns-mo 는 숨김)
+   ===================================================================== */
+footer .fct,
+footer .sns-mo {
+  display: none !important;
+}
+@media (max-width: 768px) {
+  footer .fct-pc,
+  footer .sns-pc {
+    display: none !important;
+  }
+  html.ty footer {
+    padding-block: 52px 36px !important;
+  }
+  html.ty footer .logo {
+    margin-bottom: 24px !important;
+  }
+  html.ty footer .logo img {
+    height: 34px;
+    width: auto;
+  }
+  footer .fct {
+    display: grid !important;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  footer .fct li {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.82);
+    word-break: keep-all;
+  }
+  footer .fct li:first-child {
+    align-items: start;
+  }
+  footer .fct i {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(79, 209, 181, 0.12);
+    color: #7fe3d5;
+  }
+  footer .fct svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  /* 주소 줄 끝에 한 낱말만 남지 않게 */
+  footer .fct li > span {
+    text-wrap: balance;
+  }
+  footer .fct small {
+    display: block;
+    margin-top: 2px;
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.45);
+  }
+  footer .fct a {
+    color: inherit;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  /* 메뉴 두 칸 */
+  html.ty footer .fgrid > div:nth-child(2),
+  html.ty footer .fgrid > div:nth-child(3) {
+    margin-top: 8px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  html.ty footer .fgrid > div:nth-child(2) h5,
+  html.ty footer .fgrid > div:nth-child(3) h5 {
+    margin: 0 0 16px !important;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: #7fe3d5;
+  }
+  html.ty footer .fgrid > div:nth-child(2) ul,
+  html.ty footer .fgrid > div:nth-child(3) ul {
+    gap: 13px !important;
+  }
+  html.ty footer .fgrid > div:nth-child(2) a,
+  html.ty footer .fgrid > div:nth-child(3) a {
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.82);
+  }
+  /* 맨 아래 줄: 왼쪽 글 / 오른쪽 아래 SNS */
+  html.ty footer .copyr {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    column-gap: 16px;
+    row-gap: 4px !important;
+    margin-top: 32px !important;
+    padding-top: 22px !important;
+  }
+  html.ty footer .copyr > span {
+    grid-column: 1;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.42);
+  }
+  html.ty footer .copyr > span + span {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.72);
+  }
+  html.ty footer .copyr .sns-mo {
+    display: flex !important;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    gap: 8px;
+    margin: 0 !important;
+  }
+  html.ty footer .copyr .sns-mo a {
+    width: 40px;
+    height: 40px;
+  }
+}
+/* 핸드폰: '교회' · '공동체' 위의 가는 선이 끊기지 않고 한 줄로 이어지게 (칸 사이 간격만큼 왼쪽으로 늘림) */
+@media (max-width: 768px) {
+  html.ty footer .fgrid > div:nth-child(3) {
+    margin-left: calc(-1 * var(--fgap, 18px));
+    padding-left: var(--fgap, 18px);
+  }
+}
