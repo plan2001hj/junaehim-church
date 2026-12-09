@@ -414,15 +414,18 @@ html.ty #app .hero2 .slides img:nth-child(4) {
     mask-image: linear-gradient(90deg, transparent, #000 17%);
   }
 }
-/* 핸드폰(세로 화면)은 더 많이 오른쪽으로 — translate 의 첫 숫자가 옮기는 양.
-   왼쪽 빈 곳은 부드럽게 사라지게, 아래쪽은 원래처럼 흐려지게 두 겹으로 처리했습니다. */
+/* 핸드폰(세로 화면) — 사진을 작게 줄여 남녀 두 사람이 함께 보이게 함
+   · top / height : 사진이 놓이는 높이와 크기 (height 를 키우면 크게 보이는 대신 양옆이 더 잘림)
+   · object-position 첫 숫자 : 클수록 사진의 오른쪽 부분이 보임
+   · 위아래는 배경으로 부드럽게 흐려지게 처리 */
 @media (max-width: 1099px) and (orientation: portrait) {
   html.ty #app .hero2 .slides img:nth-child(2) {
-    translate: 22% 0;
-    -webkit-mask-image: linear-gradient(#000 82%, transparent), linear-gradient(90deg, transparent, #000 22%);
-    -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(#000 82%, transparent), linear-gradient(90deg, transparent, #000 22%);
-    mask-composite: intersect;
+    top: 19%;
+    height: 37%;
+    translate: none;
+    object-position: 84% 50% !important;
+    -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 80%, transparent);
+    mask-image: linear-gradient(transparent, #000 12%, #000 80%, transparent);
   }
 }
 
