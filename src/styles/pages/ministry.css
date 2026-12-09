@@ -1818,3 +1818,15 @@ html.ty #app #g-adult .ph.art::after {
     letter-spacing: -0.045em !important;
   }
 }
+
+/* 핸드폰(700px 이하) — 부서 머리말(01 교육부 · 02 청년부 …) 위아래 여백을 같게
+   구역 맨 위 ↕ 56px ↕ 번호 … 설명 문장 ↕ 56px ↕ 아래 내용
+   · 위 : section 의 padding-top / 아래 : .ghead 의 margin-bottom — 두 숫자를 같이 바꾸면 균형 유지 */
+@media (max-width: 700px) {
+  html.ty body #app section:has(> .wrap > .ghead) {
+    padding-top: 56px !important;
+  }
+  html.ty body #app section > .wrap > .ghead {
+    margin-bottom: 56px !important;
+  }
+}
