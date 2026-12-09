@@ -1136,3 +1136,12 @@ html.ty #app .offband {
     letter-spacing: -0.035em;
   }
 }
+
+/* 핸드폰(700px 이하): "다음 세대 예배" 머리 칸 위 · 아래 여백 넉넉하게
+   · 위 여백 : padding-top / 아래(버튼 밑) 여백 : padding-bottom */
+@media (max-width: 700px) {
+  html.ty #app #gather .dphead {
+    padding-top: 52px;
+    padding-bottom: 44px;
+  }
+}
