@@ -47,7 +47,6 @@ export default function AboutPage() {
                 <span className="eyebrow">Senior pastor</span>
                 <b>
                   {pastor.name}
-                  <br />
                   <em>{pastor.title}</em>
                 </b>
                 <small>{pastor.nameEn}</small>

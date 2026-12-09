@@ -1356,3 +1356,69 @@ html.ty #app #pastors .pcap {
     margin-top: 0 !important;
   }
 }
+
+/* 핸드폰(700px 이하) — 담임목사 이름 상자 다듬기 (위 .pcap 블록을 덮어씀)
+   · 이름 '김남국' 크게 + '담임목사' 작게 같은 줄 / 영문 이름은 가는 선 아래
+   · 상자 왼쪽 위 민트 막대 · 사진 아래쪽은 배경색으로 살짝 스며들게
+   · 겹침 정도 : margin 의 -84px / 왼쪽 띄움 : 9% / 오른쪽 띄움 : margin-right */
+@media (max-width: 700px) {
+  html.ty #app #pastors .senior .zoom.ptrait::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 30%;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(to bottom, rgba(23, 20, 17, 0), rgba(23, 20, 17, 0.55));
+  }
+  html.ty #app #pastors .pcap {
+    margin: -84px 14px 0 9%;
+    padding: 26px 24px 22px 26px;
+    background: rgba(26, 23, 20, 0.94);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-radius: 4px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 30px 50px -30px rgba(0, 0, 0, 0.9);
+  }
+  html.ty #app #pastors .pcap::before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: -1px;
+    width: 56px;
+    height: 3px;
+    background: linear-gradient(90deg, #4fd1b5, #2e8f9c);
+  }
+  html.ty #app #pastors .pcap .eyebrow {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #7fe3d5;
+  }
+  html.ty #app #pastors .pcap b {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    margin-top: 14px;
+    font-size: clamp(40px, 11.5vw, 48px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+  }
+  html.ty #app #pastors .pcap b em {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #7fe3d5;
+  }
+  html.ty #app #pastors .pcap small {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 13px;
+    letter-spacing: 0.03em;
+    color: rgba(255, 255, 255, 0.58);
+  }
+}
