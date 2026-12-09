@@ -603,3 +603,37 @@ html.ty #app .bento .bc.solid .bline {
     margin-bottom: 56px !important;
   }
 }
+
+/* =====================================================================
+   PC(1100px 이상) — 메인 "주내힘에 오신 것을 환영합니다" 위아래 여백 넉넉하게
+   · 위 여백(머리 메뉴 아래) : padding-block 첫 숫자 / 아래 여백 : 두 번째 숫자
+   · 제목 줄 ↔ 카드 사이 : .welcome 의 margin-bottom
+   · 카드 높이 : .bento 의 grid-template-rows (화면 높이에서 빼는 값 470px 이 클수록 카드가 낮아지고 여백이 늘어남)
+   ===================================================================== */
+@media (min-width: 1100px) and (min-height: 640px) {
+  html.ty #app .home-fit {
+    padding-block: 132px 96px !important;
+  }
+  html.ty #app .home-fit .welcome {
+    margin-bottom: 48px;
+    align-items: end;
+  }
+  html.ty #app .home-fit .welcome h2 {
+    margin-top: 16px;
+    line-height: 1.22 !important;
+  }
+  html.ty #app .home-fit .bento {
+    gap: 16px;
+    grid-template-rows:
+      max(240px, calc((calc(100svh / var(--z)) - 470px) * 0.56))
+      max(200px, calc((calc(100svh / var(--z)) - 470px) * 0.44));
+  }
+}
+/* 핸드폰(700px 이하) — About 맨 아래 '교회 소개 →' 버튼 가운데 정렬 */
+@media (max-width: 700px) {
+  html.ty body #app .about2 .a2txt > .tlink {
+    display: flex;
+    width: fit-content;
+    margin-inline: auto;
+  }
+}
