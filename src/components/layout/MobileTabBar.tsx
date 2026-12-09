@@ -41,9 +41,11 @@ export default function MobileTabBar() {
           설교
         </Link>
         <button id="giveBtn" onClick={() => setGiveOpen(true)}>
+          {/* 헌금 아이콘 — 두 손으로 귀한 마음(하트)을 받쳐 올려 드리는 모양 + 위로 퍼지는 빛 */}
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="8" width="18" height="13" rx="2" />
-            <path d="M3 12h18M12 8v13M12 8c-2-4-6-4-6-1.5S10 8 12 8zm0 0c2-4 6-4 6-1.5S14 8 12 8z" />
+            <path d="M12 13.4s-3.8-2.3-3.8-4.9a2.1 2.1 0 0 1 3.8-1.3 2.1 2.1 0 0 1 3.8 1.3c0 2.6-3.8 4.9-3.8 4.9z" />
+            <path d="M2.5 12.5l3.6 1.6c1 .45 1.8 1.25 2.3 2.25L10.6 21H12M21.5 12.5l-3.6 1.6c-1 .45-1.8 1.25-2.3 2.25L13.4 21H12" />
+            <path d="M12 2v1.6M6.8 3.6l1 1.2M17.2 3.6l-1 1.2" />
           </svg>
           헌금
         </button>
