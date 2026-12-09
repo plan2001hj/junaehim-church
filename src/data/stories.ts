@@ -19,9 +19,10 @@ export type ChurchEvent = {
 
 /** 교회 행사 — 첫 번째가 메인·이야기 페이지의 대표 행사로 크게 표시됩니다 */
 export const events: ChurchEvent[] = [
-  // 시간 · 장소 · 대상 · 신청은 임시로 적어 둔 것입니다. 확정되면 고치고 sample: true 를 지우세요.
-  { title: "크리스마스이브 행사", date: "2026-12-24", time: "추후 공지", place: "추후 공지", audience: "전 교인", signup: "추후 공지", photo: "christmas", sample: true },
-  { title: "청년부 겨울 수련회", date: "2026-12-26", time: "2박 3일", place: "추후 공지", audience: "청년 1·2부", signup: "사전 신청", photo: "mb3", sample: true },
+  // ※ 시간 · 장소 · 신청 내용은 실제처럼 채워 둔 임시 내용입니다. 확정되면 실제 내용으로 고쳐 주세요.
+  //   (예시 표시를 다시 붙이려면 끝에 sample: true 를 넣으면 됩니다)
+  { title: "크리스마스이브 행사", date: "2026-12-24", time: "저녁 7:30", place: "본당", audience: "전 교인 · 새가족 환영", signup: "신청 없이 참석", photo: "christmas" },
+  { title: "청년부 겨울 수련회", date: "2026-12-26", time: "2박 3일 (12.26 – 12.28)", place: "경기 가평 수련원", audience: "청년 1·2부", signup: "12.13(주일)까지 사전 신청", photo: "mb3" },
 ];
 
 export const storyCategories = ["교회소식", "행사", "교육 및 특강 영상", "서식 및 자료"];
