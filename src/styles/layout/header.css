@@ -820,9 +820,9 @@ html.ty .nav.scrolled:not(.open) .navburger {
    헤더 로고 색 변화 — 평소에는 흰 로고, 가끔 색이 바람처럼 왼쪽에서 오른쪽으로 스쳐 지나갑니다
    흰 로고(.lg-w) 위에 색 로고(.lg-c)를 겹쳐 놓고, 비스듬한 띠 모양 가림막(mask)이 지나가는 자리만 색이 보입니다.
    색은 머무르지 않고 띠와 함께 흘러 지나간 뒤 다시 흰색이 됩니다.
-   · 한 번 도는 시간 : animation 의 5.5s (길수록 드물게 · 예전 값 7s)
-   · 지나가는 빠르기 : @keyframes logoWind 의 49% → 92% 간격 (좁을수록 빠름)
-     ※ 도는 시간을 바꿀 때 지나가는 빠르기를 그대로 두려면 49% 도 함께 조정 (7s 일 때 58%)
+   · 한 번 도는 시간 : animation 의 4.2s (길수록 드물게 · 예전 값 5.5s → 7s)
+   · 지나가는 빠르기 : @keyframes logoWind 의 38% → 94% 간격 (좁을수록 빠름)
+     ※ 도는 시간을 바꿀 때 지나가는 빠르기를 그대로 두려면 49% 도 함께 조정 (5.5s 일 때 49% → 92%, 7s 일 때 58%)
    · 색 띠의 너비·부드러움 : mask-image 의 38% · 46% · 54% · 62% (가운데 두 숫자 사이가 넓을수록 색이 오래 보임)
    · 로고 파일 : Header.tsx — 흰색 logo_white.svg / 색 logo_color_white.svg
    ===================================================================== */
@@ -842,16 +842,16 @@ html.ty #nav .logo.logo-img .lg-c {
   mask-repeat: no-repeat;
   -webkit-mask-position: 96% 0;
   mask-position: 96% 0;
-  animation: logoWind 5.5s linear 2s infinite;
+  animation: logoWind 4.2s linear 2s infinite;
 }
 @keyframes logoWind {
   0%,
-  49% {
+  38% {
     -webkit-mask-position: 96% 0;
     mask-position: 96% 0;
     animation-timing-function: cubic-bezier(0.35, 0.1, 0.45, 0.95);
   }
-  92%,
+  94%,
   100% {
     -webkit-mask-position: 42% 0;
     mask-position: 42% 0;
