@@ -691,3 +691,10 @@ html.ty body #app .wc-who .wc-grp li em {
   background: #f1f3f2;
   color: #3d4a45;
 }
+
+/* 처음 오셨나요 — 맨 위 배너 사진(photo_welcome.jpg) 보이는 위치
+   사진을 왼쪽으로 옮겨 오른쪽의 안내하는 남성이 잘 보이게 (특히 핸드폰처럼 좌우가 잘리는 화면)
+   · 가로 위치 : object-position 의 첫 % (클수록 사진 오른쪽 부분이 보임) */
+html.ty #app section.wchero .bg > .pimg {
+  object-position: 80% 50% !important;
+}
