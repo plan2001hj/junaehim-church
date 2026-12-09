@@ -310,13 +310,13 @@ html.ty #app .hero2 .slides img:is(:nth-child(2), :nth-child(4)) {
 }
 
 html.ty #app .hero2 .slides img:nth-child(2) {
-  object-position: 45% 50% !important;
+  object-position: 85% 50% !important;
 }
 @media (max-width: 1099px) and (orientation: portrait) {
   html.ty #app .hero2 .slides img:nth-child(2) {
     top: 2%;
     height: 82%;
-    object-position: 60% 50% !important;
+    object-position: 80% 50% !important;
     -webkit-mask-image: linear-gradient(#000 82%, transparent);
     mask-image: linear-gradient(#000 82%, transparent);
   }
@@ -429,7 +429,7 @@ html.ty #app .hero2 .slides img:nth-child(4) {
     top: 0%;
     height: 90%;
     translate: none;
-    object-position: 45% 50% !important;
+    object-position: 63% 50% !important;
     -webkit-mask-image: linear-gradient(transparent, #000 6%, #000 82%, transparent);
     mask-image: linear-gradient(transparent, #000 6%, #000 82%, transparent);
   }

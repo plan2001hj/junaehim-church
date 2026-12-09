@@ -10,7 +10,7 @@ import { site } from "@/data/site";
 /** 배너 사진 순서. 세로 화면(휴대폰)에서는 mobile 사진이 있으면 그것을 씁니다. */
 const SLIDES: { desktop: PhotoName; mobile?: PhotoName }[] = [
   { desktop: "mb5" },
-  { desktop: "min_women" },
+  { desktop: "mb1" },
   { desktop: "hb4", mobile: "hb4_m" },
   { desktop: "mb2" },
 ];
