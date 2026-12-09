@@ -3,9 +3,9 @@ import type { CSSProperties, ReactNode } from "react";
 import { contact } from "@/data/site";
 import { deptServices, faq, services } from "@/data/worship";
 import OfferingArt from "@/components/worship/OfferingArt";
+import WorshipArt from "@/components/worship/WorshipArt";
 import VisualHero from "@/components/common/VisualHero";
 import { Eyebrow, Mk } from "@/components/common/Heading";
-import { Photo } from "@/components/common/Photo";
 import { VillageArt } from "@/components/common/LineArt";
 import CopyButton from "@/components/common/CopyButton";
 import LocationMapArt from "@/components/common/LocationMapArt";
@@ -75,9 +75,10 @@ export default function WorshipPage() {
 
           <div className="svcards">
             {services.map((s, i) => (
-              <div className="svc rv" style={delay(i * 0.08)} key={s.name}>
-                <div className="bg">
-                  <Photo name={s.photo} />
+              <div className={`svc sva sv${i + 1} rv`} style={delay(i * 0.08)} key={s.name}>
+                {/* 사진 대신 색 바탕 + 흰 선 그림 — 그림: WorshipArt.tsx / 색: worship.css 의 .svc.sv1 ~ .sv4 */}
+                <div className="svart" aria-hidden="true">
+                  <WorshipArt index={i} />
                 </div>
                 <span className="svday">{s.day}</span>
                 <div className="svin">

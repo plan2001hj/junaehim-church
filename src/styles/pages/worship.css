@@ -777,6 +777,63 @@ html.ty :is(.faqsec h2, .locband h2) {
   }
 }
 
+/* ---------- 예배 시간 카드 — 색 + 선 그림 (사진 대신) ----------
+   그림 : src/components/worship/WorshipArt.tsx
+   · 카드 색 : 각 카드의 --c1(밝은 쪽) · --c2(어두운 쪽)
+   · 그림 크기 : .svart 의 width / 위치 : top · right / 진하기 : opacity */
+#gather .svc.sva {
+  background:
+    radial-gradient(80% 55% at 75% 20%, rgba(255, 255, 255, 0.12), transparent 70%),
+    linear-gradient(160deg, var(--c1), var(--c2));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition:
+    transform 0.4s var(--eo),
+    border-color 0.3s;
+}
+#gather .svc.sv1 { --c1: #9a6a2c; --c2: #4c3013; } /* 주일 1부 — 아침 햇살 황금빛 */
+#gather .svc.sv2 { --c1: #1f6b72; --c2: #12394a; } /* 주일 2부(청년) — 청록 */
+#gather .svc.sv3 { --c1: #3d3278; --c2: #1b1640; } /* 수요예배 — 저녁 남보라 */
+#gather .svc.sv4 { --c1: #36694a; --c2: #1a3a2b; } /* 샘터모임 — 초록 */
+html.brand #gather .svc.sva::after {
+  background: linear-gradient(180deg, transparent 55%, rgba(10, 8, 12, 0.35)) !important;
+}
+#gather .svc.sva:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+#gather .svc .svart {
+  position: absolute;
+  top: 16%;
+  right: 8%;
+  width: 56%;
+  color: #fff;
+  opacity: 0.85;
+  z-index: -1;
+  transition: transform 0.6s var(--eo);
+}
+#gather .svc .svart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#gather .svc.sva:hover .svart {
+  transform: translateY(-4px) scale(1.03);
+}
+#gather .svc.sva .svday {
+  background: rgba(0, 0, 0, 0.22) !important;
+}
+#gather .svc.sva .svin small {
+  color: rgba(255, 255, 255, 0.88);
+}
+@media (max-width: 700px) {
+  #gather .svc .svart {
+    top: 14px;
+    right: 12px;
+    width: 46%;
+    max-width: 120px;
+  }
+}
+
 /* 예배 안내 첫 화면 사진 — 세로 화면(휴대폰)에서는 손을 든 사람이 보이도록 오른쪽을 보여 줍니다.
    첫 숫자가 클수록 사진의 오른쪽 부분이 보입니다. */
 @media (max-width: 900px) {
