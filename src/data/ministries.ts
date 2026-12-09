@@ -8,7 +8,7 @@ export type GroupId = "edu" | "youth" | "adult" | "assoc";
 export const ministryGroups: { id: GroupId; label: string; intro: string; photo: PhotoName }[] = [
   { id: "edu", label: "교육부", intro: "다섯 마을에서 함께 예배하고 자라갑니다.", photo: "comm_flower02" },
   { id: "youth", label: "청년부", intro: "세 공동체가 말씀으로 청년의 시간을 채웁니다.", photo: "friends" },
-  { id: "adult", label: "장년부", intro: "교구별로 삶을 나누고 서로를 세워갑니다.", photo: "living" },
+  { id: "adult", label: "장년부", intro: "교구별로 삶을 나누고 서로를 세워갑니다.", photo: "join_comm1" },
   { id: "assoc", label: "자치회", intro: "세대별로 함께 고민하고 중보합니다.", photo: "family" },
 ];
 
