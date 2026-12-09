@@ -498,6 +498,52 @@ html.ty #app .bento .bc.solid .bct small {
   color: #9be8dc;
 }
 
+/* =====================================================================
+   "함께 자라는 공동체" 카드 — 사진 대신 색 + 선 그림 (WelcomeBento.tsx 의 CommunityArt)
+   · 바탕색 : background 의 세 가지 색 (왼쪽 위 → 오른쪽 아래) / 위쪽 따뜻한 빛 : 첫 줄의 0.24
+   · 그림 크기 : height / 위치 : top / 색 : color / 진하기 : opacity
+   ===================================================================== */
+html.ty #app .bento .bc.art {
+  background:
+    radial-gradient(90% 60% at 50% 18%, rgba(255, 196, 160, 0.24), transparent 70%),
+    linear-gradient(165deg, #5a2346 0%, #35244f 50%, #1c2a4f 100%);
+}
+html.ty #app .bento .bc.art::after {
+  background: linear-gradient(180deg, transparent 50%, rgba(16, 14, 30, 0.55));
+}
+html.ty #app .bento .bc.art .bline {
+  position: absolute;
+  left: 50%;
+  top: 9%;
+  height: 56%;
+  translate: -50% 0;
+  z-index: -1;
+  color: #ffe1d0;
+  opacity: 0.6;
+  transition: opacity 0.4s, transform 0.8s var(--eo);
+}
+html.ty #app .bento .bc.art .bline svg {
+  height: 100%;
+  width: auto;
+}
+html.ty #app .bento .bc.art:hover .bline {
+  opacity: 0.8;
+  transform: translateY(-4px);
+}
+html.ty #app .bento .bc.art .bct small {
+  color: #ffc9ae;
+}
+/* 핸드폰 · 태블릿에서 카드가 낮아질 때 — 그림을 오른쪽으로 비켜 글자와 겹치지 않게 */
+@media (max-width: 560px) {
+  html.ty #app .bento .bc.art .bline {
+    left: auto;
+    right: 6%;
+    top: 10%;
+    height: 66%;
+    translate: none;
+  }
+}
+
 /* "다가오는 행사" 배경 선 그림 (WelcomeBento.tsx 의 EventArt — 십자가 종탑이 있는 작은 교회)
    · 크기 : height / 위치 : right · top / 진하기 : opacity */
 html.ty #app .bento .bc.solid .bline {
