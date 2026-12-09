@@ -24,11 +24,9 @@ export default function Connect({ photo = "hb1", cross = false, low = false, sti
           {/* 문구: 첫 줄(cs-lead)은 작게, <b> 로 감싼 말은 굵게 강조됩니다. 줄바꿈은 <br /> 위치로 조절 */}
           <h2 className="cslogan">
             <span className="cs-lead">주내힘교회는</span>
-            <b>예배와 말씀</b>을 통해
+            <b>예배와 말씀</b>으로
             <br />
-            <b>연합의 비전</b>을
-            <br />
-            꿈꾸는 교회입니다.
+            <b>연합</b>을 꿈꿉니다.
           </h2>
         </div>
         <div className="acts rv" style={{ "--d": ".1s" } as CSSProperties}>

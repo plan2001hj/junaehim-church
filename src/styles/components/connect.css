@@ -124,7 +124,7 @@ html.ty .connect h2.cslogan {
   word-break: keep-all;
   text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
 }
-/* 강조하는 말 (예배와 말씀 · 연합의 비전) — 굵게 */
+/* 강조하는 말 (예배와 말씀 · 연합) — 굵게 */
 html.ty .connect h2.cslogan b {
   font-weight: 700;
 }
