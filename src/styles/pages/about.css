@@ -1493,7 +1493,37 @@ html.ty #app #pastors .pcap {
     line-height: 1.45 !important;
   }
   html.ty #app #pastors .senior .prose {
-    margin-top: 44px !important;
+    /* 한 줄 소개 아래 여백 — 숫자를 키우면 더 넓어집니다 */
+    margin-top: 64px !important;
+  }
+}
+
+/* PC(701px 이상) — 한 줄 소개를 핸드폰처럼: 위 구분선 대신 민트 따옴표로 시작
+   · 글자 크기 : font-size / 따옴표 크기 : ::before 의 font-size / 아래 본문과의 간격 : .prose 의 margin-top */
+@media (min-width: 701px) {
+  html.ty #app #pastors .senior .quote {
+    position: relative;
+    margin-top: 44px;
+    padding-top: 58px;
+    border-top: 0;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    color: #fff;
+    text-wrap: balance;
+  }
+  html.ty #app #pastors .senior .quote::before {
+    content: "\201C";
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 68px;
+    font-weight: 700;
+    line-height: 1;
+    color: #4fd1b5;
+  }
+  html.ty #app #pastors .senior .prose {
+    margin-top: 40px;
   }
 }
 
