@@ -2162,3 +2162,12 @@ html.ty #app .ss-card:hover span.ss-ico {
     opacity: 0.16;
   }
 }
+/* 휴대폰: 넓은 첫 카드(에필로그)는 카드가 크니까 그림도 크게 — 크기 = width/height (전 96px) */
+@media (max-width: 760px) {
+  html.ty #app .ss-card.feat span.ss-ico {
+    top: -22px;
+    right: -26px;
+    width: 150px;
+    height: 150px;
+  }
+}
