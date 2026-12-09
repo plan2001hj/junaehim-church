@@ -1048,7 +1048,7 @@ html.ty #app .senior .sbooks li b {
 }
 
 /* =====================================================================
-   담임목사 사진 — 선 액자 : 둥근 네모 사진 + 왼쪽 위로 살짝 어긋난 그라데이션 선(메인 설교 카드 테두리와 같은 색·두께)
+   담임목사 사진 — 선 액자 : 둥근 네모 사진 + 왼쪽 위로 살짝 어긋난 그라데이션 선(민트 → 파랑 → 자주)
    · 사진 너비 : 원래 칸 너비 그대로 (줄이지 않음)
    · 모서리 둥글기 : border-radius 의 22px (사진과 선 둘 다)
    · 선이 어긋난 정도 : ::before 의 inset (14px — 휴대폰 10px) / 선 색 : border 색
@@ -1069,9 +1069,11 @@ html.ty #app #pastors .senior .zoom.ptrait::before {
   z-index: -1;
   border-radius: 22px;
   pointer-events: none;
-  /* 선 색·두께 : 메인 '주일 설교' 큰 카드 테두리와 같게 (브랜드 그라데이션 · 2px) */
+  /* 선 두께 2px (메인 '주일 설교' 카드와 같음)
+     선 색 : 왼쪽 위 모서리 민트에서 멀어질수록 → 청록 → 파랑 → 보라 → 자주 (빨강 없음)
+     % 는 왼쪽 위에서의 거리 — 숫자를 줄이면 그 색이 더 일찍 나옵니다 */
   padding: 2px;
-  background: var(--brand-grad);
+  background: radial-gradient(circle at 0 0, #4fd1b5 0%, #2e8f9c 14%, #2f63b8 32%, #4b44a6 50%, #8a2f86 70%);
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
