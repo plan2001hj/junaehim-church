@@ -29,7 +29,7 @@ export const ministries: Ministry[] = [
   { group: "edu", name: "꽃마을", sub: "초등 1부", age: "8세 – 9세", staff: ["권슬기 전도사"], photo: "offering", points: ["바른 신앙을 삶으로 실천합니다.", "함께 예배하고 놀며 자랍니다.", "부모와 소통하며 양육합니다."] },
   { group: "edu", name: "열매마을", sub: "초등 2부", age: "10세 – 13세", staff: ["김혜선 전도사"], photo: "ev_kids", points: ["하나님을 만나 제자로 자랍니다.", "함께 예배하고 놀며 자랍니다.", "부모와 소통하며 양육합니다."] },
   { group: "edu", name: "예썰마을", sub: "청소년부", age: "14세 – 19세", staff: ["정다윗 목사"], photo: "teen_worship", points: ["성경적 가치관을 세우고 제자로 자랍니다.", "함께 예배하고 놀며 자랍니다.", "부모와 소통하며 양육합니다."] },
-  { group: "youth", name: "청년 1부", sub: "청년부", age: "20세 – 29세", staff: ["이사야 목사"], photo: "friends", points: ["청년기의 시작을 하나님 말씀으로 채워 갑니다.", "샘터 모임을 통해서 연합과 순종을 배워 갑니다."] },
+  { group: "youth", name: "청년 1부", sub: "청년부", age: "20세 – 29세", staff: ["이사야 목사"], photo: "piano", points: ["청년기의 시작을 하나님 말씀으로 채워 갑니다.", "샘터 모임을 통해서 연합과 순종을 배워 갑니다."] },
   { group: "youth", name: "청년 2부", sub: "청년부", age: "30세 – 39세", staff: ["박사무엘 목사"], photo: "min_hero", motto: "Break through(돌파하다)", points: ["예수를 알고, 예수로 살고, 예수를 나타내는 믿음의 공동체입니다."] },
   { group: "youth", name: "드림공동체", sub: "청년부", age: "40세 –", staff: ["김지원 국장"], photo: "living2", points: ["40대 이상 싱글들이 그리스도 안에서 꿈꾸는 공동체입니다."] },
   { group: "adult", name: "장년부", sub: "1~4교구", age: null, staff: ["1,2교구 김승헌 목사", "3교구 김정환 목사", "4교구 백상환 목사"], photo: "join_comm1", points: ["하나님이 세우실 아름다운 가정을 꿈꾸는 공동체입니다.", "말씀으로 삶을 나누고, 기도와 섬김으로 서로를 세웁니다.", "가정과 일터에서 영향력 있는 하나님의 사람으로 삽니다."] },
