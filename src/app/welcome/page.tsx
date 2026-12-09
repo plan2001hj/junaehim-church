@@ -274,7 +274,7 @@ export default function WelcomePage() {
             <div>
               <Eyebrow>Before you come</Eyebrow>
               <h2>
-                <Mk>오시기 전에 미리 만나 보세요</Mk>
+                <Mk>미리 만나 보세요</Mk>
               </h2>
             </div>
           </div>
