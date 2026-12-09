@@ -325,6 +325,12 @@ html.ty #app .hero2 .slides img:nth-child(2) {
 html.ty #app .hero2 .slides img:nth-child(4) {
   translate: 0 7%;
 }
+/* PC · 가로 화면 — 4번 사진을 왼쪽으로 옮겨 오른쪽 어린이들이 더 보이게 (첫 숫자가 클수록 오른쪽이 보임) */
+@media (min-width: 1100px), (orientation: landscape) {
+  html.ty #app .hero2 .slides img:nth-child(4) {
+    object-position: 80% 35% !important;
+  }
+}
 @media (max-width: 1099px) and (orientation: portrait) {
   html.ty #app .hero2 .slides img:nth-child(4) {
     top: 21%;
