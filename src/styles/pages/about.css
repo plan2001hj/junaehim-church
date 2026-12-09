@@ -1049,12 +1049,11 @@ html.ty #app .senior .sbooks li b {
 
 /* =====================================================================
    담임목사 사진 — 큰 네모 대신 위가 둥근 아치 실루엣 (메인 '교회 소개'의 아치 사진과 같은 모양)
-   · 사진 최대 너비 : max-width (PC) / width (900px 이하)
+   · 사진 너비 : 원래 칸 너비 그대로 (줄이지 않음)
    · 사진 색 : 원본 그대로 또렷하게 (톤다운 없음 — 차분하게 하려면 img 에 filter: saturate(0.8) 등)
    ===================================================================== */
 html.ty #app #pastors .senior .zoom.ptrait {
   position: relative;
-  max-width: 360px;
   -webkit-mask-image: var(--m-arch);
   mask-image: var(--m-arch);
   -webkit-mask-size: 100% 100%;
@@ -1072,10 +1071,4 @@ html.ty #app #pastors .senior .zoom.ptrait .ph.photo img {
 /* 사진에 마우스를 올려도 확대하지 않음 (차분하게) */
 html.ty #app #pastors .senior .zoom.ptrait:hover .ph {
   transform: none;
-}
-@media (max-width: 900px) {
-  html.ty #app #pastors .senior .zoom.ptrait {
-    width: min(72%, 300px);
-    margin-inline: auto;
-  }
 }
