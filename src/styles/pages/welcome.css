@@ -369,3 +369,40 @@ html.ty #app .wc-infogrid h2 {
   letter-spacing: -0.04em;
   line-height: 1.2;
 }
+
+/* '나이에 맞는 예배와 부서' 구역 글씨 한 단계 작게 (PC · 핸드폰)
+   · 제목 : .wc-head h2 / 설명 : .wc-head p / 카드 : .wc-grp 의 small · b · li · .wc-go */
+html.ty body #app .wc-who .wc-head h2 {
+  font-size: clamp(28px, 3vw, 38px) !important;
+}
+html.ty body #app .wc-who .wc-head p {
+  font-size: 15.5px !important;
+  line-height: 1.65 !important;
+  word-break: keep-all;
+  /* 둘째 줄에 한 낱말만 남지 않게 두 줄 길이를 고르게 */
+  text-wrap: balance;
+}
+html.ty body #app .wc-who .wc-grp small {
+  font-size: 13px !important;
+}
+html.ty body #app .wc-who .wc-grp b {
+  font-size: 24px !important;
+}
+html.ty body #app .wc-who .wc-grp li span,
+html.ty body #app .wc-who .wc-grp li em {
+  font-size: 14.5px !important;
+}
+html.ty body #app .wc-who .wc-grp .wc-go {
+  font-size: 14px !important;
+}
+@media (max-width: 700px) {
+  html.ty body #app .wc-who .wc-head h2 {
+    font-size: 27px !important;
+  }
+  html.ty body #app .wc-who .wc-head p {
+    font-size: 14.5px !important;
+  }
+  html.ty body #app .wc-who .wc-grp b {
+    font-size: 22px !important;
+  }
+}
