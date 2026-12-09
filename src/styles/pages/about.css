@@ -1262,3 +1262,15 @@ html.ty #app #together .fact p {
     word-break: keep-all;
   }
 }
+
+/* 핸드폰(700px 이하) — 담임목사 한 줄 소개 위아래 여백 (다른 구역 머리말과 같은 리듬)
+   영문 이름 ↕ 36px ↕ 구분선 ↕ 40px ↕ 한 줄 소개 ↕ 32px ↕ 본문 */
+@media (max-width: 700px) {
+  html.ty #app #pastors .senior .quote {
+    margin-top: 36px;
+    padding-top: 40px;
+  }
+  html.ty #app #pastors .senior .prose {
+    margin-top: 32px;
+  }
+}
