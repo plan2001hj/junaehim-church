@@ -2102,3 +2102,63 @@ html.ty #app .ss-meta span:first-child:not(:last-child) {
     font-size: 11px;
   }
 }
+
+/* ── 설교 시리즈 카드 · 그림을 오른쪽 위 귀퉁이에 크고 옅게, 30도 기울여 ──
+   · 크기 : width/height (PC 132px · 넓은 첫 카드 160px · 휴대폰 96px)
+   · 옅기 : opacity (0 = 안 보임, 1 = 진하게)
+   · 기울기 : rotate(30deg) / 귀퉁이 밖으로 걸치는 정도 : top · right 의 음수 값
+   · 마우스를 올리면 살짝 더 진해지고 조금 덜 기울어짐 */
+html.ty #app span.ss-ico {
+  position: absolute;
+  top: -18px;
+  right: -22px;
+  z-index: -1;
+  width: 132px;
+  height: 132px;
+  opacity: 0.2;
+  transform: rotate(30deg);
+  transition: transform 0.7s var(--eo), opacity 0.4s;
+  pointer-events: none;
+}
+html.ty #app span.ss-ico svg {
+  width: 100%;
+  height: 100%;
+  stroke-width: 0.9;
+}
+html.ty #app .ss-card:hover span.ss-ico {
+  opacity: 0.3;
+  transform: rotate(22deg) scale(1.04);
+}
+@media (min-width: 761px) {
+  html.ty #app .ss-card.feat span.ss-ico {
+    top: -24px;
+    right: -18px;
+    width: 160px;
+    height: 160px;
+  }
+}
+@media (max-width: 760px) {
+  html.ty #app span.ss-ico {
+    top: -12px;
+    right: -14px;
+    width: 96px;
+    height: 96px;
+  }
+  html.ty #app span.ss-ico svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.ty #app .ss-card:hover span.ss-ico {
+    transform: rotate(30deg);
+  }
+}
+/* 휴대폰 작은 카드(두 칸씩)는 그림이 제목에 겹치지 않게 조금 더 작고 옅게 */
+@media (max-width: 760px) {
+  html.ty #app .ss-card:not(.feat) span.ss-ico {
+    width: 80px;
+    height: 80px;
+    opacity: 0.16;
+  }
+}
