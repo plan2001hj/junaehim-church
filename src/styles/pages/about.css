@@ -1481,3 +1481,18 @@ html.ty #app #pastors .pcap {
     border-top: 1px solid rgba(255, 255, 255, 0.07);
   }
 }
+
+/* 핸드폰(700px 이하) — 한 줄 소개 위아래 여백을 같게 + 글씨 키움
+   이름 상자 ↕ 48px ↕ 따옴표 … 문장 ↕ 48px ↕ 본문 카드
+   (칸 사이 기본 간격이 있어 margin-top 은 -4px — 숫자를 키우면 위 여백이 늘어납니다) */
+@media (max-width: 700px) {
+  html.ty #app #pastors .senior .quote {
+    margin-top: -4px !important;
+    padding-top: 50px !important;
+    font-size: 24px !important;
+    line-height: 1.5 !important;
+  }
+  html.ty #app #pastors .senior .prose {
+    margin-top: 44px !important;
+  }
+}
