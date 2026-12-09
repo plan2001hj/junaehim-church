@@ -1114,3 +1114,15 @@ html.ty #app .offband {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+
+/* 핸드폰(700px 이하): "다음 세대 예배" 머리 칸도 가운데 정렬 */
+@media (max-width: 700px) {
+  html.ty #app #gather .dphead {
+    justify-items: center;
+    text-align: center;
+  }
+  html.ty #app #gather .dphead .eyebrow {
+    display: flex;
+    justify-content: center;
+  }
+}

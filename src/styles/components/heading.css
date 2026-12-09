@@ -149,3 +149,101 @@ html.ty .kicker {
   letter-spacing: 0.18em !important;
   font-weight: 600 !important;
 }
+
+/* =====================================================================
+   핸드폰(700px 이하) — 모든 페이지의 구역 제목 묶음(.sec-head)을 가운데 정렬
+   영문 머리말 · 제목 · 설명 글 · 옆의 버튼/링크까지 한 줄씩 가운데로 쌓입니다.
+   · 다시 왼쪽 정렬로 돌리려면 이 묶음을 지우면 됩니다
+   ===================================================================== */
+@media (max-width: 700px) {
+  html.ty #app .sec-head {
+    display: grid;
+    justify-items: center;
+    justify-content: center;
+    gap: 14px;
+    text-align: center;
+  }
+  html.ty #app .sec-head > * {
+    text-align: center;
+  }
+  html.ty #app .sec-head .eyebrow {
+    display: flex;
+    justify-content: center;
+  }
+  html.ty #app .sec-head p {
+    margin-inline: auto;
+  }
+}
+
+/* 핸드폰(700px 이하) — 구역 제목 크기 키우기 (교회 소개와 같은 38px)
+   · 크기 : font-size / 영문 머리말과의 간격 : margin-top */
+@media (max-width: 700px) {
+  html.ty #app .sec-head h2 {
+    margin-top: 2px;
+    font-size: 38px;
+    line-height: 1.2;
+  }
+  html.ty #app .sec-head p {
+    font-size: 15px;
+  }
+  /* 메인 "주내힘에 오신 것을 환영합니다" 묶음과 부서 소개의 "01 교육부" 같은 머리말도 가운데로 */
+  html.ty #app .welcome,
+  html.ty #app .welcome > div,
+  html.ty #app .ghead {
+    text-align: center;
+    justify-items: center;
+  }
+  html.ty #app .welcome .eyebrow {
+    display: flex;
+    justify-content: center;
+  }
+  html.ty #app .welcome p,
+  html.ty #app .ghead p {
+    margin-inline: auto;
+    justify-self: center;
+  }
+  html.ty #app .ghead h2 {
+    font-size: 38px;
+  }
+}
+
+/* 핸드폰(700px 이하) — 예배 안내 "자주 묻는 질문" 머리말도 가운데 정렬 */
+@media (max-width: 700px) {
+  html.ty #app .fqhead {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+  }
+  html.ty #app .fqhead p {
+    margin-inline: auto;
+  }
+}
+
+/* 핸드폰(700px 이하) — 그 밖의 머리말 묶음도 가운데 정렬
+   · 주일 설교 "Latest 최신 설교" / 처음 오셨나요 "나이에 맞는 예배와 부서"
+   · 메인 "세대마다 함께 자라갑니다" · "교회 행사" */
+@media (max-width: 700px) {
+  html.ty #app :is(.swhead, .wc-head, .c2head, .e2head) {
+    display: grid;
+    justify-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  html.ty #app :is(.swhead, .wc-head, .c2head, .e2head) .eyebrow {
+    display: flex;
+    justify-content: center;
+  }
+  html.ty #app :is(.swhead, .wc-head, .c2head, .e2head) p {
+    margin-inline: auto;
+  }
+  html.ty #app .swhead h2 {
+    font-size: 38px;
+    line-height: 1.2;
+  }
+}
+@media (max-width: 700px) {
+  html.ty #app :is(.swhead, .wc-head, .c2head, .e2head, .fqhead, .sec-head) > :is(a, .tlink, .more, .btn) {
+    justify-self: center;
+    margin-inline: auto;
+  }
+}
