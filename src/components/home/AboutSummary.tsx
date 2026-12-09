@@ -8,12 +8,7 @@ export default function AboutSummary() {
   return (
     <section className="paper about2">
       <div className="wrap">
-        {/* 오른쪽 위에서 퍼지는 빛줄기 장식 */}
-        <svg className="rays" viewBox="0 0 600 600" aria-hidden="true">
-          {Array.from({ length: 7 }, (_, i) => (
-            <path key={i} d={`M600 0L${-40 + i * 70} 600`} />
-          ))}
-        </svg>
+        {/* (오른쪽 위에서 퍼지던 빛줄기 선 장식은 뺐습니다) */}
 
         <div className="a2grid">
           <figure className="a2fig rv">
