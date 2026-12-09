@@ -1967,3 +1967,138 @@ html.ty #app #archive .arctags {
 #archive #arcCount {
   display: none;
 }
+
+/* =====================================================================
+   설교 시리즈 카드 — 글자·그림 정돈 (구도는 그대로, 이 묶음이 마지막에 적용됩니다)
+   · 오른쪽 위 반원 장식 : 없앰 (::before)
+   · 그림 : 둥근 바탕 없이 가는 흰 선 그림만 크게 / 크기 = .ss-ico 의 width, 선 굵기 = svg 의 stroke-width
+   · 제목·숫자 : 굵기를 한 단계 낮추고 자간을 정돈해 또렷하게
+   · 아래 줄(편수·성경·기간) : 모든 카드가 같은 높이(두 줄 자리)를 차지 → 같은 줄 카드끼리 제목 높이가 맞음
+   ===================================================================== */
+html.ty #app .ss-card::before {
+  display: none;
+}
+html.ty #app .ss-card {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+html.ty #app .ss-card:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+/* 맨 위 "SERIES 01" + 최근 시리즈 이름표 */
+html.ty #app .ss-no {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.58);
+}
+html.ty #app .ss-no em {
+  padding: 3px 9px;
+  border: 1px solid rgba(168, 235, 225, 0.55);
+  background: rgba(168, 235, 225, 0.1);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: #bdf1e8;
+}
+/* 그림 — 바탕 없이 선 그림만 */
+html.ty #app span.ss-ico {
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.92);
+}
+html.ty #app span.ss-ico svg {
+  width: 46px;
+  height: 46px;
+  stroke-width: 1.15;
+}
+html.ty #app .ss-card:hover span.ss-ico {
+  transform: translateY(-3px);
+}
+/* 영문 이름 · 한글 제목 */
+html.ty #app .ss-en {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.6);
+}
+html.ty #app .ss-card .ss-title {
+  margin-top: 6px;
+  font-weight: 700 !important;
+  line-height: 1.28 !important;
+  letter-spacing: -0.03em !important;
+  font-size: clamp(24px, calc(2.1vw / var(--z)), 29px) !important;
+}
+.ss-latest {
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.82);
+}
+.ss-latest small {
+  font-size: 11.5px;
+  color: #bdf1e8;
+}
+/* 아래 줄 */
+html.ty #app .ss-foot {
+  align-items: end;
+  border-top-color: rgba(255, 255, 255, 0.14);
+}
+html.ty #app .ss-count {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+}
+html.ty #app .ss-card .ss-count b {
+  margin-right: 3px;
+  font-size: 42px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.045em !important;
+}
+html.ty #app .ss-meta {
+  align-content: end;
+  min-height: calc(2 * 1.5em + 2px);
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.78);
+}
+html.ty #app .ss-meta span:first-child:not(:last-child) {
+  font-size: 12px;
+  font-weight: 600;
+  color: #bdf1e8;
+}
+@media (min-width: 761px) {
+  html.ty #app .ss-card.feat .ss-title {
+    font-size: clamp(32px, calc(2.9vw / var(--z)), 42px) !important;
+  }
+}
+@media (max-width: 760px) {
+  html.ty #app span.ss-ico,
+  html.ty #app span.ss-ico svg {
+    width: 36px;
+    height: 36px;
+  }
+  html.ty #app .ss-no {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+  }
+  html.ty #app .ss-en {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+  }
+  html.ty #app .ss-card .ss-title {
+    font-size: 19px !important;
+  }
+  html.ty #app .ss-card.feat .ss-title {
+    font-size: 26px !important;
+  }
+  html.ty #app .ss-card .ss-count b {
+    font-size: 30px !important;
+  }
+  html.ty #app .ss-meta {
+    font-size: 11.5px;
+  }
+  html.ty #app .ss-meta span:first-child:not(:last-child) {
+    font-size: 11px;
+  }
+}
