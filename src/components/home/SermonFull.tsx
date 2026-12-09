@@ -23,8 +23,9 @@ export default function SermonFull() {
   const pastPhotos = [...PHOTO_TOP.map((i) => basePhotos[i]), ...basePhotos.filter((_, i) => !PHOTO_TOP.includes(i))];
 
   return (
-    <section className="sfs fs" data-expand="">
-      <div className="bg vbg" data-plx=".2" aria-hidden="true">
+    /* 스크롤할 때 배경 크기가 변하던 효과(data-expand · data-plx)는 뺐습니다 — 배경은 고정된 크기로 보임 */
+    <section className="sfs fs">
+      <div className="bg vbg" aria-hidden="true">
         {BACKGROUNDS.map((src, i) => (
           <img key={src} src={src} alt="" style={{ "--i": i } as CSSProperties} />
         ))}
