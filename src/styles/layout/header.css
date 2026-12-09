@@ -842,16 +842,16 @@ html.ty #nav .logo.logo-img .lg-c {
   mask-repeat: no-repeat;
   -webkit-mask-position: 96% 0;
   mask-position: 96% 0;
-  animation: logoWind 4.2s linear 2s infinite;
+  animation: logoWind 5.2s linear 2s infinite; /* 색이 지나가는 시간 약 3.35초(이전보다 1초 길게) + 쉬는 시간 약 1.6초 */
 }
 @keyframes logoWind {
   0%,
-  38% {
+  31% {
     -webkit-mask-position: 96% 0;
     mask-position: 96% 0;
     animation-timing-function: cubic-bezier(0.35, 0.1, 0.45, 0.95);
   }
-  94%,
+  95%,
   100% {
     -webkit-mask-position: 42% 0;
     mask-position: 42% 0;
