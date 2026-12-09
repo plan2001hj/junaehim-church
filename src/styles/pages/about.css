@@ -1422,3 +1422,62 @@ html.ty #app #pastors .pcap {
     color: rgba(255, 255, 255, 0.58);
   }
 }
+
+/* 핸드폰(700px 이하) — 담임목사 한 줄 소개 + 본문 다듬기 (위 규칙들을 덮어씀)
+   · 한 줄 소개 : 가운데 정렬 · 위에 민트 따옴표 · 긴 구분선 대신 따옴표로 시작
+   · 본문 : 왼쪽 정렬(긴 글은 왼쪽 정렬이 가장 읽기 편함) · 은은한 카드 안에 문단 간격 넉넉히
+   · 본문 글자 크기 : .prose 의 font-size / 줄 간격 : line-height / 카드 배경 : background */
+@media (max-width: 700px) {
+  html.ty #app #pastors .senior .quote {
+    position: relative;
+    margin-top: 48px !important;
+    padding-top: 44px !important;
+    border-top: 0 !important;
+    font-size: 21px !important;
+    font-weight: 700;
+    line-height: 1.55 !important;
+    letter-spacing: -0.035em !important;
+    color: #fff;
+    text-wrap: balance;
+  }
+  html.ty #app #pastors .senior .quote::before {
+    content: "\201C";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1;
+    color: #4fd1b5;
+  }
+  html.ty #app #pastors .senior .prose {
+    display: grid;
+    gap: 18px !important;
+    margin-top: 32px !important;
+    padding: 26px 22px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.035);
+    text-align: left;
+    font-size: 15.5px !important;
+    line-height: 1.85 !important;
+    letter-spacing: -0.02em !important;
+    word-break: keep-all;
+    text-wrap: pretty;
+    color: rgba(255, 255, 255, 0.72);
+  }
+  html.ty #app #pastors .senior .prose p {
+    margin: 0;
+  }
+  /* 첫 문단은 조금 더 밝게 — 글의 시작을 잡아 줌 */
+  html.ty #app #pastors .senior .prose p:first-child {
+    color: rgba(255, 255, 255, 0.9);
+  }
+  /* 문단 사이 가는 선 */
+  html.ty #app #pastors .senior .prose p + p {
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+  }
+}
