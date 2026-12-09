@@ -674,3 +674,20 @@ html.ty body #app .wc-who .wc-grp .wc-go {
     margin: 8px 20px 20px;
   }
 }
+
+/* '나이에 맞는 예배와 부서' 카드 — 세 부서 모두 사이트 기본 민트 한 가지 색으로 (색을 줄여 통일감)
+   · 색을 바꾸려면 아래 --gc 한 곳만 바꾸면 됩니다 */
+html.ty #app .wc-grp,
+html.ty #app .wc-grp.g-youth,
+html.ty #app .wc-grp.g-adult {
+  --gc: #17856c;
+}
+/* 카드 머리 배경은 아주 옅게, 나이 알약은 회색 바탕으로 차분하게 */
+html.ty #app .wc-grp .wg-top {
+  background: #f6f8f7;
+  border-bottom-color: var(--pline);
+}
+html.ty body #app .wc-who .wc-grp li em {
+  background: #f1f3f2;
+  color: #3d4a45;
+}
