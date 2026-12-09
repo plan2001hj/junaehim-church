@@ -1502,6 +1502,8 @@ html.ty #app #pastors .pcap {
    · 글자 크기 : font-size / 따옴표 크기 : ::before 의 font-size / 아래 본문과의 간격 : .prose 의 margin-top */
 @media (min-width: 701px) {
   html.ty #app #pastors .senior .quote {
+    /* 두 줄로 — 줄바꿈 위치는 src/data/church.ts 의 quote 안 \n */
+    white-space: pre-line;
     position: relative;
     margin-top: 44px;
     padding-top: 58px;
