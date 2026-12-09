@@ -193,6 +193,13 @@ html.ty #app .jc .cap b {
 .j1 .jimg {
   aspect-ratio: 1/1;
 }
+/* 유아·유치부 사진(photo_comm_flower02) 클로즈업 — 가운데 아이들 얼굴 쪽으로 확대
+   · 확대 정도 : scale (1 = 확대 없음) / 확대 중심(가로 세로) : transform-origin */
+.j1 .jimg .pimg {
+  object-position: 45% 50%;
+  scale: 1.45;
+  transform-origin: 46% 28%;
+}
 
 .j2 {
   grid-column: 6/9;

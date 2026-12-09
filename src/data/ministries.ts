@@ -51,7 +51,7 @@ export const homeCommunities: {
   photo: PhotoName;
   group: GroupId;
 }[] = [
-  { pos: "j1", mask: "m-blob", age: "4–7세", label: "유아·유치부", title: "씨앗 · 새싹마을", photo: "comm_flower", group: "edu" },
+  { pos: "j1", mask: "m-blob", age: "4–7세", label: "유아·유치부", title: "씨앗 · 새싹마을", photo: "comm_flower02", group: "edu" },
   { pos: "j2", mask: "", age: "8–13세", label: "초등부", title: "꽃 · 열매마을", photo: "offering", group: "edu" },
   { pos: "j3", mask: "m-arch", age: "14–19세", label: "청소년부", title: "예썰마을", photo: "comm_readers2", group: "edu" },
   { pos: "j4", mask: "m-brush", age: "20–39세", label: "청년부", title: "청년 1 · 2부", photo: "friends", group: "youth" },
