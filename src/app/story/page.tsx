@@ -18,7 +18,7 @@ export default function StoryPage() {
         <div className="wrap" data-fade="">
           <Eyebrow>Story</Eyebrow>
           <h1>
-            주내힘교회의
+            주내힘교회
             <br />
             <em>이야기</em>
           </h1>
