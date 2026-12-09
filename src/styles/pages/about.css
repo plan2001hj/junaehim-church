@@ -1218,3 +1218,39 @@ html.ty #app #together .fact p {
     font-size: 20px;
   }
 }
+
+/* =====================================================================
+   핸드폰(760px 이하) — 김남국 담임목사 · 교역자 · 연합 사역 제목 크게, 위아래 여유 있게
+   · 제목 크기 : font-size (38px)
+   · 구역 맨 위 여백 : #staff · #together 의 padding-top
+   · 제목 묶음 아래 구분선까지 / 구분선 아래 여백 : .sec-head 의 padding-bottom / margin-bottom
+   ===================================================================== */
+@media (max-width: 760px) {
+  html.ty #app #pastors .senior h2,
+  html.ty #app #staff .sec-head h2,
+  html.ty #app #together .sec-head h2 {
+    margin-top: 14px;
+    font-size: 38px;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+  }
+  html.ty #app #staff,
+  html.ty #app #together {
+    padding-top: 88px;
+  }
+  html.ty #app #staff .sec-head,
+  html.ty #app #together .sec-head {
+    padding-bottom: 32px;
+    margin-bottom: 40px;
+  }
+  html.ty #app #staff .sec-head p {
+    margin-top: 14px;
+    font-size: 15px;
+  }
+  html.ty #app #pastors .senior {
+    gap: 52px;
+  }
+  html.ty #app #pastors .senior .en {
+    margin-top: 12px;
+  }
+}
