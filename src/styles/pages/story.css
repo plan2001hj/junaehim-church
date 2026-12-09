@@ -1327,3 +1327,13 @@ html.ty #app .stabs .st-s {
     font-size: 13px;
   }
 }
+
+/* 분류 탭 띠를 페이지 가운데로 (PC · 태블릿) */
+@media (min-width: 701px) {
+  html.ty #app .stabs {
+    display: flex;
+    width: fit-content;
+    margin-inline: auto;
+    justify-content: center;
+  }
+}
