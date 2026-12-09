@@ -1129,3 +1129,174 @@ html.ty #nav .logo.logo-img .lg-c {
     margin-top: 18px;
   }
 }
+
+/* =====================================================================
+   핸드폰(760px 이하) 햄버거 메뉴 — 최종 다듬기 (위 규칙들을 덮어씀)
+   · 맨 위 여백 + 'MENU' 머리말(민트 짧은 선) : #mnavIn 의 padding-top · ::before
+   · 큰 메뉴 앞 번호 01 ~ 05 (CSS counter) · 지금 보는 메뉴는 왼쪽 민트 막대
+   · 작은 메뉴 : 옅은 알약 / 누르면 민트
+   · 열릴 때 메뉴가 위에서부터 차례로 살짝 떠오름 (움직임 줄이기 설정이면 꺼짐)
+   · 배경 : 위쪽에 은은한 민트 빛
+   ===================================================================== */
+@media (max-width: 760px) {
+  html.ty .nav .mnav {
+    background:
+      radial-gradient(120% 40% at 85% 0%, rgba(79, 209, 181, 0.1), transparent 70%),
+      #14110e !important;
+  }
+  html.ty .mnav.open > #mnavIn {
+    padding-top: 30px !important;
+    counter-reset: mgrp;
+  }
+  html.ty .mnav #mnavIn::before {
+    content: "MENU";
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.24em;
+    color: #7fe3d5;
+  }
+  html.ty .mnav #mnavIn::after {
+    content: none;
+  }
+  html.ty .mnav .mgrp {
+    counter-increment: mgrp;
+    padding: 15px 0 16px !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+  }
+  html.ty .mnav .mgrp a.mtop {
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 0 0 11px !important;
+    font-size: 20px !important;
+  }
+  /* 번호 */
+  html.ty .mnav .mgrp a.mtop::before,
+  html.ty .mnav .mgrp a.mtop.on::before {
+    content: counter(mgrp, decimal-leading-zero);
+    position: static;
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.32);
+    transform: translateY(-1px);
+  }
+  /* 오른쪽 화살표 */
+  html.ty .mnav .mgrp a.mtop::after {
+    margin-left: auto;
+    width: 28px;
+    height: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: none;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.6);
+  }
+  /* 지금 보는 메뉴 */
+  html.ty .mnav .mgrp a.mtop.on {
+    padding-left: 0 !important;
+    color: #7fe3d5;
+  }
+  html.ty .mnav .mgrp a.mtop.on::before {
+    color: #7fe3d5;
+  }
+  html.ty .mnav .mgrp:has(a.mtop.on) {
+    position: relative;
+  }
+  html.ty .mnav .mgrp:has(a.mtop.on)::before {
+    content: "";
+    position: absolute;
+    left: -14px;
+    top: 17px;
+    width: 3px;
+    height: 22px;
+    border-radius: 2px;
+    background: #4fd1b5;
+  }
+  html.ty .mnav .mgrp a.mtop.on::after {
+    border-color: rgba(79, 209, 181, 0.4);
+    background: rgba(79, 209, 181, 0.12);
+    color: #7fe3d5;
+  }
+  /* 작은 메뉴 — 번호 너비만큼 들여 제목 글자와 줄 맞춤 */
+  html.ty .mnav .msub {
+    gap: 6px !important;
+    padding-left: 28px;
+  }
+  html.ty .mnav .msub a {
+    padding: 7px 12px !important;
+    border: 0 !important;
+    background: rgba(255, 255, 255, 0.06);
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    color: rgba(255, 255, 255, 0.78) !important;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  html.ty .mnav .msub a:active {
+    background: rgba(79, 209, 181, 0.2);
+    color: #c9f3ec !important;
+  }
+  /* 처음 오셨나요? */
+  html.ty .mnav a.mcta {
+    margin-top: 22px;
+    min-height: 50px !important;
+    height: 50px;
+    border-radius: 14px !important;
+    background: linear-gradient(135deg, #1d9a7d, #13705b);
+    box-shadow: 0 16px 30px -18px rgba(29, 154, 125, 0.8);
+    letter-spacing: -0.01em;
+  }
+  /* 열릴 때 차례로 떠오름 */
+  html.ty .mnav.open #mnavIn > * {
+    animation: mnavIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  html.ty .mnav.open .mgrp:nth-child(1) { animation-delay: 0.04s; }
+  html.ty .mnav.open .mgrp:nth-child(2) { animation-delay: 0.08s; }
+  html.ty .mnav.open .mgrp:nth-child(3) { animation-delay: 0.12s; }
+  html.ty .mnav.open .mgrp:nth-child(4) { animation-delay: 0.16s; }
+  html.ty .mnav.open .mgrp:nth-child(5) { animation-delay: 0.2s; }
+  html.ty .mnav.open a.mcta { animation-delay: 0.26s; }
+}
+@keyframes mnavIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  html.ty .mnav.open #mnavIn > * {
+    animation: none;
+  }
+}/* 한 화면에 '처음 오셨나요?' 까지 들어오게 간격 조정 */
+@media (max-width: 760px) {
+  html.ty .mnav.open > #mnavIn {
+    padding-top: 26px !important;
+  }
+  html.ty .mnav #mnavIn::before {
+    margin-bottom: 2px;
+  }
+  html.ty .mnav .mgrp {
+    padding: 12px 0 13px !important;
+  }
+  html.ty .mnav .mgrp a.mtop {
+    padding-bottom: 9px !important;
+    font-size: 19px !important;
+  }
+  html.ty .mnav .mgrp:has(a.mtop.on)::before {
+    top: 14px;
+  }
+  html.ty .mnav a.mcta {
+    margin-top: 18px;
+  }
+}
