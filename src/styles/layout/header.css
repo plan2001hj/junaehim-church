@@ -862,3 +862,165 @@ html.ty #nav .logo.logo-img .lg-c {
     animation: none;
   }
 }
+
+/* =====================================================================
+   핸드폰(760px 이하) 햄버거 메뉴 다듬기
+   · 큰 메뉴 : 굵은 제목 + 오른쪽 동그란 화살표 / 지금 보고 있는 메뉴는 민트 + 왼쪽 점
+   · 작은 메뉴 : 알약 대신 두 칸 격자 버튼(옅은 바탕 · 민트 점)
+   · '처음 오셨나요?' : 민트 버튼 / 아래 예배 시간 상자 : 제목 붙인 카드
+   ===================================================================== */
+@media (max-width: 760px) {
+  html.ty .mnav.open > div {
+    padding-block: 12px 28px;
+  }
+  html.ty .mnav .mgrp {
+    padding: 18px 0 20px !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  }
+  html.ty .mnav .mgrp a.mtop {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0 14px !important;
+    border: 0 !important;
+    font-size: 21px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.035em;
+    color: #fff;
+  }
+  html.ty .mnav .mgrp a.mtop::after {
+    content: "→";
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.07);
+    font-size: 15px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.7);
+  }
+  html.ty .mnav .mgrp a.mtop.on {
+    color: #7fe3d5;
+    padding-left: 14px !important;
+  }
+  html.ty .mnav .mgrp a.mtop.on::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 11px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #4fd1b5;
+    box-shadow: 0 0 0 4px rgba(79, 209, 181, 0.18);
+  }
+  html.ty .mnav .mgrp a.mtop.on::after {
+    background: rgba(79, 209, 181, 0.16);
+    color: #7fe3d5;
+  }
+  html.ty .mnav .msub {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px !important;
+  }
+  html.ty .mnav .msub a {
+    display: flex !important;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 14px !important;
+    border: 1px solid rgba(255, 255, 255, 0.07) !important;
+    border-radius: 12px !important;
+    background: rgba(255, 255, 255, 0.04);
+    font-size: 14.5px !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.02em;
+    color: rgba(255, 255, 255, 0.82) !important;
+    white-space: nowrap;
+  }
+  html.ty .mnav .msub a::before {
+    content: "";
+    flex: none;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #4fd1b5;
+    opacity: 0.8;
+  }
+  html.ty .mnav .msub a:active {
+    background: rgba(79, 209, 181, 0.14);
+  }
+  html.ty .mnav a.mcta {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    margin-top: 24px;
+    padding: 0 !important;
+    height: 54px;
+    border-radius: 14px;
+    background: #17856c;
+    font-size: 16.5px !important;
+    font-weight: 700 !important;
+    color: #fff !important;
+  }
+  html.ty .mnav .mquick {
+    position: relative;
+    margin: 16px 0 24px !important;
+    padding: 20px 20px 18px !important;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px !important;
+    background: rgba(255, 255, 255, 0.035) !important;
+    gap: 9px !important;
+    font-size: 14px !important;
+    color: rgba(255, 255, 255, 0.62) !important;
+  }
+  html.ty .mnav .mquick::before {
+    content: "예배 시간 · 오시는 길";
+    margin-bottom: 4px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #7fe3d5;
+  }
+  html.ty .mnav .mquick > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  html.ty .mnav .mquick > div:last-child {
+    display: block;
+    margin-top: 6px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    word-break: keep-all;
+  }
+  html.ty .mnav .mquick b {
+    color: #fff;
+  }
+}
+/* 메뉴 길이를 조금 줄이고, 현재 메뉴 점과 글자 사이 띄움 */
+@media (max-width: 760px) {
+  html.ty .mnav .mgrp {
+    padding: 16px 0 18px !important;
+  }
+  html.ty .mnav .mgrp a.mtop {
+    padding-bottom: 12px !important;
+  }
+  html.ty .mnav .mgrp a.mtop.on {
+    padding-left: 18px !important;
+  }
+  html.ty .mnav .msub a {
+    padding: 11px 14px !important;
+  }
+}
+/* '처음 오셨나요?' 버튼 높이 확보 + 메뉴 맨 아래가 하단 탭 막대에 가리지 않게 */
+@media (max-width: 760px) {
+  html.ty .mnav a.mcta {
+    min-height: 54px !important;
+    border-radius: 14px !important;
+  }
+  html.ty .mnav.open > div {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
