@@ -662,10 +662,6 @@ html.ty #app .ahero .bg > .pimg {
   }
 }
 
-/* 담임목사 사진 — 채도만 아주 조금 낮춤 (1 = 원래 색, 숫자가 작을수록 차분) */
-html.ty #app #pastors .senior .ph.photo img {
-  filter: saturate(0.86);
-}
 
 /* 담임목사 소개 글 줄바꿈 — PC 에서는 src/data/church.ts 의 intro 에 적은 한 줄씩 끊어 보여 줍니다.
    좁은 화면(1240px 이하)에서는 줄을 이어 붙여 화면 너비에 맞게 흐릅니다. */
@@ -1048,5 +1044,38 @@ html.ty #app .senior .sbooks li b {
   .senior .scareer.mo {
     display: block;
     margin-top: 40px;
+  }
+}
+
+/* =====================================================================
+   담임목사 사진 — 큰 네모 대신 위가 둥근 아치 실루엣 (메인 '교회 소개'의 아치 사진과 같은 모양)
+   · 사진 최대 너비 : max-width (PC) / width (900px 이하)
+   · 사진 색 : 원본 그대로 또렷하게 (톤다운 없음 — 차분하게 하려면 img 에 filter: saturate(0.8) 등)
+   ===================================================================== */
+html.ty #app #pastors .senior .zoom.ptrait {
+  position: relative;
+  max-width: 360px;
+  -webkit-mask-image: var(--m-arch);
+  mask-image: var(--m-arch);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  border-radius: 0 !important;
+}
+html.ty #app #pastors .senior .zoom.ptrait .ph {
+  border-radius: 0 !important;
+}
+html.ty #app #pastors .senior .zoom.ptrait .ph.photo img {
+  filter: none;
+}
+/* 사진에 마우스를 올려도 확대하지 않음 (차분하게) */
+html.ty #app #pastors .senior .zoom.ptrait:hover .ph {
+  transform: none;
+}
+@media (max-width: 900px) {
+  html.ty #app #pastors .senior .zoom.ptrait {
+    width: min(72%, 300px);
+    margin-inline: auto;
   }
 }

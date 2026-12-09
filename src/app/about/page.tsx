@@ -37,7 +37,7 @@ export default function AboutPage() {
           <div className="senior">
             {/* 왼쪽: 사진 + 약력 */}
             <div className="scol">
-              <div className="zoom rv" style={{ borderRadius: "var(--r)" }}>
+              <div className="zoom ptrait rv">
                 {/* 담임목사 사진 — 파일은 src/data/photos.ts 의 staff_kimnamguk */}
                 <Portrait name="staff_kimnamguk" alt={`${pastor.name} ${pastor.title}`} />
               </div>
