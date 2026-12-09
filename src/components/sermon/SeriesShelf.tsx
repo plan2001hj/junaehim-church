@@ -78,23 +78,30 @@ const ICONS: Record<string, ReactNode> = {
 /** "2026-09-06" → "2026.09" */
 const ym = (d: string) => d.slice(0, 7).replace("-", ".");
 
-export default function SeriesShelf() {
+/** 카드 바탕색 (sermon.css 의 .ss-card.c1 ~ c7 과 같은 색) — 시리즈 상세 첫 화면의 배경빛에 씁니다 */
+export const SERIES_COLORS = [
+  ["#80592a", "#4f3516"],
+  ["#3f6f34", "#27471f"],
+  ["#1c6170", "#113d48"],
+  ["#29407e", "#19274f"],
+  ["#4a2c7a", "#2c1a4c"],
+  ["#6a2262", "#3c123b"],
+  ["#7a2740", "#481524"],
+];
+
+/** 카드 겉모양 class — 목록과 시리즈 상세 첫 화면이 같은 모양을 쓰도록 */
+export const seriesCardClass = (i: number, count: number) => `ss-card c${(i % 7) + 1}${count ? "" : " soon"}${i === 0 ? " feat" : ""}`;
+
+/** 카드 안쪽 내용 (번호 · 그림 · 영문 · 제목 · 편수 · 기간) */
+export function SeriesCardBody({ se, i }: { se: (typeof seriesList)[number]; i: number }) {
+  const list = seriesMessages(se); // 최신순
+  const count = list.length;
+  const first = count ? ym(list[count - 1].date) : "";
+  const last = count ? ym(list[0].date) : "";
+  // 같은 해면 뒤쪽은 달만: 2024.03 – 05
+  const period = !count ? "설교 등록 예정" : first === last ? first : first.slice(0, 4) === last.slice(0, 4) ? `${first} – ${last.slice(5)}` : `${first} – ${last}`;
   return (
-    <div className="ss-grid">
-      {seriesList.map((se, i) => {
-        const list = seriesMessages(se); // 최신순
-        const count = list.length;
-        const first = count ? ym(list[count - 1].date) : "";
-        const last = count ? ym(list[0].date) : "";
-        // 같은 해면 뒤쪽은 달만: 2024.03 – 05
-        const period = !count ? "설교 등록 예정" : first === last ? first : first.slice(0, 4) === last.slice(0, 4) ? `${first} – ${last.slice(5)}` : `${first} – ${last}`;
-        return (
-          <Link
-            className={`ss-card c${(i % 7) + 1}${count ? "" : " soon"}${i === 0 ? " feat" : ""} rv`}
-            style={{ "--d": `${(i % 4) * 0.06}s` } as CSSProperties}
-            href={`/sermon/series/${se.id}/`}
-            key={se.id}
-          >
+    <>
             <span className="ss-top">
               <span className="ss-no">
                 SERIES {String(i + 1).padStart(2, "0")}
@@ -132,6 +139,25 @@ export default function SeriesShelf() {
               </span>
               <i aria-hidden="true">→</i>
             </span>
+    </>
+  );
+}
+
+/** current : 시리즈 상세 하단에서 쓸 때 지금 보고 있는 시리즈 id ("지금 보는 시리즈" 표시) */
+export default function SeriesShelf({ current }: { current?: string }) {
+  return (
+    <div className="ss-grid">
+      {seriesList.map((se, i) => {
+        const count = seriesMessages(se).length;
+        return (
+          <Link
+            className={`${seriesCardClass(i, count)}${se.id === current ? " cur" : ""} rv`}
+            aria-current={se.id === current ? "page" : undefined}
+            style={{ "--d": `${(i % 4) * 0.06}s` } as CSSProperties}
+            href={`/sermon/series/${se.id}/`}
+            key={se.id}
+          >
+            <SeriesCardBody se={se} i={i} />
           </Link>
         );
       })}

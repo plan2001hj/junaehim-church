@@ -3,9 +3,9 @@ import type { CSSProperties } from "react";
 import { fmtDate, sermonMeta, sermonPhoto, sermons, seriesList, seriesMessages, seriesPeriod, type Series, type Sermon } from "@/data/sermons";
 import { Eyebrow, Mk, MoreLink } from "@/components/common/Heading";
 import { Photo } from "@/components/common/Photo";
-import Carousel from "@/components/common/Carousel";
 import CopyButton from "@/components/common/CopyButton";
-import SeriesCard, { SeriesCover } from "@/components/common/SeriesCard";
+import { SeriesCover } from "@/components/common/SeriesCard";
+import SeriesShelf, { SERIES_COLORS, SeriesCardBody, seriesCardClass } from "@/components/sermon/SeriesShelf";
 import YouTubePlayer from "@/components/common/YouTubePlayer";
 
 /** 현재 위치 (홈 › 주일 설교 › 시리즈 › 설교 제목) */
@@ -38,20 +38,23 @@ function Crumb({ series, sermon }: { series: Series | null; sermon: Sermon | nul
  */
 export default function WatchView({ sermon, series }: { sermon: Sermon | null; series: Series | null }) {
   const queue = series ? seriesMessages(series) : sermons;
-  const others = seriesList.filter((x) => x.id !== series?.id);
+  const seriesIdx = series ? Math.max(0, seriesList.findIndex((x) => x.id === series.id)) : 0;
+  const tint = SERIES_COLORS[seriesIdx % SERIES_COLORS.length];
 
   return (
     <>
       {series && (
         <section className="shero2">
-          <div className="shbg" aria-hidden="true">
-            <SeriesCover series={series} />
-          </div>
+          {/* 배경빛 — 설교 시리즈 카드와 같은 색 */}
+          <div className="shbg shtint" aria-hidden="true" style={{ "--c1": tint[0], "--c2": tint[1] } as CSSProperties} />
           <div className="wrap wide">
             <Crumb series={series} sermon={sermon} />
             <div className="shgrid">
+              {/* 메인 이미지 — 설교 시리즈 목록에서 누른 카드와 같은 모양 (스타일: sermon-watch.css 의 .shcover .ss-card) */}
               <div className="shcover rv">
-                <SeriesCover series={series} />
+                <div className={seriesCardClass(seriesIdx, queue.length)}>
+                  <SeriesCardBody se={series} i={seriesIdx} />
+                </div>
               </div>
               <div className="shinfo rv" style={{ "--d": ".1s" } as CSSProperties}>
                 <span className="kicker">Sermon series</span>
@@ -128,18 +131,17 @@ export default function WatchView({ sermon, series }: { sermon: Sermon | null; s
           {/* 다른 시리즈 */}
           <div className="sec-head" style={{ margin: "72px 0 24px" }}>
             <div>
-              <Eyebrow>More series</Eyebrow>
+              <Eyebrow>Sermon series</Eyebrow>
               <h2 style={{ fontSize: "clamp(24px,3vw,32px)" }}>
-                <Mk>다른 시리즈</Mk>
+                <Mk>설교 시리즈</Mk>
               </h2>
             </div>
             <MoreLink href="/sermon/">주일 설교 홈</MoreLink>
           </div>
-          <Carousel className="pcar scar" trackClassName="spast ctrack" trackId="moreSeries" prevLabel="이전 시리즈" nextLabel="다음 시리즈">
-            {others.map((se) => (
-              <SeriesCard series={se} key={se.id} />
-            ))}
-          </Carousel>
+          {/* 주일 설교 화면의 설교 시리즈와 같은 카드로 7개 모두 — 지금 보는 시리즈에는 표시가 붙습니다 */}
+          <div className="wseries">
+            <SeriesShelf current={series?.id} />
+          </div>
         </div>
       </section>
     </>
