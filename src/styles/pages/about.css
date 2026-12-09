@@ -1526,6 +1526,11 @@ html.ty #app #pastors .pcap {
   html.ty #app #pastors .senior > div:last-child {
     position: relative;
   }
+  /* 사진 아래 '약력' — 위 이름 상자의 왼쪽 끝(9%)에 맞춰 들여쓰기 */
+  html.ty #app #pastors .senior .scareer.pc {
+    margin-left: 9%;
+    margin-right: 18px;
+  }
   /* 이름이 빠진 오른쪽 칸 — 한 줄 소개가 사진 윗부분과 나란히 시작 */
   html.ty #app #pastors .senior .quote {
     margin-top: 8px;
