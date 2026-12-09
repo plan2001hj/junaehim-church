@@ -405,6 +405,16 @@ html.ty #app .hero2 .slides img:nth-child(4) {
   }
 }
 
+/* 메인 배너 2번 사진 — 오른쪽으로 조금 옮김 (PC · 가로 화면, 1번 사진과 같은 방식)
+   translate 의 첫 숫자를 키우면 더 오른쪽으로 갑니다. 왼쪽에 생기는 빈 곳은 부드럽게 사라지게 처리했습니다. */
+@media (min-width: 1100px), (orientation: landscape) {
+  html.ty #app .hero2 .slides img:nth-child(2) {
+    translate: 5% 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%);
+    mask-image: linear-gradient(90deg, transparent, #000 12%);
+  }
+}
+
 /* 메인 배너 두 번째 사진 — 채도를 조금 올림 (saturate : 1 = 원본 색, 원래 0.74) */
 html.ty #app .hero2 .slides img:nth-child(2) {
   filter: saturate(0.9) brightness(0.96);
