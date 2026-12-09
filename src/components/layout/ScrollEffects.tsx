@@ -109,6 +109,7 @@ export default function ScrollEffects() {
       const y = scrollY, h = innerHeight, Z = zoom.current;
       const max = document.documentElement.scrollHeight - h;
       if (progress) progress.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+      hero?.classList.toggle("covered", y > h * 1.1);
       if (reduce) return;
 
       for (const el of inner) {
@@ -155,6 +156,19 @@ export default function ScrollEffects() {
     };
     const refresh = () => requestAnimationFrame(collect);
 
+    /* 계속 바뀌는 슬라이드(메인 첫 화면 · 주일 설교 배경)는 화면 밖에 있으면 멈춤(.offscreen — motion.css)
+       → 스크롤할 때 화면이 깜빡이거나 버벅이는 것을 줄여 줌 */
+    const pauser =
+      "IntersectionObserver" in window
+        ? new IntersectionObserver((entries) =>
+            entries.forEach((e) => e.target.classList.toggle("offscreen", !e.isIntersecting)),
+          )
+        : null;
+    document.querySelectorAll("#app section.sfs").forEach((el) => pauser?.observe(el));
+    /* 메인 첫 화면(.hero2)은 화면에 붙어(sticky) 아래 섹션들이 그 위를 덮고 지나가므로,
+       완전히 덮인 뒤(스크롤이 화면 높이의 1.1배를 넘으면)에는 멈추고 숨김(.covered — motion.css) */
+    const hero = document.querySelector<HTMLElement>("#app .hero2");
+
     const raf = requestAnimationFrame(collect);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
@@ -162,6 +176,7 @@ export default function ScrollEffects() {
     return () => {
       cancelAnimationFrame(raf);
       observer?.disconnect();
+      pauser?.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       window.removeEventListener("site:refresh", refresh);

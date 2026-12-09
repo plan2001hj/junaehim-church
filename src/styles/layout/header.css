@@ -1300,3 +1300,24 @@ html.ty #nav .logo.logo-img .lg-c {
     margin-top: 18px;
   }
 }
+/* =====================================================================
+   스크롤 깜빡임 방지 — 고정된 머리 메뉴 · 핸드폰 아래 탭 막대의 '뒤 흐림(blur)' 끔
+   뒤에서 사진이 계속 바뀌는(슬라이드) 화면 위에서 흐림을 매 순간 다시 계산하느라
+   일부 PC · 핸드폰(특히 윈도 크롬)에서 스크롤할 때 화면이 깜빡였습니다.
+   흐림 대신 배경을 조금 더 진하게 해서 비슷한 느낌을 냅니다.
+   ===================================================================== */
+html.ty .nav.scrolled:not(.open),
+.nav.scrolled {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html.ty .nav.scrolled:not(.open) {
+  background: rgba(12, 14, 19, 0.94) !important;
+}
+@media (max-width: 1099px) {
+  html body .mtab,
+  html body [aria-label="빠른 메뉴"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}

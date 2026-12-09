@@ -351,3 +351,17 @@
     transform: scale(1);
   }
 }
+
+/* 화면 밖에 있는 슬라이드(메인 첫 화면 · 주일 설교 배경)는 움직임을 잠시 멈춤 — 스크롤 부담 줄이기
+   (ScrollEffects.tsx 가 화면 밖이면 .offscreen 을 붙임) */
+.offscreen,
+.offscreen * {
+  animation-play-state: paused !important;
+}/* 메인 첫 화면이 아래 섹션들에 완전히 덮이면 그리지 않음 (보이지 않는 슬라이드를 계속 다시 그리던 것이 깜빡임 원인) */
+.hero2.covered {
+  visibility: hidden;
+}
+.hero2.covered,
+.hero2.covered * {
+  animation-play-state: paused !important;
+}
