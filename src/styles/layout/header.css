@@ -1024,3 +1024,108 @@ html.ty #nav .logo.logo-img .lg-c {
     padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
   }
 }
+
+/* =====================================================================
+   핸드폰(760px 이하) 햄버거 메뉴 — 스크롤 없이 한 화면에 들어오도록 촘촘하게 (위 규칙들을 덮어씀)
+   · 작은 메뉴 : 두 칸 상자 → 한 줄 칩(글자 크기 13.5px)
+   · 아래 예배 시간 : 세 칸 한 줄(주일 1부 · 주일 2부 · 수요일), 주소 줄은 숨김(하단 '오시는 길' 탭에 있음)
+   ===================================================================== */
+.mquick .mq-d {
+  display: none;
+}
+@media (max-width: 760px) {
+  html.ty .mnav.open > div {
+    padding-block: 4px calc(84px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  html.ty .mnav .mgrp {
+    padding: 13px 0 14px !important;
+  }
+  html.ty .mnav .mgrp a.mtop {
+    padding-bottom: 9px !important;
+    font-size: 19px !important;
+  }
+  html.ty .mnav .mgrp a.mtop::after {
+    width: 26px;
+    height: 26px;
+    font-size: 13px;
+  }
+  html.ty .mnav .mgrp a.mtop.on::before {
+    top: 9px;
+  }
+  html.ty .mnav .msub {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 6px !important;
+  }
+  html.ty .mnav .msub a {
+    gap: 6px;
+    padding: 7px 11px !important;
+    border-radius: 999px !important;
+    font-size: 13.5px !important;
+  }
+  html.ty .mnav .msub a::before {
+    width: 4px;
+    height: 4px;
+  }
+  html.ty .mnav a.mcta {
+    min-height: 48px !important;
+    height: 48px;
+    margin-top: 16px;
+    border-radius: 12px !important;
+    font-size: 15.5px !important;
+  }
+  html.ty .mnav .mquick {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 !important;
+    margin: 10px 0 0 !important;
+    padding: 0 !important;
+    overflow: hidden;
+  }
+  html.ty .mnav .mquick::before {
+    display: none;
+  }
+  html.ty .mnav .mquick > div {
+    display: grid !important;
+    justify-items: center;
+    gap: 2px;
+    padding: 11px 4px;
+    font-size: 12px !important;
+  }
+  html.ty .mnav .mquick > div + div {
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  html.ty .mnav .mquick > div:last-child {
+    display: none !important;
+  }
+  html.ty .mnav .mquick .mq-n {
+    display: none;
+  }
+  html.ty .mnav .mquick .mq-d {
+    display: block;
+    color: rgba(255, 255, 255, 0.55);
+  }
+  html.ty .mnav .mquick b {
+    font-size: 14.5px;
+    color: #fff;
+  }
+}
+/* 핸드폰: 작은 메뉴 칩을 한 줄에 다 들어오게 조금 더 작게(점 없이) · 아래 예배 시간 상자는 숨김
+   (예배 시간 · 오시는 길은 화면 맨 아래 탭 막대에 늘 보이므로) */
+@media (max-width: 760px) {
+  html.ty .mnav .msub {
+    gap: 5px !important;
+  }
+  html.ty .mnav .msub a {
+    padding: 7px 10px !important;
+    font-size: 13px !important;
+  }
+  html.ty .mnav .msub a::before {
+    display: none;
+  }
+  html.ty .mnav .mquick {
+    display: none !important;
+  }
+  html.ty .mnav a.mcta {
+    margin-top: 18px;
+  }
+}

@@ -178,7 +178,8 @@ export default function Header() {
           <div className="mquick">
             {services.slice(0, 3).map((s) => (
               <div key={s.name}>
-                {s.name} <b>{s.time}</b>
+                <span className="mq-n">{s.name}</span>
+                <span className="mq-d">{s.day}</span> <b>{s.time}</b>
               </div>
             ))}
             <div>{contact.address}</div>
