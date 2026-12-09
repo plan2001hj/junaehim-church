@@ -1357,6 +1357,35 @@ html.ty #app #pastors .pcap {
   }
 }
 
+/* PC(701px 이상) — 담임목사 사진도 핸드폰처럼 위가 둥근 아치 모양 (선 액자 없음, 아래쪽은 배경색으로 살짝 스며듦)
+   · 이름은 PC 에서는 오른쪽 칸에 그대로 */
+@media (min-width: 701px) {
+  html.ty #app #pastors .senior .zoom.ptrait {
+    -webkit-mask-image: var(--m-arch);
+    mask-image: var(--m-arch);
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    border-radius: 0 !important;
+  }
+  html.ty #app #pastors .senior .zoom.ptrait::before {
+    display: none;
+  }
+  html.ty #app #pastors .senior .zoom.ptrait .ph {
+    border-radius: 0 !important;
+  }
+  html.ty #app #pastors .senior .zoom.ptrait::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 30%;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(to bottom, rgba(23, 20, 17, 0), rgba(23, 20, 17, 0.55));
+  }
+}
+
 /* 핸드폰(700px 이하) — 담임목사 이름 상자 다듬기 (위 .pcap 블록을 덮어씀)
    · 이름 '김남국' 크게 + '담임목사' 작게 같은 줄 / 영문 이름은 가는 선 아래
    · 상자 왼쪽 위 민트 막대 · 사진 아래쪽은 배경색으로 살짝 스며들게
@@ -1420,6 +1449,86 @@ html.ty #app #pastors .pcap {
     font-size: 13px;
     letter-spacing: 0.03em;
     color: rgba(255, 255, 255, 0.58);
+  }
+}
+
+/* PC(701px 이상) — 이름 상자(Senior pastor · 김남국 담임목사 · 영문 이름)도 핸드폰처럼 사진 아래에 겹쳐 놓음
+   · 오른쪽 칸 위의 같은 이름 묶음은 화면에서만 숨김 (화면 읽기 프로그램에는 그대로)
+   · 겹침 정도 : margin 의 -90px / 왼쪽 띄움 : 9% / 오른쪽 띄움 : 18px */
+@media (min-width: 701px) {
+  html.ty #app #pastors .pcap {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: 0;
+    margin: -90px 18px 0 9%;
+    padding: 26px 26px 22px 28px;
+    background: rgba(26, 23, 20, 0.94);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-radius: 4px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 30px 50px -30px rgba(0, 0, 0, 0.9);
+  }
+  html.ty #app #pastors .pcap::before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: -1px;
+    width: 56px;
+    height: 3px;
+    background: linear-gradient(90deg, #4fd1b5, #2e8f9c);
+  }
+  html.ty #app #pastors .pcap .eyebrow {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #7fe3d5;
+  }
+  html.ty #app #pastors .pcap b {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    margin-top: 14px;
+    font-size: 44px;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+    color: #fff;
+  }
+  html.ty #app #pastors .pcap b em {
+    font-style: normal;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #7fe3d5;
+  }
+  html.ty #app #pastors .pcap small {
+    display: block;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 13px;
+    letter-spacing: 0.03em;
+    color: rgba(255, 255, 255, 0.58);
+  }
+  html.ty #app #pastors .senior > div:last-child > :is(.eyebrow, h2, .en) {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    margin: 0 !important;
+  }
+  html.ty #app #pastors .senior > div:last-child {
+    position: relative;
+  }
+  /* 이름이 빠진 오른쪽 칸 — 한 줄 소개가 사진 윗부분과 나란히 시작 */
+  html.ty #app #pastors .senior .quote {
+    margin-top: 8px;
   }
 }
 
