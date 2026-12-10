@@ -11,8 +11,8 @@ import { site } from "@/data/site";
 const SLIDES: { desktop: PhotoName; mobile?: PhotoName }[] = [
   { desktop: "mb5" },
   { desktop: "mb1" },
-  { desktop: "hb4", mobile: "hb4_m" },
   { desktop: "mb2" },
+  { desktop: "hb4", mobile: "hb4_m" },
 ];
 
 /** "쉼과 여유, 따뜻함과 꿈이 있는 교회" → 세 줄로 나누기 */
