@@ -58,7 +58,7 @@ function LocationItem({ icon, label, value, selectable, pending, href }: { icon:
 export default function WorshipPage() {
   return (
     <>
-      <VisualHero className="whero" photo="hb4" label="Worship" line1="함께 드리는" line2="예배" desc="처음 오셔도 편하게 함께해요." scrollCue />
+      <VisualHero className="whero" photo="p002" label="Worship" line1="함께 드리는" line2="예배" desc="처음 오셔도 편하게 함께해요." scrollCue />
 
       {/* 예배 시간 */}
       <section className="sec" id="gather">

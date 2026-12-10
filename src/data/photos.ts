@@ -87,6 +87,7 @@ export const photos = {
   join_comm: dir + "photo_join_comm3.jpg",
   join_comm1: dir + "photo_join_comm.jpg",
   piano: dir + "photo_piano.jpg",
+  p002: dir + "photo_002.png",
   join_svc: dir + "photo_join_svc.jpg",
 
   // 행사 대표 사진
