@@ -10,9 +10,9 @@ import { site } from "@/data/site";
 /** 배너 사진 순서. 세로 화면(휴대폰)에서는 mobile 사진이 있으면 그것을 씁니다. */
 const SLIDES: { desktop: PhotoName; mobile?: PhotoName }[] = [
   { desktop: "mb5" },
-  { desktop: "mb1" },
-  { desktop: "mb2" },
   { desktop: "p002" },
+  { desktop: "mb2" },
+  { desktop: "mb1" },
   { desktop: "hb4", mobile: "hb4_m" },
 ];
 
@@ -47,7 +47,7 @@ export default function HomeHero() {
         </div>
       </div>
       <div className="shade" aria-hidden="true" />
-      {/* 두 번째 사진이 보일 때만 위·아래를 더 어둡게 덮는 막 — hero.css 의 .shade-s2 */}
+      {/* photo_ma-ba-01(4번째) 사진이 보일 때만 위·아래를 더 어둡게 덮는 막 — hero.css 의 .shade-s2 */}
       <div className="shade-s2" aria-hidden="true" />
 
       <div className="wrap hero2-in" data-fade="">
