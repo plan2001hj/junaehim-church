@@ -330,7 +330,7 @@ html.ty #app .hero2 .slides img:nth-child(3) {
   html.ty #app .hero2 .slides img:nth-child(3) {
     /* 사진을 약간 작게 보이게 — 높이를 줄이면 사진이 덜 확대됩니다 */
     height: 90%;
-    object-position: 80% 35% !important;
+    object-position: 65% 35% !important;
   }
 }
 @media (max-width: 1099px) and (orientation: portrait) {
@@ -345,8 +345,9 @@ html.ty #app .hero2 .slides img:nth-child(3) {
 }
 @media (min-width: 1100px), (orientation: landscape) {
   html.ty #app .hero2 .slides img:nth-child(5) {
-    object-position: 50% 75% !important;
-    translate: 9% 0;
+    /* 사진을 위로 올림 — translate 의 둘째 숫자가 작을수록(더 큰 음수) 더 위로 */
+    object-position: 50% 100% !important;
+    translate: 9% -8%;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%);
     mask-image: linear-gradient(90deg, transparent, #000 14%);
   }
@@ -358,6 +359,12 @@ html.ty #app .hero2 .slides img:nth-child(3) {
   }
 }
 
+/* 메인 배너 4번 사진(찬양팀 photo_002) — PC · 가로 화면에서 왼쪽으로 조금 옮김 (첫 숫자가 클수록 사진이 왼쪽으로) */
+@media (min-width: 1100px), (orientation: landscape) {
+  html.ty #app .hero2 .slides img:nth-child(4) {
+    object-position: 65% 50% !important;
+  }
+}
 /* 메인 배너 4번 사진(찬양팀 photo_002) — 휴대폰에서는 가운데 기타 든 사람과 오른편 한 사람이 보이게 */
 @media (max-width: 1099px) and (orientation: portrait) {
   html.ty #app .hero2 .slides img:nth-child(4) {
