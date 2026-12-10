@@ -658,7 +658,7 @@ html.ty #app .ahero .bg > .pimg {
 }
 @media (max-width: 900px) {
   html.ty #app .ahero .bg > .pimg {
-    object-position: 82% 50% !important;
+    object-position: 75% 50% !important;
   }
 }
 
