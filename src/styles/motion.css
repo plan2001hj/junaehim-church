@@ -74,18 +74,19 @@
   }
 }
 
+/* 메인 배너 사진 5장 × 6초 = 30초 주기 — 3.2% 에 다 나타나고 20% → 24% 에 사라짐 */
 @keyframes slideFade {
   0% {
     opacity: 0;
     transform: scale(1.1);
   }
-  4% {
+  3.2% {
     opacity: 1;
   }
-  25% {
+  20% {
     opacity: 1;
   }
-  30% {
+  24% {
     opacity: 0;
     transform: scale(1);
   }

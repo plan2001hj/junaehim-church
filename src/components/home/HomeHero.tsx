@@ -5,13 +5,14 @@ import { useEffect, useState, type CSSProperties } from "react";
 import { photos, type PhotoName } from "@/data/photos";
 import { site } from "@/data/site";
 
-/* 메인 배너 — 사진 4장이 6초씩 번갈아 나옵니다. 스타일: src/styles/pages/home/hero.css */
+/* 메인 배너 — 사진 5장이 6초씩 번갈아 나옵니다. 스타일: src/styles/pages/home/hero.css */
 
 /** 배너 사진 순서. 세로 화면(휴대폰)에서는 mobile 사진이 있으면 그것을 씁니다. */
 const SLIDES: { desktop: PhotoName; mobile?: PhotoName }[] = [
   { desktop: "mb5" },
   { desktop: "mb1" },
   { desktop: "mb2" },
+  { desktop: "p002" },
   { desktop: "hb4", mobile: "hb4_m" },
 ];
 
@@ -39,7 +40,7 @@ export default function HomeHero() {
   return (
     <section className="hero2 fs">
       <div className="bg" data-plx=".25" aria-hidden="true">
-        <div className="slides s4">
+        <div className="slides s5">
           {SLIDES.map((s, i) => (
             <img key={s.desktop} src={photos[(portrait && s.mobile) || s.desktop]} alt="" style={{ "--i": i } as CSSProperties} />
           ))}
