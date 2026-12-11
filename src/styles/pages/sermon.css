@@ -2284,3 +2284,25 @@ html.ty #app .svhero h1.svtitle em {
     object-position: 40% 50% !important;
   }
 }
+
+/* =====================================================================
+   주일 설교 맨 위 배너 — 제목 · 글 위치를 다른 페이지(교회 소개 · 예배 안내) 배너와 비슷하게
+   다른 페이지는 버튼이 없어 글 묶음이 화면 아래쪽에 놓이는데, 여기는 버튼 줄 때문에 위로 올라가 있었음
+   → 아래 여백을 줄여 글 묶음 전체를 아래로 내림 (영문 머리말 · 제목 위치가 다른 페이지와 거의 같아짐)
+   · 아래 여백 : .wrap 의 padding-bottom (PC 48px · 핸드폰 92px) / 버튼 위 간격 : .acts 의 margin-top
+   ===================================================================== */
+html.ty body #app .svhero > .wrap {
+  padding-bottom: 48px !important;
+}
+html.ty body #app .svhero .acts {
+  margin-top: 0;
+}
+@media (max-width: 700px) {
+  html.ty body #app .svhero > .wrap {
+    /* 하단 탭 막대(약 68px)에 버튼이 가리지 않게 */
+    padding-bottom: 92px !important;
+  }
+  html.ty body #app .svhero h1.svtitle {
+    font-size: 40px !important;
+  }
+}
