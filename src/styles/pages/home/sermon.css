@@ -519,3 +519,14 @@ html.ty #app .sfs .bg > img:nth-child(2) {
     -webkit-mask-image: linear-gradient(270deg, transparent, #000 28%);
   }
 }
+
+/* 핸드폰(768px 이하) — 2번째 배경(손 든 여성, 좌우 뒤집어 보임)에서 여성이 화면에 들어오게
+   · 사진은 뒤집기 전 원본 기준으로 잘리므로, 원본에서 여성이 있는 왼쪽(31%)을 잡으면 뒤집혀 오른쪽에 보입니다
+   · 첫 숫자 : 작을수록 여성이 화면 오른쪽 밖으로 밀려남, 클수록 가운데로 / 둘째 숫자 : 클수록 아래쪽 부분
+   · 밝기 : brightness (전 0.62 → 글씨가 읽히는 선에서 조금 밝게) */
+@media (max-width: 768px) {
+  html.ty #app section.sfs .vbg img:nth-child(2) {
+    object-position: 31% 40% !important;
+    filter: brightness(0.74) saturate(0.92);
+  }
+}
