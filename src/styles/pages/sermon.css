@@ -2316,10 +2316,10 @@ html.ty #app .svhero .svcross {
   display: block;
   position: absolute;
   z-index: 1;
-  left: 29%;
+  left: 38%;
   top: 30%;
-  width: 440px;
-  height: 475px;
+  width: 380px;
+  height: 410px;
   transform: translate(-50%, -50%);
   pointer-events: none;
   background:
@@ -2328,7 +2328,8 @@ html.ty #app .svhero .svcross {
     radial-gradient(closest-side, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.25) 40%, rgba(255, 255, 255, 0)) center 38%/100% 10px
       no-repeat,
     radial-gradient(closest-side, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0)) center 38%/120px 120px no-repeat;
-  filter: blur(1.5px);
+  /* 연하기 : brightness (작을수록 연함) — 밝기 숨쉬기는 crossPulse 가 opacity 로 함 */
+  filter: blur(1.5px) brightness(0.7);
   mix-blend-mode: screen;
   opacity: 0.85;
   animation: crossPulse 6s ease-in-out infinite;
@@ -2340,5 +2341,6 @@ html.ty #app .svhero .svcross {
     top: 29%;
     width: 300px;
     height: 340px;
+    filter: blur(1.5px);
   }
 }
