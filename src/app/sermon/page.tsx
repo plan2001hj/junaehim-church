@@ -26,6 +26,8 @@ export default function SermonPage() {
           ))}
         </div>
         <div className="shade" aria-hidden="true" />
+        {/* 핸드폰에서만 보이는 빛 십자가 — 메인 배너와 같은 모양 (스타일: sermon.css 의 .svcross) */}
+        <div className="svcross" aria-hidden="true" />
         <div className="wrap" data-fade="">
           <div className="slogan">Latest · {fmtDate(latest.date)}</div>
           {/* 설교 제목을 두 줄로 — 낱말 수의 절반에서 나누고, 둘째 줄은 다른 페이지 제목처럼 강조색(em) */}
