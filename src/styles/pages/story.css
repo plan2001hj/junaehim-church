@@ -1534,3 +1534,10 @@ html.ty #app .sfeat:hover .sfeat-go i {
     padding-top: 36px;
   }
 }
+
+/* PC — 첫 화면 배너 바로 아래 탭 메뉴를 약간 위로 (위 여백 약 100px → 약 65px, 1440px 화면 기준) */
+@media (min-width: 701px) {
+  html.ty #app .storyx {
+    padding-top: clamp(48px, 4.5vw, 80px);
+  }
+}
