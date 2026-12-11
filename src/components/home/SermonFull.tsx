@@ -10,8 +10,8 @@ import LiveBadge from "@/components/common/LiveBadge";
 
 /* 메인 · 주일 설교 (화면 가득 배경 + 지난 설교 슬라이드) — 스타일: src/styles/pages/home/sermon.css */
 
-/** 배경 사진 (번갈아 나옴) — 2번은 photo_ma-ba-05.jpg 를 좌우로 뒤집은 사본(photo_ma-ba-05_flip.jpg) */
-const BACKGROUNDS = [photos.worship_hero3, photos.mb5_flip];
+/** 배경 사진 (번갈아 나옴) — 2번은 photo_ma-ba-05.jpg (메인 배너 1번과 같은 사진, 뒤집지 않은 원본) */
+const BACKGROUNDS = [photos.worship_hero3, photos.mb5];
 
 export default function SermonFull() {
   const latest = sermons[0];
