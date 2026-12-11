@@ -499,7 +499,7 @@ html.ty #app .hero2 .slides img:nth-child(4) {
 .hero2 .slides video:first-child {
   opacity: 1;
   /* 1번 영상 PC 위치 (첫 숫자가 작을수록 영상이 오른쪽으로, 클수록 왼쪽으로) */
-  object-position: 35% 45%;
+  object-position: 45% 45%;
 }
 /* 핸드폰(세로 화면) — 손을 든 여성이 보이게 */
 @media (max-width: 1099px) and (orientation: portrait) {
