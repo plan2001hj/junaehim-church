@@ -15,5 +15,5 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 export default async function SeriesPage({ params }: { params: Promise<{ id: string }> }) {
   const series = findSeries((await params).id);
   if (!series) notFound();
-  return <WatchView sermon={seriesMessages(series)[0] ?? null} series={series} />;
+  return <WatchView sermon={seriesMessages(series)[0] ?? null} series={series} seriesPage />;
 }

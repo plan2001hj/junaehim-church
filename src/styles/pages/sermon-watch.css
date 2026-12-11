@@ -250,3 +250,189 @@ html.ty .shero2 h1 {
   font-weight: 800 !important;
   letter-spacing: -0.03em !important;
 }
+
+/* =====================================================================
+   설교 시리즈 상세 · 설교 상세 — 주일 설교 페이지와 같은 폭 · 같은 모양으로 정리
+   · 폭 : 모든 칸이 .wrap (1240px) 로 같은 선에 맞춤
+   · 영상 + 재생목록 : 주일 설교 '최신 설교'(.swhero) 모양을 그대로 씀
+   · 아래 '설교 시리즈' : 주일 설교 페이지의 같은 칸과 같은 제목 크기
+   ===================================================================== */
+html.ty #app .shero2 {
+  padding-block: 104px 64px;
+}
+html.ty #app .shero2 .crumb {
+  margin-bottom: 0;
+  font-size: 13.5px;
+}
+html.ty #app .shero2 .crumb a {
+  color: rgba(255, 255, 255, 0.72);
+}
+html.ty #app .shero2 .crumb b {
+  color: #fff;
+}
+html.ty #app .shgrid {
+  max-width: none;
+  margin-top: 32px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+}
+html.ty #app .shinfo {
+  gap: 0;
+}
+html.ty #app .shinfo h1 {
+  margin-top: 14px;
+  font-size: clamp(38px, calc(4.2vw / var(--z)), 56px) !important;
+  line-height: 1.15;
+  word-break: keep-all;
+}
+html.ty #app .shinfo .desc {
+  margin-top: 18px;
+  font-size: 17px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.85);
+  word-break: keep-all;
+}
+html.ty #app .shinfo .desc.tbd {
+  color: rgba(255, 255, 255, 0.5);
+}
+/* 설교 수 · 기간 — 얇은 선으로 나눈 두 칸 */
+.shstats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin: 28px 0 0;
+  padding: 18px 0;
+  border-block: 1px solid rgba(255, 255, 255, 0.14);
+  width: 100%;
+}
+.shstats > div {
+  display: grid;
+  gap: 6px;
+  padding-right: 28px;
+  margin-right: 28px;
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+}
+.shstats > div:last-child {
+  border-right: 0;
+  margin-right: 0;
+  padding-right: 0;
+}
+.shstats dt {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgba(127, 227, 213, 0.9);
+}
+.shstats dd {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.shstats dd b {
+  font-size: 22px;
+  font-weight: 800;
+  margin-right: 2px;
+}
+.shacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+.shacts .hi2-play {
+  text-decoration: none;
+}
+html.ty #app .shcover .ss-card {
+  min-height: 360px;
+}
+
+/* 영상 + 재생목록 칸 — 위 시리즈 배너와 이어지게 위 여백을 줄이고 바탕을 단색으로 */
+html.ty #app .swhero.watchx.has-sh {
+  padding-top: 40px;
+  padding-bottom: 24px;
+  background: var(--bg);
+}
+html.ty #app .swhero.watchx:not(.has-sh) {
+  padding-bottom: 24px;
+}
+html.ty #app .swhero.watchx .crumb {
+  margin-bottom: 20px;
+}
+#watch {
+  scroll-margin-top: 80px;
+}
+/* 영상 칸 — 카드 위쪽에 16:9 로 꽉 차게 */
+html.ty #app .swhero.watchx .swmain > .yt {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin: 0;
+}
+/* 공유하기 버튼 — 테두리만 있는 버튼 (설교 재생 버튼과 같은 크기) */
+html.ty #app .hi2-play.hi2-share {
+  padding: 0 22px;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+html.ty #app .hi2-play.hi2-share:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+/* 재생목록 링크 — 밑줄 없이 */
+html.ty #app .swhero.watchx .wqi,
+html.ty #app .swhero.watchx .hqmore {
+  text-decoration: none;
+}
+html.ty #app .swhero.watchx .hqmore {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* 아래 '설교 시리즈' 칸 — 주일 설교 페이지와 같은 위아래 여백 */
+html.ty #app .wseries-sec {
+  padding-top: clamp(56px, 6vw, 96px);
+}
+
+@media (max-width: 900px) {
+  html.ty #app .shgrid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+@media (max-width: 700px) {
+  html.ty #app .shero2 {
+    padding-block: 88px 40px;
+  }
+  html.ty #app .shgrid {
+    margin-top: 22px;
+  }
+  html.ty #app .shcover .ss-card {
+    min-height: 230px;
+  }
+  html.ty #app .shinfo h1 {
+    font-size: 36px !important;
+  }
+  html.ty #app .shinfo .desc {
+    font-size: 15.5px;
+  }
+  .shstats {
+    margin-top: 22px;
+  }
+  .shacts > * {
+    flex: 1 1 0;
+    justify-content: center;
+  }
+  html.ty #app .swhero.watchx {
+    padding-top: 56px !important;
+  }
+  html.ty #app .swhero.watchx:not(.has-sh) {
+    padding-top: 88px !important;
+  }
+  html.ty #app .swhero.watchx .swhead {
+    margin-bottom: 52px !important;
+  }
+}
