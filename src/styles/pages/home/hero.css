@@ -572,36 +572,3 @@ html.ty #app .hero2 .slides video:nth-child(3) {
     mask-image: linear-gradient(transparent, #000 8%, #000 80%, transparent);
   }
 }
-
-/* 메인 배너 4번 — 영상(ma_ba04.mp4, 테이블에 둘러앉은 소그룹)
-   · PC : 웃고 있는 안경 쓴 여성·남성이 글씨 오른쪽에 보이게
-   · 핸드폰 : 가운데 안경 쓴 여성이 보이게 (첫 숫자가 클수록 영상의 오른쪽이 보임) */
-html.ty #app .hero2 .slides video:nth-child(4) {
-  object-position: 50% 40%;
-}
-@media (max-width: 1099px) and (orientation: portrait) {
-  html.ty #app .hero2 .slides video:nth-child(4) {
-    object-position: 23% 50%;
-    /* 핸드폰 — 약간 작게 (height 가 작을수록 작게), 위아래는 배경으로 부드럽게 흐려지게 */
-    top: 3%; /* 작을수록 위로 */
-    height: 78%;
-    -webkit-mask-image: linear-gradient(transparent, #000 8%, #000 88%, transparent);
-    mask-image: linear-gradient(transparent, #000 8%, #000 88%, transparent);
-  }
-}
-
-/* 메인 배너 5번 — 영상(ma_ba05.mp4, 손을 들고 찬양하는 회중, 세로 영상)
-   · PC : 찬양하는 얼굴들이 보이게 위아래 위치를 맞춤 */
-html.ty #app .hero2 .slides video:nth-child(5) {
-  object-position: 50% 74%;
-}
-@media (max-width: 1099px) and (orientation: portrait) {
-  html.ty #app .hero2 .slides video:nth-child(5) {
-    /* 세로 영상이라 화면보다 길게 늘어나 얼굴이 아래로 잘리던 것 — 높이를 화면 정도로 줄여 찬양하는 얼굴들이 보이게 */
-    object-position: 66% 50%;
-    top: -7%; /* 위로 올림 — 음수가 클수록 더 위로 */
-    height: 78%;
-    -webkit-mask-image: linear-gradient(#000 85%, transparent);
-    mask-image: linear-gradient(#000 85%, transparent);
-  }
-}
