@@ -2308,33 +2308,37 @@ html.ty body #app .svhero .acts {
 }
 
 /* =====================================================================
-   주일 설교 첫 화면 — 핸드폰(700px 이하)에서 왼쪽 약간 위에 빛 십자가
+   주일 설교 첫 화면 — 왼쪽 약간 위에 빛 십자가 (PC · 핸드폰)
    메인 배너(home/hero.css 의 .hero2 .shade::before)와 같은 모양 · 같은 숨쉬는 움직임
    · 위치 : left(가로) · top(세로) / 크기 : width · height / 밝기 : opacity
    ===================================================================== */
-.svcross {
-  display: none;
+html.ty #app .svhero .svcross {
+  display: block;
+  position: absolute;
+  z-index: 1;
+  left: 29%;
+  top: 30%;
+  width: 440px;
+  height: 475px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  background:
+    radial-gradient(closest-side, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.35) 40%, rgba(255, 255, 255, 0)) center/10px 100%
+      no-repeat,
+    radial-gradient(closest-side, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.25) 40%, rgba(255, 255, 255, 0)) center 38%/100% 10px
+      no-repeat,
+    radial-gradient(closest-side, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0)) center 38%/120px 120px no-repeat;
+  filter: blur(1.5px);
+  mix-blend-mode: screen;
+  opacity: 0.85;
+  animation: crossPulse 6s ease-in-out infinite;
 }
+/* 핸드폰 — 크기 · 위치만 바꿈 */
 @media (max-width: 700px) {
   html.ty #app .svhero .svcross {
-    display: block;
-    position: absolute;
-    z-index: 1;
-    left: 26%;
-    top: 24%;
+    left: 32%;
+    top: 29%;
     width: 300px;
     height: 340px;
-    transform: translate(-50%, -50%);
-    pointer-events: none;
-    background:
-      radial-gradient(closest-side, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.35) 40%, rgba(255, 255, 255, 0)) center/10px 100%
-        no-repeat,
-      radial-gradient(closest-side, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.25) 40%, rgba(255, 255, 255, 0)) center 38%/100% 10px
-        no-repeat,
-      radial-gradient(closest-side, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0)) center 38%/120px 120px no-repeat;
-    filter: blur(1.5px);
-    mix-blend-mode: screen;
-    opacity: 0.85;
-    animation: crossPulse 6s ease-in-out infinite;
   }
 }
