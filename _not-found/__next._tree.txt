@@ -1,8 +1,8 @@
-:HL["/junaehim-church/_next/static/chunks/0hvvwaeijbdfq.css","style"]
+:HL["/junaehim-church/_next/static/chunks/0rg2awr2jfepu.css","style"]
 :HL["/junaehim-church/_next/static/chunks/0xgt51i_nltcv.css","style"]
 :HL["/junaehim-church/_next/static/chunks/1usd_2j-j5rzq.css","style"]
 :HL["https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&display=swap","style"]
 :HL["/junaehim-church/images/logo_white.svg","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":64,"c":"$Q2"}]]
-0:{"b":"LnbCo88j_tcZ_hPE-5ues","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"AhgT-PtiU2CO20aORH7Eu","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
