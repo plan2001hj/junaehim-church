@@ -36,7 +36,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&display=swap" />
       </head>
-      <body>
+      {/* 브라우저 확장 프로그램이 body 에 속성(예: ap-style)을 붙여도 hydration 오류가 나지 않게 — body 태그 자체의 속성 차이만 무시 */}
+      <body suppressHydrationWarning>
         <Header />
         <ScrollEffects />
         <main id="app">{children}</main>
