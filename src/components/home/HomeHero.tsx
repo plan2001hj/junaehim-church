@@ -16,8 +16,10 @@ const SLIDES: { desktop: PhotoName; mobile?: PhotoName; video?: string }[] = [
   /* 3번째: 영상 ma_ba03.mp4 (그림 그리는 아이들) — 준비 전에는 photo_ma-ba-02 사진 */
   { desktop: "mb2", video: asset("/images/site/ma_ba03.mp4") },
   /* 4번째: photo_min_hero (PC · 휴대폰 모두) */
-  { desktop: "min_hero" },
-  { desktop: "hb4", mobile: "hb4_m" },
+  /* 4번째: 영상 ma_ba04.mp4 (테이블 소그룹 모임) — 준비 전에는 min_hero 사진 */
+  { desktop: "min_hero", video: asset("/images/site/ma_ba04.mp4") },
+  /* 5번째: 영상 ma_ba05.mp4 (회중 찬양) — 준비 전에는 hb4 사진 */
+  { desktop: "hb4", mobile: "hb4_m", video: asset("/images/site/ma_ba05.mp4") },
 ];
 
 /** "쉼과 여유, 따뜻함과 꿈이 있는 교회" → 세 줄로 나누기 */
