@@ -512,6 +512,11 @@ html.ty #app .hero2 .slides img:nth-child(4) {
   }
   html.ty #app .hero2 .slides video:first-child {
     object-position: 37% 50%;
+    /* 핸드폰 — 약간 작게 (height 가 작을수록 작게), 위아래는 배경으로 부드럽게 흐려지게 */
+    top: 5%;
+    height: 86%;
+    -webkit-mask-image: linear-gradient(transparent, #000 8%, #000 88%, transparent);
+    mask-image: linear-gradient(transparent, #000 8%, #000 88%, transparent);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -526,9 +531,17 @@ html.ty #app .hero2 .slides img:nth-child(4) {
 html.ty #app .hero2 .slides video:nth-child(2) {
   object-position: 70% 50%;
 }
+/* PC — 영상 끝까지 옮겨도 부족해서, 살짝 키운 뒤(scale) 왼쪽으로 밀어 줌 (translate 첫 숫자가 더 작을수록 더 왼쪽) */
+@media (min-width: 1100px), (orientation: landscape) {
+  html.ty #app .hero2 .slides video:nth-child(2) {
+    object-position: 100% 50%;
+    scale: 1.08;
+    translate: -4% 0;
+  }
+}
 @media (max-width: 1099px) and (orientation: portrait) {
   html.ty #app .hero2 .slides video:nth-child(2) {
-    object-position: 78% 50%;
+    object-position: 70% 50%;
   }
 }
 
@@ -536,12 +549,16 @@ html.ty #app .hero2 .slides video:nth-child(2) {
    · 핸드폰 : 알록달록한 그림 벽과 남자아이 얼굴이 함께 보이게 (첫 숫자가 클수록 영상의 오른쪽이 보임) */
 html.ty #app .hero2 .slides video:nth-child(3) {
   object-position: 55% 50%;
+  /* 아래로 내림 — top 이 클수록 더 아래로. 위에 생기는 틈은 배경으로 부드럽게 흐려지게 */
+  top: 6%;
+  -webkit-mask-image: linear-gradient(transparent, #000 10%);
+  mask-image: linear-gradient(transparent, #000 10%);
 }
 @media (max-width: 1099px) and (orientation: portrait) {
   html.ty #app .hero2 .slides video:nth-child(3) {
     object-position: 56% 50%;
     /* 영상을 작게 — 높이를 줄여 덜 확대되게 (height 가 작을수록 작게 보임), 위아래는 배경으로 부드럽게 흐려짐 */
-    top: 4%;
+    top: 11%;
     height: 68%;
     -webkit-mask-image: linear-gradient(transparent, #000 8%, #000 80%, transparent);
     mask-image: linear-gradient(transparent, #000 8%, #000 80%, transparent);
@@ -556,7 +573,7 @@ html.ty #app .hero2 .slides video:nth-child(4) {
 }
 @media (max-width: 1099px) and (orientation: portrait) {
   html.ty #app .hero2 .slides video:nth-child(4) {
-    object-position: 52% 50%;
+    object-position: 44% 50%;
   }
 }
 
