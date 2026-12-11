@@ -55,6 +55,6 @@ export const homeCommunities: {
   { pos: "j2", mask: "", age: "8–13세", label: "초등부", title: "꽃 · 열매마을", photo: "offering", group: "edu" },
   { pos: "j3", mask: "m-arch", age: "14–19세", label: "청소년부", title: "예썰마을", photo: "comm_readers2", group: "edu" },
   { pos: "j4", mask: "m-brush", age: "20–39세", label: "청년부", title: "청년 1 · 2부", photo: "friends", group: "youth" },
-  { pos: "j5", mask: "m-pebble", age: "40세 이상", label: "싱글", title: "드림공동체", photo: "living2", group: "youth" },
+  { pos: "j5", mask: "m-pebble", age: "40세 이상", label: "싱글", title: "드림공동체", photo: "window", group: "youth" },
   { pos: "j6", mask: "", age: "1–4교구", label: "장년·자치회", title: "장년부 · 자치회", photo: "comm_adult3", group: "adult" },
 ];

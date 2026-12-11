@@ -334,3 +334,14 @@ html.ty #app section.comm2 .c2head h2 .t-serif {
     object-position: 94% 0%;
   }
 }
+
+/* 드림공동체 사진(photo_window.jpg) — 안경 쓴 남성의 얼굴이 보이게
+   · 가로 위치 : object-position 의 첫 숫자 (작을수록 사진의 왼쪽이 보임) — PC(정사각) / 핸드폰(4:5) */
+.j5 .jimg .pimg {
+  object-position: 4% 50%;
+}
+@media (max-width: 1000px) {
+  .j5 .jimg .pimg {
+    object-position: 13% 50%;
+  }
+}
