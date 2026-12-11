@@ -5,7 +5,6 @@ import { useState } from "react";
 import { BOOKS_NEW, BOOKS_OLD, SERMON_TAGS, bookOf, fmtDate, sermonPhoto, sermons, type Sermon } from "@/data/sermons";
 import { Eyebrow, Mk } from "@/components/common/Heading";
 import { Photo } from "@/components/common/Photo";
-import InlinePlayThumb from "@/components/common/InlinePlayThumb";
 import Pager from "@/components/common/Pager";
 
 /* 주일 설교 · 전체 설교 (검색 · 성경 · 기간 · 정렬 · 주제 태그 · 16편씩) — 스타일: src/styles/pages/sermon.css */
@@ -28,15 +27,16 @@ const BookOptions = ({ label, books }: { label: string; books: string[] }) => {
   );
 };
 
-/* 설교 한 줄 — 왼쪽 썸네일(누르면 그 자리에서 재생) + 오른쪽 날짜 · 분류 · 제목 · 본문 · 주제 */
+/* 설교 한 줄 — 왼쪽 썸네일(누르면 상세 페이지로) + 오른쪽 날짜 · 분류 · 제목 · 본문 · 주제 */
 function SermonCell({ sermon, activeTag }: { sermon: Sermon; activeTag: string }) {
   const where = sermon.scripture ?? bookOf(sermon);
   return (
     <div className="scell arow">
-      <InlinePlayThumb sermon={sermon} className="th">
+      {/* 썸네일을 누르면 그 설교의 상세 페이지로 이동 (원래는 그 자리 재생) */}
+      <Link href={`/sermon/${sermon.id}/`} className="th" aria-label={`${sermon.title} 상세 보기`}>
         <Photo name={sermonPhoto(sermon)} />
         <span className="pb" aria-hidden="true" />
-      </InlinePlayThumb>
+      </Link>
       <div className="ar-body">
         <div className="ar-meta">
           <time dateTime={sermon.date}>{fmtDate(sermon.date)}</time>
