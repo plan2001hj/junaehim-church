@@ -513,8 +513,8 @@ html.ty #app .hero2 .slides img:nth-child(4) {
   html.ty #app .hero2 .slides video:first-child {
     object-position: 37% 50%;
     /* 핸드폰 — 약간 작게 (height 가 작을수록 작게), 위아래는 배경으로 부드럽게 흐려지게 */
-    top: 5%;
-    height: 86%;
+    top: 8%;
+    height: 78%;
     -webkit-mask-image: linear-gradient(transparent, #000 8%, #000 88%, transparent);
     mask-image: linear-gradient(transparent, #000 8%, #000 88%, transparent);
   }
@@ -536,12 +536,17 @@ html.ty #app .hero2 .slides video:nth-child(2) {
   html.ty #app .hero2 .slides video:nth-child(2) {
     object-position: 100% 50%;
     scale: 1.08;
-    translate: -4% 0;
+    translate: -1.5% 0;
   }
 }
 @media (max-width: 1099px) and (orientation: portrait) {
   html.ty #app .hero2 .slides video:nth-child(2) {
     object-position: 70% 50%;
+    /* 핸드폰 — 약간 작게 (height 가 작을수록 작게), 위아래는 배경으로 부드럽게 흐려지게 */
+    top: 1%; /* 작을수록 위로 */
+    height: 84%;
+    -webkit-mask-image: linear-gradient(transparent, #000 8%, #000 88%, transparent);
+    mask-image: linear-gradient(transparent, #000 8%, #000 88%, transparent);
   }
 }
 
@@ -573,7 +578,12 @@ html.ty #app .hero2 .slides video:nth-child(4) {
 }
 @media (max-width: 1099px) and (orientation: portrait) {
   html.ty #app .hero2 .slides video:nth-child(4) {
-    object-position: 44% 50%;
+    object-position: 23% 50%;
+    /* 핸드폰 — 약간 작게 (height 가 작을수록 작게), 위아래는 배경으로 부드럽게 흐려지게 */
+    top: 8%;
+    height: 78%;
+    -webkit-mask-image: linear-gradient(transparent, #000 8%, #000 88%, transparent);
+    mask-image: linear-gradient(transparent, #000 8%, #000 88%, transparent);
   }
 }
 
