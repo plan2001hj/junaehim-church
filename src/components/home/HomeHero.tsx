@@ -13,7 +13,8 @@ const SLIDES: { desktop: PhotoName; mobile?: PhotoName; video?: string }[] = [
   { desktop: "mb5", video: asset("/images/site/ma_ba01.mp4") },
   /* 2번째: 영상 ma_ba02.mp4 (찬양팀) — 준비 전에는 photo_002 사진 */
   { desktop: "p002", video: asset("/images/site/ma_ba02.mp4") },
-  { desktop: "mb2" },
+  /* 3번째: 영상 ma_ba03.mp4 (그림 그리는 아이들) — 준비 전에는 photo_ma-ba-02 사진 */
+  { desktop: "mb2", video: asset("/images/site/ma_ba03.mp4") },
   /* 4번째: photo_min_hero (PC · 휴대폰 모두) */
   { desktop: "min_hero" },
   { desktop: "hb4", mobile: "hb4_m" },

@@ -527,3 +527,14 @@ html.ty #app .hero2 .slides video:nth-child(2) {
     object-position: 72% 50%;
   }
 }
+
+/* 메인 배너 3번 — 영상(ma_ba03.mp4, 벽에 그림 그리는 아이들)
+   · 핸드폰 : 알록달록한 그림 벽과 남자아이 얼굴이 함께 보이게 (첫 숫자가 클수록 영상의 오른쪽이 보임) */
+html.ty #app .hero2 .slides video:nth-child(3) {
+  object-position: 55% 50%;
+}
+@media (max-width: 1099px) and (orientation: portrait) {
+  html.ty #app .hero2 .slides video:nth-child(3) {
+    object-position: 56% 50%;
+  }
+}
