@@ -11,7 +11,8 @@ import { site } from "@/data/site";
 const SLIDES: { desktop: PhotoName; mobile?: PhotoName; video?: string }[] = [
   /* 1번째: 영상 ma_ba01.mp4 (6초) — 영상이 준비되기 전과 '움직임 줄이기' 설정에서는 photo_ma-ba-05 사진이 대신 보임 */
   { desktop: "mb5", video: asset("/images/site/ma_ba01.mp4") },
-  { desktop: "p002" },
+  /* 2번째: 영상 ma_ba02.mp4 (찬양팀) — 준비 전에는 photo_002 사진 */
+  { desktop: "p002", video: asset("/images/site/ma_ba02.mp4") },
   { desktop: "mb2" },
   /* 4번째: photo_min_hero (PC · 휴대폰 모두) */
   { desktop: "min_hero" },
@@ -30,18 +31,26 @@ function titleLines(tagline: string) {
 export default function HomeHero() {
   const [portrait, setPortrait] = useState(false);
   const [line1, line2, line3] = titleLines(site.tagline);
-  const video = useRef<HTMLVideoElement>(null);
+  const slidesRef = useRef<HTMLDivElement>(null);
 
-  /* 1번 영상 — 배너가 한 바퀴(30초) 돌아 다시 나올 때마다 처음부터 재생 (slideFade 애니메이션이 새로 시작될 때) */
+  /* 배너 영상 — 자기 차례가 되어 나타날 때마다(slideFade 애니메이션이 새로 시작될 때) 처음부터 재생.
+     첫 바퀴에서 2번 이후 영상은 animationstart 로 시작 */
   useEffect(() => {
-    const v = video.current;
-    if (!v) return;
-    const restart = () => {
+    const vids = [...(slidesRef.current?.querySelectorAll("video") ?? [])];
+    const restart = (e: Event) => {
+      const v = e.currentTarget as HTMLVideoElement;
       v.currentTime = 0;
       v.play().catch(() => {});
     };
-    v.addEventListener("animationiteration", restart);
-    return () => v.removeEventListener("animationiteration", restart);
+    vids.forEach((v) => {
+      v.addEventListener("animationiteration", restart);
+      v.addEventListener("animationstart", restart);
+    });
+    return () =>
+      vids.forEach((v) => {
+        v.removeEventListener("animationiteration", restart);
+        v.removeEventListener("animationstart", restart);
+      });
   }, []);
 
   useEffect(() => {
@@ -55,17 +64,16 @@ export default function HomeHero() {
   return (
     <section className="hero2 fs">
       <div className="bg" data-plx=".25" aria-hidden="true">
-        <div className="slides s5">
+        <div className="slides s5" ref={slidesRef}>
           {SLIDES.map((s, i) =>
             s.video ? (
               <video
                 key={s.desktop}
-                ref={video}
                 className="slide-video"
                 src={s.video}
                 poster={photos[s.desktop]}
                 muted
-                autoPlay
+                autoPlay={i === 0}
                 playsInline
                 preload="auto"
                 style={{ "--i": i } as CSSProperties}

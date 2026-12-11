@@ -498,15 +498,32 @@ html.ty #app .hero2 .slides img:nth-child(4) {
 }
 .hero2 .slides video:first-child {
   opacity: 1;
+  /* 1번 영상 — 오른쪽으로 옮김 (첫 숫자가 작을수록 영상이 오른쪽으로) */
+  object-position: 10% 45%;
 }
 /* 핸드폰(세로 화면) — 손을 든 여성이 보이게 */
 @media (max-width: 1099px) and (orientation: portrait) {
   html.ty #app .hero2 .slides video {
     object-position: 34% 50%;
   }
+  html.ty #app .hero2 .slides video:first-child {
+    object-position: 26% 50%;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero2 .slides video {
     animation: none;
+  }
+}
+
+/* 메인 배너 2번 — 영상(ma_ba02.mp4, 찬양팀)
+   · PC : 왼쪽 글씨와 겹치지 않게 무대 가운데~오른쪽이 보이게
+   · 핸드폰 : 기타 든 사람과 그 오른쪽 사람이 보이게 (첫 숫자가 클수록 영상의 오른쪽이 보임) */
+html.ty #app .hero2 .slides video:nth-child(2) {
+  object-position: 62% 50%;
+}
+@media (max-width: 1099px) and (orientation: portrait) {
+  html.ty #app .hero2 .slides video:nth-child(2) {
+    object-position: 72% 50%;
   }
 }
