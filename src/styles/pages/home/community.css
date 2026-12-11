@@ -327,3 +327,10 @@ html.ty #app section.comm2 .c2head h2 .t-serif {
 .j3 .jimg .pimg {
   object-position: 72% 50%;
 }
+/* 핸드폰 · 태블릿(1000px 이하, 사진이 4:5 세로로 좁아질 때) — 장년·자치회 사진은 맨 오른쪽 남자가 보이게
+   · 가로 위치 : object-position 의 첫 숫자 (클수록 사진의 오른쪽이 보임) */
+@media (max-width: 1000px) {
+  .j6 .jimg .pimg {
+    object-position: 94% 0%;
+  }
+}
