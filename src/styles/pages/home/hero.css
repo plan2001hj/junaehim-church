@@ -507,7 +507,7 @@ html.ty #app .hero2 .slides img:nth-child(4) {
     object-position: 34% 50%;
   }
   html.ty #app .hero2 .slides video:first-child {
-    object-position: 26% 50%;
+    object-position: 32% 50%;
   }
 }
 @media (prefers-reduced-motion: reduce) {
