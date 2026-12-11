@@ -479,3 +479,34 @@ html.ty #app .hero2 .slides img:nth-child(4) {
     mask-composite: intersect;
   }
 }
+
+/* =====================================================================
+   메인 배너 1번 — 영상(ma_ba01.mp4)
+   사진들과 같은 자리 · 같은 등장/사라짐(slideFade)으로 나옵니다. (HomeHero.tsx 의 SLIDES 첫 줄)
+   · 보이는 부분 : object-position (첫 숫자가 작을수록 영상의 왼쪽 — 손을 든 여성 — 이 보임)
+   ===================================================================== */
+.hero2 .slides video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+  opacity: 0;
+  animation: slideFade 30s linear infinite;
+  animation-delay: calc(var(--i) * 6s - 0.01s);
+}
+.hero2 .slides video:first-child {
+  opacity: 1;
+}
+/* 핸드폰(세로 화면) — 손을 든 여성이 보이게 */
+@media (max-width: 1099px) and (orientation: portrait) {
+  html.ty #app .hero2 .slides video {
+    object-position: 34% 50%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero2 .slides video {
+    animation: none;
+  }
+}
