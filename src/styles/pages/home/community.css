@@ -339,9 +339,13 @@ html.ty #app section.comm2 .c2head h2 .t-serif {
    · 가로 위치 : object-position 의 첫 숫자 (작을수록 사진의 왼쪽이 보임) — PC(정사각) / 핸드폰(4:5) */
 .j5 .jimg .pimg {
   object-position: 4% 50%;
+  /* 남성 얼굴을 중심으로 확대 — 확대 정도 : scale / 확대 중심(가로 세로) : transform-origin */
+  scale: 1.6;
+  transform-origin: 48% 39%;
 }
 @media (max-width: 1000px) {
   .j5 .jimg .pimg {
     object-position: 13% 50%;
+    transform-origin: 49% 39%;
   }
 }
