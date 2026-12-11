@@ -174,9 +174,10 @@ html.ty .vhero .slogan {
 .phero.fs::after {
   color: #fff;
 }
+/* 휴대폰 — 다른 페이지 첫 화면처럼 화면 높이만큼 (원래 68svh 라 짧아 보였음) */
 @media (max-width: 900px) {
   .phero.fs {
-    min-height: calc(68svh / var(--z));
+    min-height: calc(100svh / var(--z));
   }
 }
 
