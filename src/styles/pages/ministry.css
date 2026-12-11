@@ -1928,3 +1928,25 @@ html.ty #app #g-youth .ybg svg {
     top: 0;
   }
 }
+/* =====================================================================
+   01 교육부 첫 줄 카드 4개(씨앗·새싹·꽃·열매)
+   · 그림 칸 오른쪽 위의 잘린 동그라미 장식을 모두 없앰
+   · 씨앗~열매 그림을 더 크게 — PC 그림 크기 : svg 의 width · max-width (전 46% · 132px)
+     핸드폰 그림 크기 : svg 의 width (전 76px) / 그림 칸 너비 : grid-template-columns 첫 값 (전 96px)
+   ===================================================================== */
+html.ty #app .gcard.vcard .vart::before {
+  display: none !important;
+}
+html.ty #app .gcard.vcard .vart svg {
+  width: 64%;
+  max-width: 184px;
+}
+@media (max-width: 760px) {
+  html.ty #app .gcard.vcard {
+    grid-template-columns: 108px minmax(0, 1fr);
+  }
+  html.ty #app .gcard.vcard .vart svg {
+    width: 90px;
+    max-width: none;
+  }
+}
