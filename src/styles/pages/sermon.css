@@ -2344,3 +2344,15 @@ html.ty #app .svhero .svcross {
     filter: blur(1.5px);
   }
 }
+
+/* 주일 설교 맨 위 배너 사진 — 다른 서브페이지와 반대로, 살짝 큰 상태에서 아주 천천히 작아짐 (motion.css 의 kenburnsOut)
+   · 작아지는 시간 : 24s (한 번 작아진 뒤 그대로 머묾) / 처음 크기 : kenburnsOut 의 scale(1.08) */
+html.ty #app .svhero .bg.one > img {
+  opacity: 1;
+  animation: kenburnsOut 24s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.ty #app .svhero .bg.one > img {
+    animation: none;
+  }
+}

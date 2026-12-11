@@ -1541,3 +1541,14 @@ html.ty #app .sfeat:hover .sfeat-go i {
     padding-top: clamp(48px, 4.5vw, 80px);
   }
 }
+
+/* 맨 위 배너 사진 — 다른 서브페이지(교회 소개 · 예배 안내)처럼 아주 천천히 살짝 커졌다 돌아옴 (motion.css 의 kenburns)
+   · 한 번 커지는 시간 : 24s / 커지는 정도 : kenburns 의 scale(1.08) */
+html.ty #app section.story-hero .plx img {
+  animation: kenburns 24s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.ty #app section.story-hero .plx img {
+    animation: none;
+  }
+}

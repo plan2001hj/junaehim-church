@@ -12,6 +12,16 @@
   }
 }
 
+/* 반대로 — 살짝 큰 상태에서 천천히 원래 크기로 작아짐 (주일 설교 맨 위 배너) */
+@keyframes kenburnsOut {
+  from {
+    transform: scale(1.08) translate(-1.5%, -1%);
+  }
+  to {
+    transform: scale(1) translate(0, 0);
+  }
+}
+
 @keyframes cue {
   to {
     top: 100%;
