@@ -838,7 +838,7 @@ html.brand #gather .svc.sva::after {
    첫 숫자가 클수록 사진의 오른쪽 부분이 보입니다. */
 @media (max-width: 900px) {
   html.ty #app .whero .bg > .pimg {
-    object-position: 76% 50% !important;
+    object-position: 64% 50% !important;
   }
 }
 /* PC — 사진 속 사람들을 왼쪽으로 옮김 (첫 숫자가 클수록 사람들이 왼쪽으로) */
