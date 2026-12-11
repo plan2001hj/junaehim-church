@@ -536,5 +536,10 @@ html.ty #app .hero2 .slides video:nth-child(3) {
 @media (max-width: 1099px) and (orientation: portrait) {
   html.ty #app .hero2 .slides video:nth-child(3) {
     object-position: 56% 50%;
+    /* 영상을 작게 — 높이를 줄여 덜 확대되게 (height 가 작을수록 작게 보임), 위아래는 배경으로 부드럽게 흐려짐 */
+    top: 4%;
+    height: 68%;
+    -webkit-mask-image: linear-gradient(transparent, #000 8%, #000 80%, transparent);
+    mask-image: linear-gradient(transparent, #000 8%, #000 80%, transparent);
   }
 }
