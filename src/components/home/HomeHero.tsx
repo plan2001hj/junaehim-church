@@ -12,7 +12,8 @@ const SLIDES: { desktop: PhotoName; mobile?: PhotoName }[] = [
   { desktop: "mb5" },
   { desktop: "p002" },
   { desktop: "mb2" },
-  { desktop: "mb1" },
+  /* PC · 가로 화면은 photo_min_hero, 휴대폰(세로)은 예전 사진 photo_ma-ba-01 그대로 */
+  { desktop: "min_hero", mobile: "mb1" },
   { desktop: "hb4", mobile: "hb4_m" },
 ];
 
