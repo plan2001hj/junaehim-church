@@ -838,8 +838,18 @@ html.brand #gather .svc.sva::after {
    첫 숫자가 클수록 사진의 오른쪽 부분이 보입니다. */
 @media (max-width: 900px) {
   html.ty #app .whero .bg > .pimg {
-    object-position: 71% 50% !important;
+    object-position: 76% 50% !important;
   }
+}
+/* PC — 사진 속 사람들을 왼쪽으로 옮김 (첫 숫자가 클수록 사람들이 왼쪽으로) */
+@media (min-width: 901px) {
+  html.ty #app .whero .bg > .pimg {
+    object-position: 92% 50% !important;
+  }
+}
+/* 예배 안내 첫 화면 사진 — 약간 위로 (PC · 핸드폰 공통). 숫자(-4%)가 더 작을수록(음수가 클수록) 더 위로 */
+html.ty #app .whero .bg > .pimg {
+  translate: 0 -4%;
 }
 
 /* 주일 2부(두 번째 카드) 배경 사진 위치 — 첫 번째 숫자가 작을수록 사진이 오른쪽으로 갑니다 (50% = 가운데) */
@@ -1403,4 +1413,13 @@ html.ty body #app .locband .locl li.tbd b {
   html.ty body #app .locband .locl li {
     padding: 14px 16px;
   }
+}
+
+/* 예배 안내 맨 위 배너 — 왼쪽(글씨 있는 쪽)만 짧고 진하게 어둡게
+   · 첫 줄의 0.82 / 0.58 숫자를 키우면 더 어두워짐, 40% 를 키우면 어두운 부분이 더 넓어짐 */
+html.ty #app section.vhero.whero .shade {
+  background:
+    linear-gradient(90deg, rgba(18, 14, 12, 0.82) 0%, rgba(18, 14, 12, 0.58) 22%, rgba(18, 14, 12, 0) 42%),
+    linear-gradient(90deg, rgba(31, 26, 22, 0.8) 0%, rgba(46, 39, 32, 0.3) 40%, rgba(52, 45, 37, 0.12)),
+    linear-gradient(0deg, rgba(21, 18, 15, 0.65), rgba(0, 0, 0, 0) 40%);
 }
