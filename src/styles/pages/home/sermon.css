@@ -507,3 +507,15 @@ html.ty #app section.sfs .vbg img:nth-child(3) {
 html.ty #app section.sfs .vprog {
   display: none !important;
 }
+/* 메인 '주일 설교' 배경 2번째 사진(photo_ma-ba-05, 손 든 여성) — 좌우를 뒤집어 보여 줌
+   (원본 파일은 메인 배너 1번에서 그대로 쓰므로 파일은 두고 화면에서만 뒤집음 · 움직임 효과와 따로 동작하는 scale 속성 사용) */
+html.ty #app .sfs .bg > img:nth-child(2) {
+  scale: -1 1;
+}
+/* 뒤집은 사진은 왼쪽 흐림(mask)도 함께 뒤집히므로, 화면에서 왼쪽 끝이 흐려지도록 방향을 반대로 */
+@media (min-width: 769px) {
+  html.ty #app section.sfs .vbg img:nth-child(2) {
+    mask-image: linear-gradient(270deg, transparent, #000 28%);
+    -webkit-mask-image: linear-gradient(270deg, transparent, #000 28%);
+  }
+}
