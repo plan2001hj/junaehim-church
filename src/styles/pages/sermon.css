@@ -2260,3 +2260,27 @@ html.ty #app .ss-card:hover span.ss-ico {
     margin-top: 16px !important;
   }
 }
+/* =====================================================================
+   주일 설교 맨 위 배너 — 설교 제목 두 줄 (둘째 줄은 다른 페이지 제목처럼 민트 강조색)
+   배경 사진을 조금 더 오른쪽으로 (PC : translate 14% → 19% / 핸드폰 : object-position 46% → 40%)
+   ===================================================================== */
+html.ty #app .svhero h1.svtitle {
+  max-width: none;
+}
+html.ty #app .svhero h1.svtitle .ln {
+  display: block;
+}
+html.ty #app .svhero h1.svtitle em {
+  font-style: normal;
+  color: var(--accent);
+}
+@media (min-width: 901px) {
+  html.ty #app .svhero .bg > img {
+    translate: 19% 0;
+  }
+}
+@media (max-width: 900px) {
+  html.ty #app .svhero .bg > img {
+    object-position: 40% 50% !important;
+  }
+}

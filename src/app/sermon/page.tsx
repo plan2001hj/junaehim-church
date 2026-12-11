@@ -28,11 +28,26 @@ export default function SermonPage() {
         <div className="shade" aria-hidden="true" />
         <div className="wrap" data-fade="">
           <div className="slogan">Latest · {fmtDate(latest.date)}</div>
-          <h1 className="svtitle">
-            <span className="ln">
-              <span>{latest.title}</span>
-            </span>
-          </h1>
+          {/* 설교 제목을 두 줄로 — 낱말 수의 절반에서 나누고, 둘째 줄은 다른 페이지 제목처럼 강조색(em) */}
+          {(() => {
+            const words = latest.title.split(" ");
+            const cut = Math.max(1, Math.floor(words.length / 2));
+            const [l1, l2] = [words.slice(0, cut).join(" "), words.slice(cut).join(" ")];
+            return (
+              <h1 className="svtitle">
+                <span className="ln">
+                  <span>{l1}</span>
+                </span>
+                {l2 && (
+                  <span className="ln">
+                    <span>
+                      <em>{l2}</em>
+                    </span>
+                  </span>
+                )}
+              </h1>
+            );
+          })()}
           <p>{sermonMeta(latest)}</p>
           <div className="acts">
             <Link className="sfs-cta" href="/sermon/#latest">
