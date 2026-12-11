@@ -445,7 +445,8 @@ html.ty #app .hero2 .slides img:nth-child(3) {
     top: 0%;
     height: 90%;
     translate: none;
-    object-position: 63% 50% !important;
+    /* 가운데 안경 쓴 여성이 화면 오른쪽에 보이게 (숫자가 작을수록 여성이 오른쪽으로) */
+    object-position: 38% 50% !important;
     -webkit-mask-image: linear-gradient(transparent, #000 6%, #000 82%, transparent);
     mask-image: linear-gradient(transparent, #000 6%, #000 82%, transparent);
   }
