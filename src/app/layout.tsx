@@ -10,6 +10,8 @@ import "@/styles/index.css";
 export const metadata: Metadata = {
   title: "주내힘교회",
   description: "쉼과 여유, 따뜻함과 꿈이 있는 교회 — 주내힘교회",
+  // 구글·네이버 등 검색에 나오지 않게 합니다. 정식으로 공개할 때 이 줄을 지우고 다시 올리세요.
+  robots: { index: false, follow: false },
   icons: {
     icon: [
       { url: asset("/images/favicon.ico"), sizes: "any" },
